@@ -3,6 +3,7 @@ import { PRICES_APPROVED } from '../src/data/shop/prices';
 import { CHECKOUT_ENABLED, ORDER_TRACKING_ENABLED, QUOTE_ENABLED } from '../src/data/shop/shop-config';
 import type { Bundle, Product, ServiceAddOn } from '../src/data/shop/types';
 import { gstIncludedCents } from '../src/lib/shop/money';
+import { railAllowed } from '../src/lib/shop/payment-policy';
 import { getPriceCatalog, priceOrder, type PriceCatalog } from '../src/lib/shop/pricing';
 
 function product(overrides: Partial<Product> = {}): Product {
@@ -141,6 +142,40 @@ describe('priceOrder', () => {
     expect(packed.value.hardware).toBe(true);
     expect(packed.value.totalIncGstCents).toBe(27500);
     expect(packed.value.lines).toHaveLength(2);
+  });
+
+  it('treats storage as hardware and keeps it PayID-only by default', () => {
+    delete process.env.SHOP_HARDWARE_CARD_MODE;
+    const disk = priceOrder(
+      [{ id: 'soft-1', qty: 1 }],
+      catalog({ products: [product({ category: 'storage' })] }),
+    );
+    expect(disk.ok).toBe(true);
+    if (disk.ok) {
+      expect(disk.value.hardware).toBe(true);
+      expect(disk.value.individualHardware).toBe(true);
+      expect(railAllowed(disk.value, 'stripe_card').ok).toBe(false);
+    }
+
+    const packed = priceOrder(
+      [{ id: 'bundle-1', qty: 1 }],
+      catalog({
+        products: [product({ category: 'storage', id: 'soft-1' })],
+        bundles: [bundle({ includes: [{ productId: 'soft-1', qty: 1 }] })],
+      }),
+    );
+    expect(packed.ok).toBe(true);
+    if (!packed.ok) return;
+    expect(packed.value.hardware).toBe(true);
+    expect(packed.value.individualHardware).toBe(false);
+    const card = railAllowed(packed.value, 'stripe_card');
+    expect(card.ok).toBe(false);
+    if (!card.ok) expect(card.code).toBe('HARDWARE_PAYID_ONLY');
+    expect(railAllowed(packed.value, 'payid').ok).toBe(true);
+
+    const software = priceOrder([{ id: 'bundle-1', qty: 1 }], catalog());
+    expect(software.ok).toBe(true);
+    if (software.ok) expect(railAllowed(software.value, 'stripe_card').ok).toBe(true);
   });
 
   it('takes a pre-order deposit inside the allowed band and shows one amount due', () => {

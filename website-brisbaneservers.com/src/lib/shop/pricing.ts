@@ -6,7 +6,7 @@ import type { Bundle, Product, ServiceAddOn } from '../../data/shop/types';
 import { gstIncludedCents } from './money';
 import { getRuntimeEnv } from '../../utils/runtime-env';
 
-const HARDWARE_CATEGORIES = new Set(['networking', 'business-notebooks']);
+const HARDWARE_CATEGORIES = new Set(['networking', 'storage', 'business-notebooks']);
 
 export function isHardwareCategory(category: string): boolean {
   return HARDWARE_CATEGORIES.has(category);

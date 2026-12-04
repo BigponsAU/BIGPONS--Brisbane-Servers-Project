@@ -57,7 +57,7 @@ The success page never decides that a card payment worked. Only the webhook does
 
 The server ignores any price sent by the browser. It reads the catalogue. GST is the included tax in the one total. There is no extra fee line for the way someone pays.
 
-The approved policy is PayID for hardware (networking, storage, and notebooks) and Stripe hosted Checkout for software, licences, and online services. Setup and support are PayID unless the customer asks for a card. In code, the hardware categories are `networking` and `business-notebooks`. A bundle that includes one of those is PayID only while `SHOP_HARDWARE_CARD_MODE` is `A` (the default). Storage is not in that set, so a storage-only order can still be offered card until that list is changed. A single hardware product that is not a fixed bundle stays quote-only. PayTo is off unless `SHOP_STRIPE_PAYTO_ENABLED` is `1`.
+Hardware is networking, storage, and business notebooks. A bundle that includes any of those is PayID only while `SHOP_HARDWARE_CARD_MODE` is `A` (the default). Software, licences, and online services use Stripe hosted Checkout. Setup and support can use either rail. A single hardware product that is not a fixed bundle stays quote-only. PayTo is off unless `SHOP_STRIPE_PAYTO_ENABLED` is `1`.
 
 A pre-order charges the deposit, not the full total. The deposit on a bundle must be from 20 to 30 percent or the order is refused. The approved default for new pre-order quotes is 25 percent.
 
