@@ -59,23 +59,25 @@ export function buildWebSiteJsonLd(siteOrigin: string, description: string): Rec
     url: siteOrigin,
     description,
     inLanguage: 'en-AU',
+    publisher: {
+      '@type': 'Organization',
+      name: 'BIGPONS',
+    },
   };
 }
 
 export function buildOrganizationJsonLd(siteOrigin: string): Record<string, unknown> {
   return {
     '@type': 'Organization',
-    name: SEO_BRAND,
+    name: 'BIGPONS',
+    legalName: 'Matthew O\'Donnell trading as BIGPONS',
+    taxID: '93 297 393 962',
     url: siteOrigin,
     email: 'support@brisbaneservers.com',
     logo: buildCanonicalUrl('/src/logo.png', siteOrigin),
     areaServed: {
       '@type': 'Country',
       name: 'Australia',
-    },
-    parentOrganization: {
-      '@type': 'Organization',
-      name: 'BIGPONS',
     },
   };
 }
@@ -120,7 +122,7 @@ export function buildArticleJsonLd(input: ArticleJsonLdInput): Record<string, un
     inLanguage: 'en-AU',
     publisher: {
       '@type': 'Organization',
-      name: SEO_BRAND,
+      name: 'BIGPONS',
     },
   };
 
