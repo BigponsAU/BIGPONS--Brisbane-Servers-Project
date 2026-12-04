@@ -363,6 +363,7 @@ async function runChecks(): Promise<void> {
   results.push(checkCSSVariables());
   results.push(await checkContentSeo());
   results.push(checkHostedApiForStaticDeploy());
+  results.push(await import('./check-shop-data.ts').then((mod) => mod.checkShopData()));
 
   // Print results
   let allPassed = true;
