@@ -2,6 +2,7 @@ import { seller } from '../../data/shop/policies';
 import { isAuthEmailConfigured, sendAuthEmail } from '../auth-email';
 import { siteMailboxes } from '../site-mailboxes';
 import { isDevelopmentMode } from '../../utils/runtime-env';
+import { isShopOrderTrackingEnabled } from './flags';
 import { formatAud, formatAudIncGst } from './money';
 import type { ShopOrder } from './order-types';
 import { shopNotifyEmail } from './quote-request';
@@ -52,11 +53,15 @@ function payidBlock(order: ShopOrder): string {
 
 export function buildOrderReceivedEmail(order: ShopOrder, token: string): { customer: OrderMail; notify: OrderMail } {
   const link = `${shopSiteUrl()}/shop/order/${encodeURIComponent(order.ref)}?t=${encodeURIComponent(token)}`;
+  const lookup = isShopOrderTrackingEnabled()
+    ? `You can also look up this order at ${shopSiteUrl()}/orders with the order reference and this email address.`
+    : '';
   const shared = [
     totals(order),
     payidBlock(order),
     'We order your goods after your payment has cleared in our account.',
     `Order link: ${link}`,
+    lookup,
     contactLine(),
   ].join('\n');
   return {

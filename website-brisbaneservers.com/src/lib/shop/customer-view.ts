@@ -1,10 +1,11 @@
 import { preOrder, seller } from '../../data/shop/policies';
+import { statusSteps } from '../../data/shop/status-labels';
 import { siteMailboxes } from '../site-mailboxes';
 import { isShopCheckoutEnabled, isShopOrderTrackingEnabled } from './flags';
-import { tokenMatches } from './link-token';
+import { secretMatches, tokenMatches } from './link-token';
 import { availabilityText } from './cash-gate';
 import { getOrderStore } from './order-store';
-import type { OrderLine, ShopOrder } from './order-types';
+import type { OrderEvent, OrderLine, ShopOrder } from './order-types';
 import { payidDetails } from './shop-env';
 
 export interface CustomerOrderLine {
@@ -41,9 +42,18 @@ export interface CustomerOrderView {
   notTaxInvoice: true;
   availabilityText: string;
   payid: CustomerPayId | null;
+  timeline: { id: string; label: string; reached: boolean; at: string | null }[] | null;
+  tracking: { carrier: string; number: string } | null;
+  deliveryEstimate: string | null;
+  delayMessage: string | null;
 }
 
-export function customerOrderView(order: ShopOrder, lines: OrderLine[], now = new Date()): CustomerOrderView {
+export function customerOrderView(
+  order: ShopOrder,
+  lines: OrderLine[],
+  now = new Date(),
+  events: OrderEvent[] = [],
+): CustomerOrderView {
   const confirmingPayment = order.state === 'awaiting_payment' && order.paymentRail !== 'payid' && Boolean(order.stripeSessionId);
   const details = payidDetails();
   const payid = order.paymentRail === 'payid' && order.state === 'awaiting_payment'
@@ -79,7 +89,27 @@ export function customerOrderView(order: ShopOrder, lines: OrderLine[], now = ne
     notTaxInvoice: true,
     availabilityText: availabilityText(order.availabilityAsOf, order.preOrder, now),
     payid,
+    timeline: isShopOrderTrackingEnabled() ? timelineFor(order, events) : null,
+    tracking: isShopOrderTrackingEnabled() && order.trackingNumber
+      ? { carrier: order.trackingCarrier, number: order.trackingNumber }
+      : null,
+    deliveryEstimate: isShopOrderTrackingEnabled() && order.etaText ? `Estimate: ${order.etaText}` : null,
+    delayMessage: isShopOrderTrackingEnabled() && order.delayNote ? order.delayNote : null,
   };
+}
+
+function timelineFor(order: ShopOrder, events: OrderEvent[]) {
+  return statusSteps.map((step) => {
+    const reached = step.states.includes(order.state) || step.id === 'received';
+    const dated = events.find((event) => {
+      const to = event.detail.to;
+      return typeof to === 'string' && step.states.includes(to as ShopOrder['state']) && to !== 'awaiting_payment';
+    });
+    const at = step.id === 'received'
+      ? order.createdAt
+      : dated?.at ?? null;
+    return { id: step.id, label: step.label, reached, at: reached ? at : null };
+  });
 }
 
 function paymentStatus(order: ShopOrder, confirmingPayment: boolean): string {
@@ -150,5 +180,25 @@ export async function loadCustomerOrder(
     return { ok: false, status: 404, code: 'ORDER_NOT_FOUND', error: 'We could not find that order.' };
   }
   const lines = await store.listLines(order.id);
-  return { ok: true, view: customerOrderView(order, lines) };
+  const events = await store.listEvents(order.id);
+  return { ok: true, view: customerOrderView(order, lines, new Date(), events) };
+}
+
+export async function loadCustomerOrderByEmail(
+  ref: string,
+  email: string,
+): Promise<{ ok: true; view: CustomerOrderView } | { ok: false; status: number; code: string; error: string }> {
+  if (!isShopOrderTrackingEnabled()) {
+    return { ok: false, status: 403, code: 'TRACKING_DISABLED', error: 'Order tracking is not open.' };
+  }
+  const store = getOrderStore();
+  await store.ensure();
+  const order = await store.getByRef(ref.trim());
+  const presented = email.trim().toLowerCase();
+  if (!order || !presented || !secretMatches(presented, order.customerEmail)) {
+    return { ok: false, status: 404, code: 'ORDER_NOT_FOUND', error: 'We could not find that order.' };
+  }
+  const lines = await store.listLines(order.id);
+  const events = await store.listEvents(order.id);
+  return { ok: true, view: customerOrderView(order, lines, new Date(), events) };
 }

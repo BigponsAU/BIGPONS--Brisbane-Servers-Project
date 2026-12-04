@@ -4,6 +4,7 @@ import Hero from '../Hero.astro';
 import Breadcrumbs from '../Breadcrumbs.astro';
 import ShopSection from './ShopSection.astro';
 import ShopShell from './ShopShell.astro';
+import { sitePath } from '../../lib/site-path';
 import { isShopCheckoutEnabled, isShopOrderTrackingEnabled } from '../../lib/shop/flags';
 
 const open = isShopCheckoutEnabled() || isShopOrderTrackingEnabled();
@@ -24,6 +25,9 @@ const open = isShopCheckoutEnabled() || isShopOrderTrackingEnabled();
         <div>
           <p id="shop-order-status" class="text-content" role="status" aria-live="polite">Loading your order.</p>
           <div id="shop-order-body"></div>
+          {isShopOrderTrackingEnabled() && (
+            <p class="text-content"><a href={sitePath('/orders')}>Look up an order</a></p>
+          )}
         </div>
       ) : (
         <p class="text-content">Order pages are not open.</p>
