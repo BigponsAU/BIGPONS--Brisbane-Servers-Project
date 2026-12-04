@@ -1,0 +1,27 @@
+---
+import MarketingPageBands from '../MarketingPageBands.astro';
+import Hero from '../Hero.astro';
+import Breadcrumbs from '../Breadcrumbs.astro';
+import ShopAdminConsole from './ShopAdminConsole.astro';
+import ShopSection from './ShopSection.astro';
+import ShopShell from './ShopShell.astro';
+import { isShopAdminEnabled } from '../../lib/shop/flags';
+
+const enabled = isShopAdminEnabled();
+---
+
+<ShopShell
+  title="Shop back office"
+  description="Private shop order checklist."
+  currentPath="/shop/admin"
+  pageId="shop-admin"
+  noindex={true}
+>
+  <Hero eyebrow="Shop" title="Shop back office" subtitle="Private checklist for shop orders." scrollTargetId="#shop-admin" scrollLabel="Checklist" />
+  <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Shop', href: '/shop' }, { label: 'Back office' }]} />
+  <MarketingPageBands>
+    <ShopSection id="shop-admin" eyebrow="Orders" title="Orders" byline="A person places any supplier order in the supplier portal.">
+      {enabled ? <ShopAdminConsole /> : <p class="text-content">The shop back office is not open.</p>}
+    </ShopSection>
+  </MarketingPageBands>
+</ShopShell>

@@ -1,0 +1,118 @@
+---
+---
+
+<div class="inquiry-form" id="shop-admin-console">
+  <h2 class="inquiry-form-title">Shop back office</h2>
+  <p class="inquiry-form-subtitle">Checklist only. This screen does not place a supplier order.</p>
+  <div class="form-group">
+    <label for="shop-admin-token">Back office token</label>
+    <input type="password" id="shop-admin-token" name="token" autocomplete="current-password" />
+  </div>
+  <p>
+    <button type="button" class="btn btn-secondary" id="shop-admin-load">Load orders</button>
+  </p>
+  <p id="shop-admin-status" class="text-content" role="status" aria-live="polite"></p>
+  <div id="shop-admin-list"></div>
+  <div id="shop-admin-detail"></div>
+
+  <form id="shop-admin-funds" action="javascript:void(0)">
+    <div class="form-group">
+      <label for="shop-admin-funds-at">Funds cleared date</label>
+      <input type="date" id="shop-admin-funds-at" name="at" />
+    </div>
+    <div class="form-group">
+      <label for="shop-admin-funds-ref">Bank reference</label>
+      <input type="text" id="shop-admin-funds-ref" name="bankReference" />
+    </div>
+    <button type="submit" class="btn btn-secondary">Record funds cleared</button>
+  </form>
+
+  <form id="shop-admin-release" action="javascript:void(0)">
+    <div class="form-group">
+      <label for="shop-admin-release-reason">Card-release reason</label>
+      <input type="text" id="shop-admin-release-reason" name="decision" />
+    </div>
+    <button type="submit" class="btn btn-secondary">Record card release</button>
+  </form>
+
+  <form id="shop-admin-limit" action="javascript:void(0)">
+    <div class="form-group">
+      <label for="shop-admin-limit-balance">Unpaid supplier balance, in cents</label>
+      <input type="number" id="shop-admin-limit-balance" name="balanceCents" min="0" step="1" />
+    </div>
+    <button type="submit" class="btn btn-secondary">Save supplier balance</button>
+  </form>
+
+  <form id="shop-admin-cost" action="javascript:void(0)">
+    <div class="form-group">
+      <label for="shop-admin-cost-amount">Cost ex GST, in cents</label>
+      <input type="number" id="shop-admin-cost-amount" name="costExGstCents" min="0" step="1" />
+    </div>
+    <p>
+      <label for="shop-admin-cost-tick">
+        <input type="checkbox" id="shop-admin-cost-tick" name="rechecked" />
+        Cost re-checked on the supplier portal today
+      </label>
+    </p>
+    <button type="submit" class="btn btn-secondary">Save cost</button>
+  </form>
+
+  <p>
+    <button type="button" class="btn btn-secondary" id="shop-admin-availability">Confirm availability today</button>
+    <button type="button" class="btn btn-secondary" id="shop-admin-allocation">Allocation confirmed</button>
+    <button type="button" class="btn btn-secondary" id="shop-admin-balance">Balance cleared</button>
+  </p>
+
+  <form id="shop-admin-supplier" action="javascript:void(0)">
+    <div class="form-group">
+      <label for="shop-admin-supplier-ref">Supplier order reference</label>
+      <input type="text" id="shop-admin-supplier-ref" name="supplierOrderRef" />
+    </div>
+    <div class="form-group">
+      <label for="shop-admin-supplier-eta">Estimate</label>
+      <input type="text" id="shop-admin-supplier-eta" name="eta" />
+    </div>
+    <button type="submit" class="btn btn-secondary" id="shop-admin-supplier-button" disabled>Supplier order placed</button>
+  </form>
+
+  <form id="shop-admin-tracking" action="javascript:void(0)">
+    <div class="form-group">
+      <label for="shop-admin-carrier">Carrier</label>
+      <input type="text" id="shop-admin-carrier" name="carrier" />
+    </div>
+    <div class="form-group">
+      <label for="shop-admin-number">Tracking number</label>
+      <input type="text" id="shop-admin-number" name="number" />
+    </div>
+    <button type="submit" class="btn btn-secondary">Save tracking</button>
+  </form>
+
+  <form id="shop-admin-delay" action="javascript:void(0)">
+    <div class="form-group">
+      <label for="shop-admin-delay-note">Delay note</label>
+      <textarea id="shop-admin-delay-note" name="note" rows="4"></textarea>
+    </div>
+    <div class="form-group">
+      <label for="shop-admin-delay-eta">New estimate</label>
+      <input type="text" id="shop-admin-delay-eta" name="eta" />
+    </div>
+    <button type="submit" class="btn btn-secondary">Save delay note</button>
+  </form>
+
+  <p>
+    <button type="button" class="btn btn-secondary" id="shop-admin-confirm">Supplier confirmed</button>
+    <button type="button" class="btn btn-secondary" id="shop-admin-dispatch">Mark dispatched</button>
+    <button type="button" class="btn btn-secondary" id="shop-admin-delivered">Mark delivered</button>
+    <button type="button" class="btn btn-secondary" id="shop-admin-refund">Start refund</button>
+    <button type="button" class="btn btn-secondary" id="shop-admin-close">Close order</button>
+  </p>
+  <p>
+    <a class="btn btn-secondary" id="shop-admin-export" href="#shop-admin-console">Export CSV</a>
+  </p>
+  <div id="shop-admin-returns"></div>
+</div>
+
+<script>
+  import { initShopAdminPage } from '../../scripts/shop-admin';
+  initShopAdminPage();
+</script>

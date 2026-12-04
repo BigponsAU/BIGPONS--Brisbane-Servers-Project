@@ -44,3 +44,7 @@
 /orders*
   Cache-Control: no-store
   CDN-Cache-Control: no-store
+
+/shop/admin*
+  Cache-Control: no-store
+  CDN-Cache-Control: no-store

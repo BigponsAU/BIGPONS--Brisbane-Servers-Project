@@ -1,5 +1,6 @@
 # Shop order references are a static shell. The reference stays in the browser address.
 /shop/order/*  /shop/order/index.html  200
+/shop/admin/*  /shop/admin/index.html  200
 
 # Netlify / compatible static hosts: permanent redirect legacy portal URL to account workspace
 /portal        /account/        301
