@@ -135,6 +135,11 @@ const { structuredData, breadcrumbs: breadcrumbItems } = resourcesHubSeo(
                   <span style="color: var(--text-secondary);">
                     {resource.industry} • {resource.topic}
                   </span>
+                  {resource.metadata?.voiceScore && (
+                    <span style="padding: var(--space-xs) var(--space-sm); background: var(--primary-light); color: var(--primary-dark); border-radius: var(--border-radius-sm);">
+                      {Math.round(resource.metadata.voiceScore * 100)}% match
+                    </span>
+                  )}
                 </div>
               </Card>
             ))}
@@ -171,7 +176,7 @@ const { structuredData, breadcrumbs: breadcrumbItems } = resourcesHubSeo(
           />
           <Card
             title="Reviewed for consistency"
-            description="Public guides may be drafted with software assistance and are reviewed before publication. Internal drafting scores are not shown on this site."
+            description="Published guides are reviewed before they go on the site. A match percentage beside a guide is an internal drafting check, not a client result."
             featureGlyph="verified"
           />
         </CardGrid>
