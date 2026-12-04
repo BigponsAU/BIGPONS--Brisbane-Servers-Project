@@ -57,6 +57,8 @@ export interface Bundle {
   deliveryMode: DeliveryMode;
   deliveryText: string;
   warrantyText: string;
+  /** Pre-order bundles only. Must be 20 to 30 before checkout can price a deposit. */
+  depositPercent?: number;
 }
 
 export interface ServiceAddOn {
