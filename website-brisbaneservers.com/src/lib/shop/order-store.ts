@@ -1,6 +1,6 @@
 import { createPgOrderStore, type ShopOrderStore } from '../db/shop-pg';
 import { usePostgres } from '../db/pg-pool';
-import { emptyChecks, type OrderEvent, type OrderLine, type ShopOrder, type SupplierChecks } from './order-types';
+import { emptyChecks, type OrderEvent, type OrderLine, type ShopOrder, type ShopReturn, type SupplierChecks } from './order-types';
 import { getRuntimeEnv } from '../../utils/runtime-env';
 
 interface MemoryState {
@@ -9,6 +9,7 @@ interface MemoryState {
   events: OrderEvent[];
   stripeEvents: Map<string, string>;
   checks: Map<string, SupplierChecks>;
+  returns: ShopReturn[];
   seq: Map<number, number>;
 }
 
@@ -19,6 +20,7 @@ function emptyMemory(): MemoryState {
     events: [],
     stripeEvents: new Map(),
     checks: new Map(),
+    returns: [],
     seq: new Map(),
   };
 }
@@ -87,6 +89,16 @@ function memoryStore(): ShopOrderStore {
     },
     async listOrders() {
       return [...memory.orders.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt) || b.ref.localeCompare(a.ref));
+    },
+    async insertReturn(row) {
+      memory.returns.push({ ...row });
+    },
+    async listReturns(orderId) {
+      return memory.returns.filter((row) => row.orderId === orderId).map((row) => ({ ...row }));
+    },
+    async saveReturn(row) {
+      const index = memory.returns.findIndex((item) => item.id === row.id && item.orderId === row.orderId);
+      if (index >= 0) memory.returns[index] = { ...row };
     },
   };
 }

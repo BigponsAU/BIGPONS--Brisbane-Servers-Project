@@ -110,6 +110,29 @@
     <a class="btn btn-secondary" id="shop-admin-export" href="#shop-admin-console">Export CSV</a>
   </p>
   <div id="shop-admin-returns"></div>
+  <form id="shop-admin-return" action="javascript:void(0)">
+    <div class="form-group">
+      <label for="shop-admin-return-id">Return id</label>
+      <input type="text" id="shop-admin-return-id" name="returnId" />
+    </div>
+    <div class="form-group">
+      <label for="shop-admin-rma">Supplier RMA number obtained</label>
+      <input type="text" id="shop-admin-rma" name="rmaNumber" />
+    </div>
+    <p>
+      <label><input type="checkbox" name="returnShipped" /> Return shipped</label>
+    </p>
+    <p>
+      <label><input type="checkbox" name="creditReceived" /> Credit note or replacement received</label>
+    </p>
+    <p>
+      <label><input type="checkbox" name="remedyDone" /> Customer remedy done</label>
+    </p>
+    <p>
+      <label><input type="checkbox" name="resolve" /> Mark the return resolved</label>
+    </p>
+    <button type="submit" class="btn btn-secondary">Save return checklist</button>
+  </form>
 </div>
 
 <script>

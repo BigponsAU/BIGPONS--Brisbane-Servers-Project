@@ -1,7 +1,17 @@
 import { resolveNavApiBaseUrl } from '../lib/client-api';
-import { renderCustomerOrder } from './shop-order';
+import { initShopReturnForm, renderCustomerOrder } from './shop-order';
+
+function inputValue(id: string): string {
+  const field = document.getElementById(id);
+  return field instanceof HTMLInputElement ? field.value : '';
+}
 
 export function initShopOrdersPage(): void {
+  initShopReturnForm(() => ({
+    ref: inputValue('shop-orders-ref'),
+    token: '',
+    email: inputValue('shop-orders-email'),
+  }));
   const form = document.getElementById('shop-orders-lookup');
   if (!(form instanceof HTMLFormElement)) return;
   form.addEventListener('submit', async (event) => {

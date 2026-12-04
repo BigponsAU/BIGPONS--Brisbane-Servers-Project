@@ -1,0 +1,30 @@
+---
+/**
+ * Problem report on an order page. Checkboxes stay outside .form-group so they
+ * do not inherit the full-width field rule.
+ */
+---
+
+<section aria-labelledby="shop-return-title">
+  <h2 id="shop-return-title">Problem with your order?</h2>
+  <form id="shop-return-form" class="inquiry-form" action="javascript:void(0)" aria-label="Problem with your order">
+    <div class="form-group">
+      <label for="shop-return-reason">Reason</label>
+      <select id="shop-return-reason" name="reason" required aria-required="true">
+        <option value="">Choose a reason</option>
+        <option value="faulty_or_damaged">Faulty or damaged on arrival</option>
+        <option value="wrong_item">Wrong item</option>
+        <option value="not_received">Not received</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="shop-return-description">What happened</label>
+      <textarea id="shop-return-description" name="description" rows="4" required aria-required="true"></textarea>
+    </div>
+    <p class="text-content">If you have photos, reply to our email and attach them. This form does not upload files.</p>
+    <p class="text-content">We will repair, replace or refund as the law requires. You do not need to contact the manufacturer.</p>
+    <button type="submit" class="btn btn-secondary">Send the request</button>
+    <p id="shop-return-status" class="text-content" role="status" aria-live="polite"></p>
+  </form>
+</section>

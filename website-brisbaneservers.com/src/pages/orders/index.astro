@@ -4,6 +4,7 @@ export const prerender = true;
 import MarketingPageBands from '../../components/MarketingPageBands.astro';
 import Hero from '../../components/Hero.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ShopReturnForm from '../../components/shop/ShopReturnForm.astro';
 import ShopSection from '../../components/shop/ShopSection.astro';
 import ShopShell from '../../components/shop/ShopShell.astro';
 import { isShopOrderTrackingEnabled } from '../../lib/shop/flags';
@@ -23,6 +24,7 @@ const tracking = isShopOrderTrackingEnabled();
   <MarketingPageBands>
     <ShopSection id="orders-lookup" eyebrow="Orders" title="Look up an order" byline="We match the reference and the email address. There is no account sign-in on this page.">
       {tracking ? (
+        <div>
         <form id="shop-orders-lookup" class="inquiry-form" action="javascript:void(0)" aria-label="Look up an order">
           <div class="form-group">
             <label for="shop-orders-ref">Order reference</label>
@@ -36,6 +38,8 @@ const tracking = isShopOrderTrackingEnabled();
           <p id="shop-orders-status" class="text-content" role="status" aria-live="polite"></p>
           <div id="shop-orders-body"></div>
         </form>
+        <ShopReturnForm />
+        </div>
       ) : (
         <p class="text-content">Order tracking is not open.</p>
       )}

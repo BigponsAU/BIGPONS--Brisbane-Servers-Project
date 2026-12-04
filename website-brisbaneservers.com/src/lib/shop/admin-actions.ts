@@ -5,9 +5,9 @@ import {
   gateAllowsSupplierOrder,
   type GateCheck,
 } from './cash-gate';
-import { trySend, sendPaymentCleared } from './order-mail';
+import { trySend, sendPaymentCleared, sendStatusUpdate } from './order-mail';
 import { getOrderStore } from './order-store';
-import type { OrderEvent, OrderLine, ShopOrder, SupplierChecks } from './order-types';
+import type { OrderEvent, OrderLine, ShopOrder, ShopReturn, SupplierChecks } from './order-types';
 import { shopGateEnv } from './shop-env';
 import { moveOrder, OrderTransitionError } from './states';
 
@@ -116,6 +116,7 @@ export async function adminOrderDetail(ref: string, now = new Date()) {
     checks,
     gate,
     events: await store.listEvents(order.id),
+    returns: await store.listReturns(order.id),
     supplierOrderAllowed: order.state === 'funds_cleared' && gateAllowsSupplierOrder(gate),
   };
 }
@@ -224,8 +225,12 @@ export async function runAdminAction(ref: string, body: unknown, now = new Date(
     };
     await store.saveOrder(order);
     await audit(order, now, 'tracking_set', { carrier: order.trackingCarrier, number: order.trackingNumber });
+    const tracked = order;
+    await trySend(() => sendStatusUpdate(tracked, 'Tracking'));
   } else if (action === 'dispatch') {
     order = await saveMove(order, 'dispatched', 'dispatched', now);
+    const dispatched = order;
+    await trySend(() => sendStatusUpdate(dispatched, 'Dispatched'));
   } else if (action === 'delay_note') {
     order = {
       ...order,
@@ -234,8 +239,15 @@ export async function runAdminAction(ref: string, body: unknown, now = new Date(
     };
     await store.saveOrder(order);
     await audit(order, now, 'delay_note', { eta: order.etaText });
+    const delayed = order;
+    await trySend(() => sendStatusUpdate(delayed, 'Updated estimate'));
   } else if (action === 'delivered') {
     order = await saveMove(order, 'delivered', 'delivered', now);
+    const delivered = order;
+    await trySend(() => sendStatusUpdate(delivered, 'Delivered'));
+  } else if (action === 'return_update') {
+    const updated = await updateReturn(order, record, now);
+    order = updated;
   } else if (action === 'refund') {
     order = await saveMove(order, 'refund_pending', 'refund_started', now);
   } else if (action === 'close') {
@@ -251,6 +263,39 @@ export async function runAdminAction(ref: string, body: unknown, now = new Date(
     gate,
     supplierOrderAllowed: order.state === 'funds_cleared' && gateAllowsSupplierOrder(gate),
   };
+}
+
+function isOn(value: unknown): boolean {
+  return value === true || value === 'on' || value === '1';
+}
+
+async function updateReturn(order: ShopOrder, record: Record<string, unknown>, now: Date): Promise<ShopOrder> {
+  const returnId = requireText(record.returnId, 'RETURN_REQUIRED', 'Enter the return id.');
+  const store = getOrderStore();
+  const current = (await store.listReturns(order.id)).find((row) => row.id === returnId);
+  if (!current) throw new AdminActionError(404, 'RETURN_NOT_FOUND', 'We could not find that return.');
+  const next: ShopReturn = {
+    ...current,
+    rmaNumber: typeof record.rmaNumber === 'string' ? record.rmaNumber.trim().slice(0, 80) : current.rmaNumber,
+    returnShipped: isOn(record.returnShipped),
+    creditReceived: isOn(record.creditReceived),
+    remedyDone: isOn(record.remedyDone),
+  };
+  await store.saveReturn(next);
+  await audit(order, now, 'return_checklist', {
+    returnId: next.id,
+    rmaNumber: next.rmaNumber,
+    returnShipped: next.returnShipped,
+    creditReceived: next.creditReceived,
+    remedyDone: next.remedyDone,
+  });
+  if (!isOn(record.resolve)) return order;
+  if (!next.rmaNumber || !next.returnShipped || !next.creditReceived || !next.remedyDone) {
+    throw new AdminActionError(409, 'RETURN_INCOMPLETE', 'Complete the return checklist before closing it.');
+  }
+  next.status = 'resolved';
+  await store.saveReturn(next);
+  return saveMove(order, 'return_resolved', 'return_resolved', now, { detail: { returnId: next.id } });
 }
 
 async function advanceFunds(order: ShopOrder, checks: SupplierChecks, now: Date): Promise<ShopOrder> {

@@ -80,7 +80,44 @@ function itemLabel(list: HTMLOListElement, text: string): void {
   list.append(item);
 }
 
+export function initShopReturnForm(readIdentity: () => { ref: string; token: string; email: string }): void {
+  const form = document.getElementById('shop-return-form');
+  if (!(form instanceof HTMLFormElement)) return;
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const status = document.getElementById('shop-return-status');
+    if (!status) return;
+    const identity = readIdentity();
+    const data = new FormData(form);
+    status.textContent = 'Sending the request.';
+    try {
+      const response = await fetch(`${resolveNavApiBaseUrl()}/shop/returns`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', accept: 'application/json' },
+        body: JSON.stringify({
+          ref: identity.ref,
+          token: identity.token,
+          email: identity.email,
+          reason: String(data.get('reason') ?? ''),
+          description: String(data.get('description') ?? ''),
+        }),
+      });
+      const payload = (await response.json().catch(() => ({}))) as { message?: string; error?: string };
+      status.textContent = response.ok
+        ? (payload.message || 'We have your request.')
+        : (payload.error || 'We could not send that request.');
+    } catch {
+      status.textContent = 'We could not send that request.';
+    }
+  });
+}
+
 export function initShopOrderPage(): void {
+  initShopReturnForm(() => ({
+    ref: orderRef(),
+    token: new URLSearchParams(window.location.search).get('t') ?? '',
+    email: '',
+  }));
   const status = document.getElementById('shop-order-status');
   const host = document.getElementById('shop-order-body');
   if (!status || !host) return;

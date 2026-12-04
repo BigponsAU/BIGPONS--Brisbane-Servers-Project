@@ -2,6 +2,7 @@
 import MarketingPageBands from '../MarketingPageBands.astro';
 import Hero from '../Hero.astro';
 import Breadcrumbs from '../Breadcrumbs.astro';
+import ShopReturnForm from './ShopReturnForm.astro';
 import ShopSection from './ShopSection.astro';
 import ShopShell from './ShopShell.astro';
 import { sitePath } from '../../lib/site-path';
@@ -28,6 +29,7 @@ const open = isShopCheckoutEnabled() || isShopOrderTrackingEnabled();
           {isShopOrderTrackingEnabled() && (
             <p class="text-content"><a href={sitePath('/orders')}>Look up an order</a></p>
           )}
+          <ShopReturnForm />
         </div>
       ) : (
         <p class="text-content">Order pages are not open.</p>

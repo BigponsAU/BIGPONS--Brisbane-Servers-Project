@@ -114,7 +114,16 @@ export function buildPaymentClearedEmail(order: ShopOrder): OrderMail {
 
 async function deliver(message: OrderMail): Promise<void> {
   if (!isAuthEmailConfigured() && !isDevelopmentMode()) return;
-  await sendAuthEmail({ to: message.to, subject: message.subject, text: message.text });
+  await sendAuthEmail({
+    to: message.to,
+    subject: message.subject,
+    text: message.text,
+    html: message.text
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/\n/g, '<br>'),
+  });
 }
 
 export async function sendOrderReceived(order: ShopOrder, token: string): Promise<void> {
@@ -130,6 +139,52 @@ export async function sendPaymentReceived(order: ShopOrder): Promise<void> {
 
 export async function sendPaymentCleared(order: ShopOrder): Promise<void> {
   await deliver(buildPaymentClearedEmail(order));
+}
+
+export function buildStatusEmail(order: ShopOrder, status: string): OrderMail {
+  const tracking = order.trackingNumber
+    ? `Carrier: ${order.trackingCarrier}\nTracking number: ${order.trackingNumber}`
+    : '';
+  const estimate = order.etaText ? `Estimate: ${order.etaText}` : '';
+  const delay = order.delayNote ? order.delayNote : '';
+  return {
+    to: order.customerEmail,
+    subject: `Shop order ${status.toLowerCase()}: ${order.ref}`,
+    text: [
+      `Hello ${order.customerName},`,
+      '',
+      `Order reference: ${order.ref}`,
+      `Status: ${status}`,
+      tracking,
+      estimate,
+      delay,
+      contactLine(),
+      'This is not a tax invoice.',
+      '',
+    ].filter((line) => line !== '').join('\n'),
+  };
+}
+
+export function buildReturnNotifyEmail(order: ShopOrder, reason: string, description: string): OrderMail {
+  return {
+    to: shopNotifyEmail(),
+    subject: `Shop return: ${order.ref}`,
+    text: [
+      `Return request for ${order.ref}.`,
+      `Customer: ${order.customerName} <${order.customerEmail}>`,
+      `Reason: ${reason}`,
+      description,
+      '',
+    ].join('\n'),
+  };
+}
+
+export async function sendStatusUpdate(order: ShopOrder, status: string): Promise<void> {
+  await deliver(buildStatusEmail(order, status));
+}
+
+export async function sendReturnNotify(order: ShopOrder, reason: string, description: string): Promise<void> {
+  await deliver(buildReturnNotifyEmail(order, reason, description));
 }
 
 export async function trySend(task: () => Promise<void>): Promise<void> {

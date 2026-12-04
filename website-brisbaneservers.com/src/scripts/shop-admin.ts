@@ -90,7 +90,7 @@ function renderDetail(payload: Record<string, unknown>): void {
     for (const row of payload.returns) {
       if (!row || typeof row !== 'object') continue;
       const record = row as Record<string, unknown>;
-      returns.append(document.createTextNode(`${String(record.reason ?? '')} ${String(record.status ?? '')}`));
+      returns.append(document.createTextNode(`${String(record.id ?? '')}: ${String(record.reason ?? '')} ${String(record.status ?? '')}`));
     }
   }
 }
@@ -190,6 +190,20 @@ export function initShopAdminPage(): void {
   document.getElementById('shop-admin-delivered')?.addEventListener('click', () => void act('delivered', {}));
   document.getElementById('shop-admin-refund')?.addEventListener('click', () => void act('refund', {}));
   document.getElementById('shop-admin-close')?.addEventListener('click', () => void act('close', {}));
+  document.getElementById('shop-admin-return')?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (!(form instanceof HTMLFormElement)) return;
+    const data = new FormData(form);
+    void act('return_update', {
+      returnId: formValue(form, 'returnId'),
+      rmaNumber: formValue(form, 'rmaNumber'),
+      returnShipped: data.get('returnShipped') === 'on',
+      creditReceived: data.get('creditReceived') === 'on',
+      remedyDone: data.get('remedyDone') === 'on',
+      resolve: data.get('resolve') === 'on',
+    });
+  });
   document.getElementById('shop-admin-export')?.addEventListener('click', async (event) => {
     event.preventDefault();
     const result = await api('/shop/admin/export.csv');

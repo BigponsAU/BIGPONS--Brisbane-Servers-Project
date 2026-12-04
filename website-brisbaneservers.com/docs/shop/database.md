@@ -18,5 +18,6 @@ Tables:
 | `shop_stripe_events` | Webhook event id, so a repeat delivery changes nothing |
 | `shop_supplier_checks` | Cleared funds, card release, limit, cost, and pre-order ticks |
 | `shop_order_seq` | `BP-ORD-YYYY-NNNN` sequence |
+| `shop_returns` | Customer return request and the admin checklist |
 
-`shop_returns` is added with the returns work. Do not run a migration by hand for this branch, and do not point this repository at a live database from a development machine.
+`shop_returns` is created by the same `CREATE TABLE IF NOT EXISTS` batch. Do not run a migration by hand for this branch, and do not point this repository at a live database from a development machine.

@@ -7,6 +7,7 @@ export const standaloneApiRoutes: RouteDefinition[] = [
   { path: '/api/shop/orders', loadModule: () => import('../src/pages/_api/shop/orders') },
   { path: '/api/shop/orders/:ref', loadModule: () => import('../src/pages/_api/shop/orders/[ref]') },
   { path: '/api/shop/order-lookup', loadModule: () => import('../src/pages/_api/shop/order-lookup') },
+  { path: '/api/shop/returns', loadModule: () => import('../src/pages/_api/shop/returns') },
   { path: '/api/shop/price-preview', loadModule: () => import('../src/pages/_api/shop/price-preview') },
   { path: '/api/shop/checkout-session', loadModule: () => import('../src/pages/_api/shop/checkout-session') },
   { path: '/api/shop/stripe-webhook', loadModule: () => import('../src/pages/_api/shop/stripe-webhook') },

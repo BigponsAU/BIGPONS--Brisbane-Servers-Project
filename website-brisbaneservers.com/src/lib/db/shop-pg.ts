@@ -5,7 +5,7 @@
  */
 import type { Pool } from 'pg';
 import { getSharedPool } from './pg-pool';
-import type { OrderEvent, OrderLine, ShopOrder, SupplierChecks } from '../shop/order-types';
+import type { OrderEvent, OrderLine, ShopOrder, ShopReturn, SupplierChecks } from '../shop/order-types';
 import { emptyChecks } from '../shop/order-types';
 import type { OrderState, PaymentRail, ShopItemType } from '../shop/order-types';
 
@@ -86,6 +86,19 @@ CREATE INDEX IF NOT EXISTS shop_orders_email_idx ON shop_orders (customer_email)
 CREATE INDEX IF NOT EXISTS shop_orders_payment_intent_idx ON shop_orders (stripe_payment_intent_id);
 CREATE INDEX IF NOT EXISTS shop_order_lines_order_idx ON shop_order_lines (order_id);
 CREATE INDEX IF NOT EXISTS shop_order_events_order_idx ON shop_order_events (order_id);
+CREATE TABLE IF NOT EXISTS shop_returns (
+  id TEXT PRIMARY KEY,
+  order_id TEXT NOT NULL REFERENCES shop_orders(id),
+  reason TEXT NOT NULL,
+  description TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  status TEXT NOT NULL,
+  rma_number TEXT NOT NULL DEFAULT '',
+  return_shipped BOOLEAN NOT NULL DEFAULT FALSE,
+  credit_received BOOLEAN NOT NULL DEFAULT FALSE,
+  remedy_done BOOLEAN NOT NULL DEFAULT FALSE
+);
+CREATE INDEX IF NOT EXISTS shop_returns_order_idx ON shop_returns (order_id);
 `;
 
 let schemaReady: Promise<void> | null = null;
@@ -215,6 +228,21 @@ export function rowToChecks(row: Record<string, unknown> | undefined, orderId: s
   };
 }
 
+function rowToReturn(row: Record<string, unknown>): ShopReturn {
+  return {
+    id: String(row.id),
+    orderId: String(row.order_id),
+    reason: String(row.reason ?? ''),
+    description: String(row.description ?? ''),
+    createdAt: String(row.created_at ?? ''),
+    status: String(row.status ?? ''),
+    rmaNumber: String(row.rma_number ?? ''),
+    returnShipped: asBool(row.return_shipped),
+    creditReceived: asBool(row.credit_received),
+    remedyDone: asBool(row.remedy_done),
+  };
+}
+
 const ORDER_COLUMNS = `
   id, ref, state, customer_name, customer_email, customer_phone, delivery_address, delivery_mode,
   payment_rail, total_inc_gst_cents, gst_cents, amount_due_cents, deposit_cents, created_at,
@@ -271,6 +299,9 @@ export interface ShopOrderStore {
   getChecks(orderId: string): Promise<SupplierChecks>;
   saveChecks(checks: SupplierChecks): Promise<void>;
   listOrders(): Promise<ShopOrder[]>;
+  insertReturn(row: ShopReturn): Promise<void>;
+  listReturns(orderId: string): Promise<ShopReturn[]>;
+  saveReturn(row: ShopReturn): Promise<void>;
 }
 
 export function createPgOrderStore(pool: Pool = getSharedPool()): ShopOrderStore {
@@ -432,6 +463,36 @@ export function createPgOrderStore(pool: Pool = getSharedPool()): ShopOrderStore
     async listOrders() {
       const result = await pool.query(`SELECT ${ORDER_COLUMNS} FROM shop_orders ORDER BY created_at DESC, ref DESC`);
       return result.rows.map((row) => rowToOrder(row as Record<string, unknown>));
+    },
+    async insertReturn(row) {
+      await pool.query(
+        `INSERT INTO shop_returns (
+          id, order_id, reason, description, created_at, status, rma_number, return_shipped, credit_received, remedy_done
+        ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
+        [row.id, row.orderId, row.reason, row.description, row.createdAt, row.status, row.rmaNumber, row.returnShipped, row.creditReceived, row.remedyDone],
+      );
+    },
+    async listReturns(orderId) {
+      const result = await pool.query(
+        `SELECT id, order_id, reason, description, created_at, status, rma_number, return_shipped, credit_received, remedy_done
+         FROM shop_returns WHERE order_id = $1 ORDER BY created_at, id`,
+        [orderId],
+      );
+      return result.rows.map((row) => rowToReturn(row as Record<string, unknown>));
+    },
+    async saveReturn(row) {
+      await pool.query(
+        `UPDATE shop_returns SET
+          reason = $2,
+          description = $3,
+          status = $4,
+          rma_number = $5,
+          return_shipped = $6,
+          credit_received = $7,
+          remedy_done = $8
+        WHERE id = $1 AND order_id = $9`,
+        [row.id, row.reason, row.description, row.status, row.rmaNumber, row.returnShipped, row.creditReceived, row.remedyDone, row.orderId],
+      );
     },
   };
 }

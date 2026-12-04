@@ -35,7 +35,7 @@ function textField(value: unknown, max: number): string {
   return value.replace(/[\r\n]+/g, ' ').trim().slice(0, max);
 }
 
-function fail(status: number, code: string, error: string): CreateOrderResult {
+function fail(status: number, code: string, error: string): { ok: false; status: number; code: string; error: string } {
   return { ok: false, status, code, error };
 }
 

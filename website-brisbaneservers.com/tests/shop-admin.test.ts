@@ -46,7 +46,7 @@ function call(route: typeof listOrders, path: string, token: string | null, meth
       },
       body: body ? JSON.stringify(body) : undefined,
     }),
-  } as Parameters<typeof listOrders>[0]);
+  } as unknown as Parameters<typeof listOrders>[0]);
 }
 
 beforeEach(() => {
