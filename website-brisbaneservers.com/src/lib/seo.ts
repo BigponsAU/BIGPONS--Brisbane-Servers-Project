@@ -65,7 +65,7 @@ export function buildWebSiteJsonLd(siteOrigin: string, description: string): Rec
 export function buildOrganizationJsonLd(siteOrigin: string): Record<string, unknown> {
   return {
     '@type': 'Organization',
-    name: SEO_BRAND,
+    name: 'BIGPONS',
     url: siteOrigin,
     email: 'support@brisbaneservers.com',
     logo: buildCanonicalUrl('/src/logo.png', siteOrigin),
@@ -120,7 +120,7 @@ export function buildArticleJsonLd(input: ArticleJsonLdInput): Record<string, un
     inLanguage: 'en-AU',
     publisher: {
       '@type': 'Organization',
-      name: SEO_BRAND,
+      name: 'BIGPONS',
     },
   };
 

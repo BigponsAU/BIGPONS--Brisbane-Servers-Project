@@ -268,7 +268,7 @@ export function topicOpportunityCards(topic: Topic, industry: Industry): HubCard
 export const resourceHubShared = {
   industryTopicsTitle: 'Topics that change decisions',
   industryTopicsLead:
-    'Each topic gathers guides, playbooks, and published resources with context, evidence, and practical next steps in one place, consistent with how Brisbane Servers consults.',
+    'Each topic gathers notes with context and practical next steps. They are background for a quote from BIGPONS, not a price list and not measured client results.',
   publishedTitle: 'Published guides',
   publishedLead:
     'Voice-validated resources with practical recommendations. Open a guide for full detail or discuss application within your operating context.',

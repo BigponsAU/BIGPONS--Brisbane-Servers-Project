@@ -10,7 +10,7 @@ export const brisbane2032Infrastructure = {
     'Brisbane 2032 network implementation objective: hardware, capacity, and structured delivery — with Resources and BIGPONS-captured history for inference from past evidence to future contemplation.',
 
   hero: {
-    eyebrow: 'Civic infrastructure · Brisbane Servers project',
+    eyebrow: 'Civic context · published by BIGPONS',
     title: 'Brisbane 2032 and the network the city must build',
     subtitle:
       'The Olympic and Paralympic Games in 2032 are a once-in-a-generation concentration of people, media, transport, venues, and digital services. That moment only works if data networking hardware, backbone capacity, and implementation structure are developed on purpose — through the decade ahead and for the event itself.',
@@ -123,7 +123,7 @@ export const brisbane2032Infrastructure = {
       eyebrow: 'Brisbane Servers project',
       title: 'Why this site documents the imperative',
       byline:
-        'Brisbane Servers is a BIGPONS practice: evidence-led consulting and delivery for Australian businesses. We are not the Olympic organising authority — we document why structured network and platform work matters for this city, and we help teams who must implement under real constraints.',
+        'This site is published by BIGPONS (sole trader Matthew O\'Donnell, ABN 93 297 393 962). We are not the Olympic organising authority, and we do not operate a data facility. An owned Brisbane or Queensland facility is a long-term direction, only if demand proves it. Today we quote hardware and software (pre-ordered and drop-shipped), fixed-price bundles, and optional setup, support and backup.',
       commitments: [
         {
           title: 'Truth over hype',

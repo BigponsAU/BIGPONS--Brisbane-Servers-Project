@@ -14,8 +14,8 @@ const { variant, class: className = '' } = Astro.props;
 const proofPoints = valueProposition.home.proofPanel.points;
 const offerings = [
   { label: 'Resources', detail: 'Industry guides & evidence', href: sitePath('/resources') },
-  { label: 'Case studies', detail: 'Measurable outcomes', href: sitePath('/case-studies') },
-  { label: 'Projects', detail: 'Live delivery proof', href: sitePath('/projects') },
+  { label: 'Scenarios', detail: 'Illustrations, not client results', href: sitePath('/case-studies') },
+  { label: 'Projects', detail: 'Quotes and public links', href: sitePath('/projects') },
   { label: 'Account workspace', detail: 'Reviewed inference corpus', href: sitePath('/account') },
 ];
 const uid = `ctx-${Math.random().toString(36).slice(2, 9)}`;
@@ -25,8 +25,8 @@ const uid = `ctx-${Math.random().toString(36).slice(2, 9)}`;
   class:list={['section-context-visual', `section-context-visual--${variant}`, className]}
   aria-label={
     variant === 'engagement-proof'
-      ? 'How engagements stay grounded: senior attention, tooling where it earns, reusable documentation'
-      : 'What Brisbane Servers offers: resources, case studies, projects, and voice portal'
+      ? 'How a quote stays grounded: direct attention, tooling where it earns, reusable documentation'
+      : 'What BIGPONS publishes: resources, illustrative scenarios, projects, and the account workspace'
   }
 >
   <svg class="section-context-visual__defs" aria-hidden="true" focusable="false">
