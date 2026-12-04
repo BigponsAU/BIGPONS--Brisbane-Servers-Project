@@ -41,9 +41,9 @@ const currentPath = '/projects';
         <div class="projects-page-lead__grid">
           <div class="projects-page-lead__copy">
             <SectionIntro
-              eyebrow="Proof you can open today"
+              eyebrow="Public links"
               title="Public web presences"
-              byline="Sites and apps you can open in the browser today. The list is short on purpose; we expand it when new work is live and clients approve a public link."
+              byline="A short list of sites that can be opened in a browser. A link is added only when the client has approved it. It is not a measured case study."
             />
           </div>
           <div class="projects-page-lead__showcase">
@@ -59,30 +59,30 @@ const currentPath = '/projects';
       <div class="phi-line-vertical"></div>
       <div class="container">
         <SectionIntro
-          eyebrow="How we deliver"
-          title="Our project approach"
-          byline="Every engagement follows a clear value framework: understand your operating context, test what is feasible within constraints, and deliver solutions that perform in practice."
+          eyebrow="How a quote is put together"
+          title="Supply, then optional setup"
+          byline="The current offer is product-led. Services such as setup, support and backup are add-ons on the same fixed quote."
         />
 
         <CardGrid columns={2} style="margin-top: var(--space-2xl);">
           <Card
-            title="Assessment phase"
-            description="We start with facts: business scale, budget limits, available incentives, industry obligations, and strategic priorities."
+            title="What you need"
+            description="We start from the hardware, software, storage or licensing you actually need, and from constraints such as budget and timing."
             featureGlyph="semantic-search"
           />
           <Card
-            title="Solution design"
-            description="Recommendations are designed around your operating reality, including phased delivery, grant-aligned options, and cost-effective alternatives."
+            title="A fixed quote"
+            description="The quote is a fixed price. It is not an hourly rate, and the dollar amount is not published on this site."
             featureGlyph="design"
           />
           <Card
-            title="Implementation"
-            description="We deliver with your team, ensuring systems are configured correctly, staff are supported, and workflows integrate with existing operations."
+            title="Pre-order and drop-ship"
+            description="Hardware and software are sourced through distributors, pre-ordered and drop-shipped. No stock is held."
             featureGlyph="delivery"
           />
           <Card
-            title="Results and documentation"
-            description="Each project records measurable outcomes, lessons learned, and implementation detail to support future decision-making."
+            title="Add-ons if you want them"
+            description="Setup, support and backup can be included in the same quote. They are not assumed, and they are not billed by the hour."
             featureGlyph="results"
           />
         </CardGrid>
@@ -110,7 +110,7 @@ const currentPath = '/projects';
           </p>
           <p>
             <strong>Evidence-based recommendations:</strong>{' '}
-            <SemanticText text="Recommendations are supported by documented delivery patterns, implementation detail, and measurable outcomes from comparable scenarios." semanticLevel="normal" isChild={true} />
+            <SemanticText text="A recommendation is the quote itself. Illustrative scenarios on this site are not measured client results." semanticLevel="normal" isChild={true} />
           </p>
           <p>
             <strong>Practical implementation:</strong>{' '}
@@ -118,14 +118,14 @@ const currentPath = '/projects';
           </p>
           <p>
             <strong>Measurable outcomes:</strong>{' '}
-            <SemanticText text="Success criteria are defined upfront and results are documented transparently so stakeholders can make informed decisions." semanticLevel="normal" isChild={true} />
+            <SemanticText text="The quote states what is included. This site does not publish before-and-after figures or dollar amounts." semanticLevel="normal" isChild={true} />
           </p>
         </div>
 
         <aside class="projects-highlight-band" aria-labelledby="projects-case-studies-heading">
-          <h3 id="projects-case-studies-heading">Why case studies matter</h3>
+          <h3 id="projects-case-studies-heading">How to read the scenarios</h3>
           <p>
-            <SemanticText text="Each case study documents a real engagement and outcome. You can review context, options considered, and delivery results to evaluate fit before committing." semanticLevel="normal" isChild={true} />
+            <SemanticText text="The write-ups are illustrative scenarios, not verified client engagements. They do not publish measured results or prices." semanticLevel="normal" isChild={true} />
           </p>
         </aside>
       </div>
@@ -139,9 +139,9 @@ const currentPath = '/projects';
       <div class="phi-lateral-angular-4"></div>
       <div class="container">
         <SectionIntro
-          eyebrow="Case studies and patterns"
-          title="Projects by industry"
-          byline="Each project demonstrates the framework in action: context first, feasibility second, then tailored delivery for Brisbane and Australian businesses."
+          eyebrow="Illustrative scenarios"
+          title="Scenarios by industry"
+          byline="Each card is an illustration: context first, then a shape a quote could take. They are not verified client results."
         />
         
         <IndustryFilters />
@@ -161,7 +161,7 @@ const currentPath = '/projects';
                 .map((h) => h.label)
                 .join(', ')}{' '}
               currently include overview guides while topic libraries expand — see{' '}
-              <a href={sitePath('/case-studies')}>case studies</a> and{' '}
+              <a href={sitePath('/case-studies')}>illustrative scenarios</a> and{' '}
               <a href={sitePath('/resources')}>resources</a> for what is live now.
             </p>
           )
@@ -222,11 +222,11 @@ const currentPath = '/projects';
         <SectionIntro
           eyebrow="Next step"
           title="Getting started"
-          byline="Review case studies and public sites, then book a consultation. We will map feasibility, relevant incentives, and a practical first phase of work."
+          byline="Read the illustrative scenarios if you want background, then ask for a quote. Grant or tax comments are general — confirm them with your adviser."
         />
 
         <div class="projects-cta-row">
-          <a href={sitePath('/case-studies')} class="btn btn-primary">View case studies</a>
+          <a href={sitePath('/case-studies')} class="btn btn-primary">View scenarios</a>
           <a href={sitePath('/resources')} class="btn btn-secondary">Explore resources</a>
           <a href={sitePath('/services')} class="btn btn-secondary">Our services</a>
         </div>

@@ -16,7 +16,7 @@ import { normalizeTopicSlug } from './resource-slug';
 
 export const HOME_CRUMB: BreadcrumbItem = { label: 'Home', href: '/' };
 export const RESOURCES_CRUMB: BreadcrumbItem = { label: 'Resources', href: '/resources' };
-export const CASE_STUDIES_CRUMB: BreadcrumbItem = { label: 'Case studies', href: '/case-studies' };
+export const CASE_STUDIES_CRUMB: BreadcrumbItem = { label: 'Illustrative scenarios', href: '/case-studies' };
 
 export type ContentPageSeoOptions = {
   path: string;
@@ -87,7 +87,7 @@ export function caseStudyDetailSeo(
     breadcrumbs: [HOME_CRUMB, CASE_STUDIES_CRUMB, { label: study.cardTitle }],
     headline: study.heroTitle,
     description: study.metaDescription,
-    articleSection: 'Case studies',
+    articleSection: 'Illustrative scenarios',
   });
 }
 
@@ -101,10 +101,10 @@ export function caseStudiesHubSeo(
     path: '/case-studies',
     siteOrigin,
     baseUrl,
-    breadcrumbs: [HOME_CRUMB, { label: 'Case studies' }],
-    headline: 'Case studies',
+    breadcrumbs: [HOME_CRUMB, { label: 'Illustrative scenarios' }],
+    headline: 'Illustrative scenarios',
     description,
-    articleSection: 'Case studies',
+    articleSection: 'Illustrative scenarios',
     collectionItems: studies.map((study) => ({
       name: study.cardTitle,
       path: `/case-studies/${study.slug}`,

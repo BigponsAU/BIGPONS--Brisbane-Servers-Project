@@ -72,7 +72,7 @@ const { structuredData, breadcrumbs: breadcrumbItems } = resourcesHubSeo(
         <SectionIntro
           eyebrow="Evidence-led guidance"
           title="How these resources help you decide"
-          byline="Industry-specific guides reviewed for voice consistency, practical relevance, and evidence quality, aligned with how Brisbane Servers consults in practice."
+          byline="Industry notes for background before a quote. They are not a price list, and they are not measured client results. Drafting may be software-assisted and is reviewed before publication."
         />
         <p class="section-description section-intro__byline" style="margin-top: calc(-1 * var(--space-md)); max-width: 62ch;">
           <SemanticText text={resourceVoiceInterconnection.headline} semanticLevel="normal" isChild={true} />
@@ -135,11 +135,6 @@ const { structuredData, breadcrumbs: breadcrumbItems } = resourcesHubSeo(
                   <span style="color: var(--text-secondary);">
                     {resource.industry} • {resource.topic}
                   </span>
-                  {resource.metadata?.voiceScore && (
-                    <span style="padding: var(--space-xs) var(--space-sm); background: var(--primary-light); color: var(--primary-dark); border-radius: var(--border-radius-sm);">
-                      {Math.round(resource.metadata.voiceScore * 100)}% match
-                    </span>
-                  )}
                 </div>
               </Card>
             ))}
@@ -176,7 +171,7 @@ const { structuredData, breadcrumbs: breadcrumbItems } = resourcesHubSeo(
           />
           <Card
             title="Reviewed for consistency"
-            description="Published guides are scored against our voice profile so tone stays evidence-led and implementation-ready; scores above 80% indicate strong alignment."
+            description="Public guides may be drafted with software assistance and are reviewed before publication. Internal drafting scores are not shown on this site."
             featureGlyph="verified"
           />
         </CardGrid>

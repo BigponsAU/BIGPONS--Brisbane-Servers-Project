@@ -1,6 +1,6 @@
 {
   "version": "1.1",
-  "lastUpdated": "2026-10-28",
+  "lastUpdated": "2026-12-04",
   "items": [
     {
       "id": "professional-services-index",
@@ -392,44 +392,44 @@
     },
     {
       "id": "case-retail-inventory-ecommerce",
-      "title": "Retail: inventory and e-commerce integration — case study",
-      "description": "Grant-assisted inventory and e-commerce integration for a Brisbane retail SME — time saved, accuracy improved, and a platform sized for growth.",
+      "title": "Retail: inventory and e-commerce integration — illustrative scenario",
+      "description": "Illustrative scenario, not a client engagement: how a quoted inventory and e-commerce setup might be phased. No measured results or prices.",
       "url": "case-studies/retail-inventory-ecommerce/index.html",
       "keywords": [
-        "retail: inventory and e-commerce integration — case study",
+        "retail: inventory and e-commerce integration — illustrative scenario",
         "retail",
         "retail-inventory-ecommerce"
       ]
     },
     {
       "id": "case-gallery-semantic-search",
-      "title": "Gallery: semantic search and categorisation — case study",
-      "description": "Australian art gallery: semantic product categorisation and NLP-powered collection search so visitors explore by style, theme, and technique — not folder names.",
+      "title": "Gallery: semantic search and categorisation — illustrative scenario",
+      "description": "Illustrative scenario, not a client engagement: how a gallery catalogue might be tagged and searched. No measured visitor results.",
       "url": "case-studies/gallery-semantic-search/index.html",
       "keywords": [
-        "gallery: semantic search and categorisation — case study",
+        "gallery: semantic search and categorisation — illustrative scenario",
         "retail",
         "gallery-semantic-search"
       ]
     },
     {
       "id": "case-healthcare-patient-management",
-      "title": "Healthcare: patient management system — case study",
-      "description": "APP-aligned patient management for a Brisbane practice — secure records, automated appointments, and phased rollout without compromising care.",
+      "title": "Healthcare: patient management system — illustrative scenario",
+      "description": "Illustrative scenario, not a client engagement. Designed with the Australian Privacy Principles in mind. Not a compliance guarantee, and no measured results.",
       "url": "case-studies/healthcare-patient-management/index.html",
       "keywords": [
-        "healthcare: patient management system — case study",
+        "healthcare: patient management system — illustrative scenario",
         "healthcare",
         "healthcare-patient-management"
       ]
     },
     {
       "id": "case-professional-services-database",
-      "title": "Professional services: spreadsheet to database — case study",
-      "description": "Australian professional services SME: from spreadsheet chaos to a governed database, semantic search, and automated reporting — less rework, clearer truth.",
+      "title": "Professional services: spreadsheet to database — illustrative scenario",
+      "description": "Illustrative scenario, not a client engagement: how a firm might move off spreadsheets. No measured time savings or prices.",
       "url": "case-studies/professional-services-database/index.html",
       "keywords": [
-        "professional services: spreadsheet to database — case study",
+        "professional services: spreadsheet to database — illustrative scenario",
         "professional-services",
         "professional-services-database"
       ]

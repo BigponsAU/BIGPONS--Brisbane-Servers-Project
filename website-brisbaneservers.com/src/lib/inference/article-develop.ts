@@ -191,7 +191,7 @@ export function fillArticleToBand(
       topic,
       title: params.title,
       mode,
-      heading: cores[guard % Math.max(1, cores.length)]?.heading || cores[0]?.heading,
+      heading: (cores[guard % Math.max(1, cores.length)]?.heading || cores[0]?.heading) ?? undefined,
     });
     if (countWords(next) <= before) break;
     guard += 1;

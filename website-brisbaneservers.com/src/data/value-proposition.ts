@@ -12,13 +12,13 @@ export const valueProposition = {
    * Default meta / OpenGraph description when a page omits `description`.
    */
   metaDefault:
-    'Brisbane Servers helps Australian businesses build digital presence and operating leverage—websites, automation, integrations, and support—with scope, cost, and outcomes agreed before major spend.',
+    'BIGPONS quotes hardware and software (pre-ordered and drop-shipped, no stock held), fixed-price bundles, Wasabi storage and Microsoft licensing. Setup, support and backup are optional add-ons. Prices are by quote.',
 
   /**
    * One-sentence core promise (reference for intros, pitches, or future components).
    */
   corePromise:
-    'We agree scope, budget, and outcomes up front, then deliver technology—public web presence, automation, and integrations—that matches what we scoped together.',
+    'Hardware, software and fixed-price bundles are quoted before you commit. Setup, support and backup are optional add-ons. No hourly rates, and no prices published on this site.',
 
   audience: 'Australian SMEs and growth-stage teams',
 
@@ -45,14 +45,14 @@ export const valueProposition = {
   },
 
   home: {
-    title: 'Technology consulting for Australian businesses',
+    title: 'Hardware, software and fixed-price bundles',
     description:
-      'Tailored technology consulting for Australian businesses: web applications, automation, integration, and ongoing support—with clear scope and delivery aligned to agreement.',
+      'BIGPONS supplies hardware and software by quote — sourced through distributors, pre-ordered and drop-shipped, with no stock held — plus fixed-price bundles. Setup, support and backup are optional add-ons. Wasabi storage and Microsoft licensing are quoted the same way.',
     heroTitle: 'Access to truth in technology',
     heroSubtitle:
-      'From public web presence and high-performance sites to integrations, automation, and practical delivery, we define scope and budget early, then deliver with transparent trade-offs, visible costs, and measurable outcomes.',
+      'Hardware and software are quoted, pre-ordered and drop-shipped. Fixed-price bundles, Wasabi storage and Microsoft licensing use the same quote. Setup, support and backup are optional add-ons. No hourly rates, and no prices on this site.',
     coreServicesLead:
-      'Technology delivery sized to your business: web presence, automation, and integrations delivered with clear scope, practical sequencing, and decision-ready guidance.',
+      'The current offer is product-led: quoted hardware and software, fixed-price bundles, data storage and Microsoft licensing. Support, setup and backup are add-ons.',
     /** Supporting bands — aligned to site voice: context, evidence, action; scope visible before commit. */
     challengePanel: {
       eyebrow: 'Where initiatives stall',
@@ -100,7 +100,7 @@ export const valueProposition = {
       {
         title: 'Australian market expertise',
         description:
-          'Brisbane-based, serving Australian businesses — local market conditions, regulatory requirements, grant programs, and proven implementation strategies.',
+          'Brisbane-based, serving Australian businesses. Grant or tax comments on this site are general — confirm eligibility and tax treatment with your adviser.',
         icon: 'location',
       },
       {
@@ -138,8 +138,8 @@ export const valueProposition = {
       lead: 'The same constraints that shape recommendations also shape delivery — so documentation remains useful when priorities change.',
       points: [
         {
-          title: 'Senior attention',
-          body: 'A focused client portfolio means each engagement receives direct engineering and consulting capacity, not a hand-off chain.',
+          title: 'Direct attention',
+          body: 'Each quote and supply job is handled by the person doing the work, not passed along a chain.',
         },
         {
           title: 'Tooling where it earns',
@@ -169,7 +169,7 @@ export const valueProposition = {
         },
         {
           title: 'Deliver',
-          body: 'Build and support what we scoped together: web presence, automation, integrations, and documentation you can reuse.',
+          body: 'Supply what the accepted quote covers: hardware, software, a fixed-price bundle, or an add-on such as setup, support or backup.',
         },
       ],
       outcome:
@@ -191,9 +191,9 @@ export const valueProposition = {
 
   about: {
     description:
-      'Brisbane Servers is a BIGPONS practice: tailored consulting and delivery for Australian SMEs—scope and outcomes agreed up front, then work that matches those expectations.',
+      'Matthew O\'Donnell trades as BIGPONS (ABN 93 297 393 962) and publishes brisbaneservers.com. Hardware and software are quoted and drop-shipped. Brisbane Servers is the site name, not a registered business name.',
     heroSubtitle:
-      'We combine enterprise-grade engineering with consulting that respects your constraints. We agree scope, timelines, and outcomes up front—then deliver work that matches those expectations, whether you are building public presence or hardening how you operate behind the scenes.',
+      'Price and scope are agreed in a quote before you commit. Hardware and software are pre-ordered through distributors and drop-shipped — no stock is held. Setup, support and backup are fixed-price add-ons when you want them.',
     correctionsTitle: 'Corrections welcome',
     correctionsBody:
       'If you identify an error, a gap in reasoning, or a challenge to a conclusion we have documented, contact us. Openness to correction is part of how we maintain quality: challenge tests whether our inference chain and evidence base still hold—not whether we avoid scrutiny.',
@@ -221,7 +221,7 @@ export const valueProposition = {
         eyebrow: 'Operator',
         title: 'A BIGPONS project',
         byline:
-          'Brisbane Servers is operated by BIGPONS, providing practical technology expertise to Australian businesses.',
+          'Matthew O\'Donnell trades as BIGPONS (ABN 93 297 393 962). This website is brisbaneservers.com. Brisbane Servers is not a registered business name.',
       },
       sme: {
         eyebrow: 'Australian SMEs',
@@ -234,23 +234,23 @@ export const valueProposition = {
 
   cookies: {
     message:
-      'We use cookies for essential operation, preference storage, and aggregate traffic analysis. By continuing, you consent to that use.',
+      'Essential cookies are always used to run the site. Optional analytics cookies are used only if you choose Accept. Choose Accept or Decline.',
     acceptLabel: 'Accept all',
     declineLabel: 'Decline',
   },
 
   services: {
     description:
-      'Consultation, build, and support—websites, integrations, automation—for Australian teams. Costs, sequencing, and trade-offs visible before you commit.',
-    heroTitle: 'Professional services with practical delivery',
+      'Quoted hardware and software, fixed-price bundles, Wasabi storage and Microsoft licensing. Setup, support and backup are optional add-ons. No hourly rates and no published prices.',
+    heroTitle: 'Quoted supply and fixed-price bundles',
     heroSubtitle:
-      'Consultation, architecture, implementation, and support—from web presence and integrations to automation—with costs, sequencing, and trade-offs visible before you commit.',
+      'Hardware and software are sourced through distributors, pre-ordered and drop-shipped. Bundles are a fixed quote. Setup, support and backup are add-ons. No hourly rates, and no dollar amounts on this site.',
     sections: {
       delivery: {
         eyebrow: 'Engagement model',
         title: 'How delivery works in practice',
         byline:
-          'If requirements are still evolving, that is a valid starting point. We move from current-state assessment to a sequenced plan, with each step testable before further spend.',
+          'Tell us what you need. We quote hardware, software, a fixed-price bundle, or an add-on. Nothing is ordered, and no price is charged, until you accept the quote.',
       },
       valueProfile: {
         eyebrow: 'Recommendation lens',
@@ -294,22 +294,22 @@ export const valueProposition = {
 
   projects: {
     description:
-      'Case studies, delivery patterns, and live client sites—proof of how we connect business context to shipped technology that matches agreed scope.',
-    heroTitle: 'Real projects, measurable outcomes',
+      'Illustrative scenarios for how a quote might be shaped. They are not verified client engagements and they do not publish prices or measured results.',
+    heroTitle: 'Scenarios, not client results',
     heroSubtitle:
-      'Case studies and delivery patterns connect your operating context to architecture, build work, and documentation you can reuse—substantive delivery aligned to what we scope together.',
+      'The write-ups are illustrative. They are not verified client engagements, and they do not publish prices or measured outcomes.',
   },
 
   projectObjective: {
     description:
-      'Modelable objective: implement and document 2032-scale network capacity, capture BIGPONS delivery history on this site, and infer next steps from Resources — past evidence informing future contemplation.',
+      'An owned Brisbane or Queensland data facility is a long-term direction, only if demand proves it. It is not operating today. The current offer is quoted hardware, software and fixed-price bundles.',
     implementationLead:
-      'Networking hardware, backbone capacity, and operational structure are not abstract goals — they are what we implement, measure, and publish so the corpus stays inference-ready.',
+      'BIGPONS does not operate a data facility today. An owned Brisbane or Queensland facility is a long-term direction, built only once demand proves it. Today the offer is quoted hardware and software, fixed-price bundles, and optional setup, support and backup.',
   },
 
   resources: {
     description:
-      'Industry guides on technology, grants, automation, and implementation—evidence-led content for Australian SMEs, consistent with how Brisbane Servers consults. The hub also carries civic-scale context (Brisbane 2032) and BIGPONS-captured history for inference.',
+      'Industry notes for Australian businesses. They are background for a quote, not a price list and not measured client results. Brisbane 2032 material is civic context; BIGPONS does not operate a data facility today.',
     heroTitle: 'Resources and insights',
     heroSubtitle:
       'Practical articles and playbooks—grants, automation, compliance-aware technology—so you can decide with context, evidence, and next actions in one place.',

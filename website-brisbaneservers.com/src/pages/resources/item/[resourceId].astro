@@ -82,11 +82,6 @@ const { structuredData, breadcrumbs: breadcrumbItems } = publishedResourceSeo(
         <span style="font-size: var(--text-sm); color: var(--text-secondary);">
           <strong>Topic:</strong> {topic?.name ?? resource.topic}
         </span>
-        {resource.metadata?.voiceScore && (
-          <span style="font-size: var(--text-sm); padding: var(--space-xs) var(--space-sm); background: var(--primary-light); color: var(--primary-dark); border-radius: var(--border-radius-sm);">
-            <strong>Voice match:</strong> {Math.round(resource.metadata.voiceScore * 100)}%
-          </span>
-        )}
         {resource.generatedAt && (
           <span style="font-size: var(--text-sm); color: var(--text-secondary);">
             <strong>Published:</strong> {new Date(resource.generatedAt).toLocaleDateString('en-AU')}
@@ -102,13 +97,9 @@ const { structuredData, breadcrumbs: breadcrumbItems } = publishedResourceSeo(
 
       <article class="resource-body" set:html={wrapMarkdownDocument(resource.content, infographics)} />
 
-      {resource.metadata?.voiceScore && (
-        <div style="margin-top: var(--space-2xl); padding: var(--space-lg); background: var(--surface-elevated); border-radius: var(--border-radius); border-left: 4px solid var(--primary-color);">
-          <p style="margin: 0; font-size: var(--text-base); color: var(--text-secondary);">
-            <strong>Voice consistency:</strong> This resource matches {Math.round(resource.metadata.voiceScore * 100)}% with the Brisbane Servers voice profile.
-          </p>
-        </div>
-      )}
+      <p style="margin-top: var(--space-2xl); font-size: var(--text-sm); color: var(--text-secondary);">
+        Drafting of public guides may be assisted by software. A person reviews them before they are treated as a quote.
+      </p>
 
       <div style="margin-top: var(--space-2xl);">
         <a href={sitePath(`/resources/${resource.industry}/${normalizeTopicSlug(resource.topic)}`)} class="btn btn-secondary">

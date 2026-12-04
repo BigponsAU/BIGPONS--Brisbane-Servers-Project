@@ -175,13 +175,6 @@ const { structuredData, breadcrumbs: breadcrumbItems } = industryHubSeo(
                   style="margin-top: var(--space-md); display: flex; gap: var(--space-sm); flex-wrap: wrap; align-items: center; font-size: var(--text-sm);"
                 >
                   <span style="color: var(--text-secondary);">Topic: {resource.topic}</span>
-                  {resource.metadata?.voiceScore && (
-                    <span
-                      style="padding: var(--space-xs) var(--space-sm); background: var(--primary-light); color: var(--primary-dark); border-radius: var(--border-radius-sm);"
-                    >
-                      {Math.round(resource.metadata.voiceScore * 100)}% voice match
-                    </span>
-                  )}
                 </div>
               </Card>
             ))}

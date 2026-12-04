@@ -90,11 +90,11 @@ export const navigation: NavItem[] = [
         title: 'Delivery',
         items: [
           { label: 'Projects overview', href: '/projects' },
-          { label: 'All case studies', href: '/case-studies' },
+          { label: 'Illustrative scenarios', href: '/case-studies' },
         ],
       },
       {
-        title: 'Case studies',
+        title: 'Scenarios',
         items: caseStudies.map((study) => ({
           label: study.navLabel ?? study.cardTitle,
           href: `/case-studies/${study.slug}`,
@@ -112,7 +112,7 @@ export const navigation: NavItem[] = [
     groups: [
       projectPurposeGroup,
       {
-        title: 'About Brisbane Servers',
+        title: 'About BIGPONS',
         items: [
           { label: 'About us', href: '/about' },
           { label: 'Corrections welcome', href: '/about#corrections-welcome' },

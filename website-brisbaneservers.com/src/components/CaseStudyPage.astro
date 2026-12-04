@@ -40,7 +40,7 @@ const { structuredData, breadcrumbs: breadcrumbItems } = caseStudyDetailSeo(
   <Breadcrumbs items={breadcrumbItems} />
 
   <Hero
-    eyebrow="BIGPONS · Case study"
+    eyebrow="BIGPONS · Illustrative scenario"
     title={study.heroTitle}
     subtitle={study.heroSubtitle}
   />
@@ -51,6 +51,9 @@ const { structuredData, breadcrumbs: breadcrumbItems } = caseStudyDetailSeo(
       <div class="phi-lateral-horizontal"></div>
       <div class="container">
         <div class="case-study-content">
+          <p class="case-study-notice" role="note">
+            Illustrative scenario. Not a client engagement. No measured results or prices are published here.
+          </p>
           <div class="case-study-meta">
             <div class="case-study-meta__grid">
               {
@@ -102,7 +105,7 @@ const { structuredData, breadcrumbs: breadcrumbItems } = caseStudyDetailSeo(
                   Related resources
                 </a>
                 <a href={sitePath('/case-studies')} class="btn btn-secondary btn-sm">
-                  All case studies
+                  All scenarios
                 </a>
               </p>
             )
@@ -120,6 +123,14 @@ const { structuredData, breadcrumbs: breadcrumbItems } = caseStudyDetailSeo(
 </SiteShell>
 
 <style>
+  .case-study-notice {
+    margin: 0 0 var(--space-xl);
+    padding: var(--space-md) var(--space-lg);
+    background: var(--primary-light);
+    border-radius: var(--border-radius);
+    line-height: 1.6;
+  }
+
   .case-study-meta {
     margin-bottom: var(--space-2xl);
     padding: var(--space-lg);
