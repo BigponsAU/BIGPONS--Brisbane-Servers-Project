@@ -135,7 +135,9 @@ describe('shop slug and policy gates', () => {
   });
 
   it('fails a live build while a policy block is still tbd', () => {
-    expect(checkLivePolicyBlocks(policyBlocks, false)).toEqual([]);
-    expect(checkLivePolicyBlocks(policyBlocks, true).some((issue) => issue.code === 'TBD_WHILE_LIVE')).toBe(true);
+    expect(policyBlocks.every((block) => block.tbd === false)).toBe(true);
+    expect(checkLivePolicyBlocks(policyBlocks, true)).toEqual([]);
+    expect(checkLivePolicyBlocks([{ id: 'sample', text: 'Still open', tbd: true }], false)).toEqual([]);
+    expect(checkLivePolicyBlocks([{ id: 'sample', text: 'Still open', tbd: true }], true).map((issue) => issue.code)).toEqual(['TBD_WHILE_LIVE']);
   });
 });

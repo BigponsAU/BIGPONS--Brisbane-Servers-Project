@@ -4,12 +4,14 @@ export const prerender = true;
 import LegalSection from '../../../components/legal/LegalSection.astro';
 import ShopLegalPage from '../../../components/shop/ShopLegalPage.astro';
 import ShopReviewMarker from '../../../components/shop/ShopReviewMarker.astro';
-import { delivery, deliveryEstimates, seller } from '../../../data/shop/policies';
+import { seller, shopContactLine } from '../../../data/shop/policies';
+import { sitePath } from '../../../lib/site-path';
 
 const toc = [
   { id: 'how-delivery-works', number: 1, title: 'How delivery works' },
   { id: 'estimates', number: 2, title: 'Estimates' },
-  { id: 'seller', number: 3, title: 'Seller' },
+  { id: 'on-arrival', number: 3, title: 'When your goods arrive' },
+  { id: 'seller', number: 4, title: 'Seller' },
 ];
 ---
 
@@ -17,7 +19,7 @@ const toc = [
   title="Delivery"
   description="How BIGPONS delivers shop goods, including drop-ship on a BIGPONS delivery docket."
   currentPath="/shop/policies/delivery"
-  lead="Goods are delivered direct from our supplier on a BIGPONS delivery docket. The quote confirms the window before you accept."
+  lead="Goods are sent straight from our supplier to you, on a BIGPONS delivery docket. Your quote shows the delivery cost and an estimated window before you accept it."
   toc={toc}
   relatedHref="/shop/policies/pre-orders"
   relatedTitle="Pre-orders"
@@ -25,17 +27,46 @@ const toc = [
 >
   <LegalSection id="how-delivery-works" number={1} title="How delivery works">
     <p class="text-content">
-      Goods are delivered direct from our supplier on a BIGPONS delivery docket. The quote states whether metro freight is included or confirmed as its own line before you accept. Availability is confirmed on your quote.
+      We do not hold stock. When you accept a quote and your payment has cleared, we order your goods from our supplier. Our supplier sends them straight to the delivery address on your quote. They arrive with a BIGPONS delivery docket.
     </p>
-    <ShopReviewMarker block={delivery} />
+    <p class="text-content">We deliver to street addresses in Australia. We cannot deliver to PO boxes.</p>
+    <p class="text-content">
+      Your quote shows one total price. That price includes GST and delivery. We never add delivery after you accept a quote.
+    </p>
+    <p class="text-content">
+      Large or heavy items, and delivery outside the Brisbane metro area, can cost more to send. We check the delivery cost to your suburb before we send your quote.
+    </p>
+    <p class="text-content">
+      If your quote has several items, they may come in separate parcels or on different days. There is no extra delivery charge for that.
+    </p>
   </LegalSection>
   <LegalSection id="estimates" number={2} title="Estimates">
     <p class="text-content">
-      A dispatch or arrival window on a quote is an estimate. We tell you if it changes. We do not treat an estimate as a promise.
+      Each quote gives an estimated dispatch and arrival window for your suburb. The window starts when your payment has cleared in our account. We check payments on every business day.
     </p>
-    <ShopReviewMarker block={deliveryEstimates} />
+    <p class="text-content">
+      For items in stock, delivery within the Brisbane metro area is usually 2 to 5 business days after your payment has cleared. Other areas, and freight items, are shown on your quote.
+    </p>
+    <p class="text-content">In this policy, a business day is Monday to Friday, except Queensland public holidays.</p>
+    <p class="text-content">
+      An estimate is our best information at the time. It is not a promise. If it changes, we tell you promptly. If your goods have not arrived within a reasonable time after the estimated window, contact us. You may cancel the order for any goods not yet delivered and we will refund what you paid for them.
+    </p>
   </LegalSection>
-  <LegalSection id="seller" number={3} title="Seller">
+  <LegalSection id="on-arrival" number={3} title="When your goods arrive">
+    <p class="text-content">
+      Please check the goods and the packaging when they arrive. If the packaging is damaged, note that on the courier's paperwork before you sign.
+    </p>
+    <p class="text-content">
+      If anything is damaged, missing or not what you ordered, email us as soon as you can. We ask that you do this within 5 business days if possible, so that we can sort it out with our supplier and the courier quickly. Your rights under the Australian Consumer Law do not depend on this, and they are not cut short if you take longer.
+    </p>
+    <p class="text-content">We are responsible for your goods until they are delivered to the address on your quote.</p>
+    <p class="text-content">If nobody is there to receive a delivery, the courier will leave a card. Contact us to arrange another delivery.</p>
+    <p class="text-content">
+      Faulty goods are covered by our <a href={sitePath('/shop/policies/returns-and-warranty')}>Returns and warranty</a> page.
+    </p>
+  </LegalSection>
+  <LegalSection id="seller" number={4} title="Seller">
     <ShopReviewMarker block={seller} />
+    <p class="text-content">{shopContactLine}</p>
   </LegalSection>
 </ShopLegalPage>

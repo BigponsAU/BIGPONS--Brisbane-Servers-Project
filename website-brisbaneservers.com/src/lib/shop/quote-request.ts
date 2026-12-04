@@ -1,5 +1,5 @@
 import { getPublicItemById, listPublicAddOns } from '../../data/shop/catalogue';
-import { seller } from '../../data/shop/policies';
+import { seller, shopPhoneDisplay } from '../../data/shop/policies';
 import { siteMailboxes } from '../site-mailboxes';
 import { isAuthEmailConfigured, sendAuthEmail } from '../auth-email';
 import { getRuntimeEnv } from '../../utils/runtime-env';
@@ -183,14 +183,15 @@ export function buildQuoteEmails(value: QuoteRequestInput): { notify: QuoteEmail
   const customerText = [
     `Hello ${value.name},`,
     '',
-    'We have your quote request. No payment has been taken. No payment is taken here.',
+    'We have your quote request. No payment has been taken.',
     '',
     'Items:',
     ...lines,
     '',
-    'We reply on business days with one total price including GST and delivery.',
+    'We reply within 2 business days with one total price including GST and delivery.',
     '',
     `Contact: ${siteMailboxes.connect}`,
+    `Phone: ${shopPhoneDisplay}`,
     seller.text,
   ].join('\n');
 

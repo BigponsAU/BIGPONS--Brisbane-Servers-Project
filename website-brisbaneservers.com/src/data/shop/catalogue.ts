@@ -3,7 +3,7 @@
  */
 import { bundles } from './bundles';
 import { categories } from './categories';
-import { preOrder } from './policies';
+import { preOrderItemBanner } from './policies';
 import { products } from './products';
 import { services } from './services';
 import type { Bundle, DeliveryMode, Product, ServiceAddOn } from './types';
@@ -61,7 +61,7 @@ function categorySentence(slug: string): string {
 
 function deliveryCopy(mode: DeliveryMode, freight: Product['freight'] | null, extra?: string): string {
   const parts = [
-    mode === 'pre_order' ? preOrder.text : 'Delivered direct from our supplier on a BIGPONS delivery docket.',
+    mode === 'pre_order' ? preOrderItemBanner('') : 'Delivered direct from our supplier on a BIGPONS delivery docket.',
     freight === 'included_metro'
       ? 'Metro delivery is included and confirmed on the quote.'
       : 'Delivery is confirmed on the quote.',

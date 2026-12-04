@@ -82,7 +82,10 @@ describe('quote email', () => {
     expect(emails.notify.subject.startsWith('Shop quote:')).toBe(true);
     expect(emails.notify.to).toBe(siteMailboxes.connect);
     expect(emails.customer.text).toContain('Example Metro Switch');
-    expect(emails.customer.text).toContain('No payment is taken here');
+    expect(emails.customer.text).toContain('No payment has been taken.');
+    expect(emails.customer.text).toContain('within 2 business days');
+    expect(emails.customer.text).toContain('0490 478 864');
+    expect(emails.customer.text).not.toContain('No payment is taken here');
     expect(combined).not.toMatch(/\$\d/);
     expect(combined).not.toContain(products[0]?.supplier.stockCode ?? 'EXAMPLE-STOCK');
     expect(combined).not.toMatch(/dealerex|rrpex|stockCode/i);

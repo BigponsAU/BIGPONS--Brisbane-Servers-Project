@@ -4,14 +4,21 @@ export const prerender = true;
 import LegalSection from '../../components/legal/LegalSection.astro';
 import ShopLegalPage from '../../components/shop/ShopLegalPage.astro';
 import ShopReviewMarker from '../../components/shop/ShopReviewMarker.astro';
-import { consumerGuarantees, goodsTermsReview, seller } from '../../data/shop/policies';
+import { consumerGuarantees, shopContactLine, shopPhoneDisplay } from '../../data/shop/policies';
+import { sitePath } from '../../lib/site-path';
 
 const toc = [
   { id: 'goods', number: 1, title: 'These terms' },
-  { id: 'quote', number: 2, title: 'Quotes' },
-  { id: 'guarantees', number: 3, title: 'Consumer guarantees' },
-  { id: 'review', number: 4, title: 'Review' },
-  { id: 'seller', number: 5, title: 'Seller' },
+  { id: 'quote', number: 2, title: 'Quotes and ordering' },
+  { id: 'price-and-payment', number: 3, title: 'Price and payment' },
+  { id: 'supply', number: 4, title: 'Supply and delivery' },
+  { id: 'guarantees', number: 5, title: 'Consumer guarantees' },
+  { id: 'cancelling', number: 6, title: 'Cancelling' },
+  { id: 'services', number: 7, title: 'Setup and support add-ons' },
+  { id: 'your-information', number: 8, title: 'Your information' },
+  { id: 'complaints', number: 9, title: 'Complaints' },
+  { id: 'law', number: 10, title: 'Law' },
+  { id: 'changes', number: 11, title: 'Changes' },
 ];
 ---
 
@@ -19,7 +26,7 @@ const toc = [
   title="Goods terms"
   description="Terms for goods supplied by BIGPONS. These terms are separate from the website terms of service."
   currentPath="/shop/terms"
-  lead="These terms cover goods supplied by BIGPONS. They stand apart from the website terms of service."
+  lead="These terms cover goods we supply and any setup or support add-ons on the same quote. They are separate from the website terms of service. Nothing in them limits the rights you have under the Australian Consumer Law."
   toc={toc}
   relatedHref="/shop/policies/returns-and-warranty"
   relatedTitle="Returns and warranty"
@@ -27,24 +34,133 @@ const toc = [
 >
   <LegalSection id="goods" number={1} title="These terms">
     <p class="text-content">
-      These terms apply to goods you ask us to quote and, if you accept, to supply. The website terms of service are not the terms for those goods. Consumer guarantees are not limited by those website terms.
+      These terms apply when you ask us for a quote and, if you accept it, to the goods and services on that quote. The website terms of service do not apply to those goods. Our <a href={sitePath('/shop/policies/delivery')}>Delivery</a>, <a href={sitePath('/shop/policies/payments')}>Payments</a>, <a href={sitePath('/shop/policies/pre-orders')}>Pre-orders</a> and <a href={sitePath('/shop/policies/returns-and-warranty')}>Returns and warranty</a> pages are part of these terms.
     </p>
-  </LegalSection>
-  <LegalSection id="quote" number={2} title="Quotes">
     <p class="text-content">
-      A quote request is not an order and not a payment. No payment is taken here. If you accept a quote, the accepted quote states the goods, the total including GST and delivery, and the next step.
+      The seller is Matthew Pons O'Donnell trading as BIGPONS, ABN 93 297 393 962. {shopContactLine}
+    </p>
+    <p class="text-content">If you are ordering for a business, you confirm that you have authority to do so.</p>
+    <p class="text-content">
+      The terms in force on the day we send your quote are the terms for that order. We do not change them after you accept.
     </p>
   </LegalSection>
-  <LegalSection id="guarantees" number={3} title="Consumer guarantees">
+  <LegalSection id="quote" number={2} title="Quotes and ordering">
+    <p class="text-content">A quote request is not an order and not a payment. No payment is taken on the quote form.</p>
+    <p class="text-content">
+      We reply with a quote within 2 business days. The quote states the goods, the quantity, the total price including GST and delivery, the estimated delivery window, how to pay, and the date the quote ends. A quote is valid for 7 days.
+    </p>
+    <p class="text-content">
+      You accept a quote by telling us you accept it and paying as the quote says. Your order is confirmed when your payment has cleared in our account and we send you an order confirmation. We email you again when we place your order with our supplier.
+    </p>
+    <p class="text-content">
+      Stock and delivery estimates on a quote are checked on the day we send it. They can change after that, for example if our supplier runs out. If that happens before we place your order, we will tell you and you can cancel for a full refund.
+    </p>
+    <p class="text-content">
+      If you need goods for a particular purpose, tell us before you accept the quote, so that we can check they suit it. Please check the item description on the quote. We describe items using the manufacturer's information.
+    </p>
+  </LegalSection>
+  <LegalSection id="price-and-payment" number={3} title="Price and payment">
+    <p class="text-content">
+      Prices include GST and are in Australian dollars. The quote shows one total price. The price on an accepted quote does not change. See <a href={sitePath('/shop/policies/payments')}>Payments</a>.
+    </p>
+    <p class="text-content">
+      If we cannot supply goods at the quoted price, we refund you in full. We will not ask you to pay more after you have accepted a quote.
+    </p>
+  </LegalSection>
+  <LegalSection id="supply" number={4} title="Supply and delivery">
+    <p class="text-content">
+      We do not hold stock. We order your goods from our supplier after your payment clears. They are delivered to the address on your quote. See <a href={sitePath('/shop/policies/delivery')}>Delivery</a>.
+    </p>
+    <p class="text-content">Goods are new, unless the quote says otherwise.</p>
+    <p class="text-content">
+      Ownership of the goods passes to you when you have paid in full. We are responsible for the goods until they are delivered to the address on your quote.
+    </p>
+    <p class="text-content">
+      Delivery windows are estimates. If something outside our control delays your order, such as a supplier or courier delay, we tell you promptly. If the goods do not arrive within a reasonable time, you can cancel for any goods not yet delivered and we refund what you paid for them.
+    </p>
+  </LegalSection>
+  <LegalSection id="guarantees" number={5} title="Consumer guarantees">
     <ShopReviewMarker block={consumerGuarantees} />
-  </LegalSection>
-  <LegalSection id="review" number={4} title="Review">
     <p class="text-content">
-      The wording on this page is a working draft for review. It is not a substitute for advice on the Australian Consumer Law.
+      Nothing in these terms excludes, restricts or modifies those guarantees or any other right you have under the Australian Consumer Law. If a term appears to do that, it does not apply to that extent. See <a href={sitePath('/shop/policies/returns-and-warranty')}>Returns and warranty</a> for how to make a claim.
     </p>
-    <ShopReviewMarker block={goodsTermsReview} />
   </LegalSection>
-  <LegalSection id="seller" number={5} title="Seller">
-    <ShopReviewMarker block={seller} />
+  <LegalSection id="cancelling" number={6} title="Cancelling">
+    <p class="text-content">
+      You can cancel before we place the order with our supplier, and we refund you in full. After that, you can cancel only as set out in <a href={sitePath('/shop/policies/returns-and-warranty')}>Returns and warranty</a> and the law.
+    </p>
+    <p class="text-content">
+      We may cancel an order if the goods are no longer available, if we cannot supply at the quoted price, if we cannot confirm your payment or identity, or if a price on our site or quote was a clear mistake. If we cancel, we refund everything you paid, within 10 business days.
+    </p>
+    <p class="text-content">
+      Pre-orders have their own rules. See <a href={sitePath('/shop/policies/pre-orders')}>Pre-orders</a>.
+    </p>
+  </LegalSection>
+  <LegalSection id="services" number={7} title="Setup and support add-ons">
+    <p class="text-content">
+      If your quote includes setup or support, we supply it with due care and skill, at the fixed price on the quote, for the scope the quote describes. The Australian Consumer Law guarantees for services apply and cannot be excluded.
+    </p>
+    <p class="text-content">Our goods and services come with guarantees that cannot be excluded under the Australian Consumer Law. For major failures with the service, you are entitled:</p>
+    <ul>
+      <li>to cancel your service contract with us; and</li>
+      <li>to a refund for the unused portion, or to compensation for its reduced value.</li>
+    </ul>
+    <p class="text-content">
+      You are also entitled to choose a refund or replacement for major failures with goods. If a failure with the goods or a service does not amount to a major failure, you are entitled to have the failure rectified in a reasonable time. If this is not done you are entitled to a refund for the goods and to cancel the contract for the service and obtain a refund of any unused portion.
+    </p>
+    <p class="text-content">
+      You are also entitled to be compensated for any other reasonably foreseeable loss or damage from a failure in the goods or service.
+    </p>
+    <p class="text-content">
+      Software and licences are supplied under the software maker's own terms. We tell you which terms apply on the quote. Once a licence or download has been delivered, our change-of-mind rule in <a href={sitePath('/shop/policies/returns-and-warranty')}>Returns and warranty</a> applies.
+    </p>
+  </LegalSection>
+  <LegalSection id="your-information" number={8} title="Your information">
+    <p class="text-content">
+      This section is our privacy notice for quote requests. It is the same notice shown in short form beside the quote form.
+    </p>
+    <p class="text-content">
+      Who we are. Matthew Pons O'Donnell trading as BIGPONS, ABN 93 297 393 962. Email connect@brisbaneservers.com. Phone {shopPhoneDisplay}.
+    </p>
+    <p class="text-content">
+      What we collect. Your name, email address, delivery suburb and postcode, and your notes and the items you ask about. Your phone number, if you choose to give it. If you accept a quote, we also collect your full delivery address and, for a business, your business name and ABN. The page you sent the request from is recorded with it. We also use technical details such as your IP address to protect the form from misuse.
+    </p>
+    <p class="text-content">
+      Why. To prepare and send your quote, to reply to you, and, if you accept it, to take payment, order and deliver your goods, issue your tax invoice and deal with any problem. We also use it to meet tax and other legal duties. We do not use it for anything else.
+    </p>
+    <p class="text-content">
+      Who sees it. Our hosting and email providers (these include Cloudflare and the service that sends our emails). If you accept a quote: our supplier and the courier, who need your name, delivery address and contact details to deliver your goods, and Stripe, if you pay by card. We do not sell your information.
+    </p>
+    <p class="text-content">
+      Overseas. Some of these providers store or process information outside Australia, including in the United States.
+    </p>
+    <p class="text-content">
+      If you do not give it. We cannot quote or deliver without your name, email, suburb and postcode. Everything else is optional.
+    </p>
+    <p class="text-content">
+      Marketing. We do not add you to a mailing list because you asked for a quote. The emails we send about your quote are about that quote only. If we ever want to send you marketing, we will ask you separately, and every such message will have an easy way to unsubscribe.
+    </p>
+    <p class="text-content">
+      Keeping it safe, and for how long. We take reasonable steps to protect your information from misuse, loss and unauthorised access. We keep quote requests that do not become orders for 12 months, then delete them. We keep records of orders and payments for as long as the law requires.
+    </p>
+    <p class="text-content">
+      Your rights. You can ask to see the information we hold about you, ask us to correct it, or ask us to delete it, unless we need to keep it by law. Email connect@brisbaneservers.com. We reply within 2 business days. If you are not happy with how we handled your information, tell us first. You can also contact the Office of the Australian Information Commissioner at oaic.gov.au.
+    </p>
+    <p class="text-content">
+      More. Our general <a href={sitePath('/privacy-policy')}>Privacy Policy</a> also applies.
+    </p>
+  </LegalSection>
+  <LegalSection id="complaints" number={9} title="Complaints">
+    <p class="text-content">
+      If you have a complaint, email connect@brisbaneservers.com with "Complaint" in the subject. We reply with the outcome within 10 business days. If we cannot sort it out, you can contact the Queensland Office of Fair Trading through 13 QGOV (13 74 68).
+    </p>
+  </LegalSection>
+  <LegalSection id="law" number={10} title="Law">
+    <p class="text-content">These terms are governed by the law of Queensland. You may also bring a claim in any court that has power to hear it.</p>
+  </LegalSection>
+  <LegalSection id="changes" number={11} title="Changes">
+    <p class="text-content">
+      We may update these terms for future orders. The terms that applied on the day we sent your quote continue to apply to that quote and order. The date at the top of this page shows when it was last updated.
+    </p>
   </LegalSection>
 </ShopLegalPage>

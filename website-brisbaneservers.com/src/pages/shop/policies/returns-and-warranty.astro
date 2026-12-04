@@ -4,13 +4,15 @@ export const prerender = true;
 import LegalSection from '../../../components/legal/LegalSection.astro';
 import ShopLegalPage from '../../../components/shop/ShopLegalPage.astro';
 import ShopReviewMarker from '../../../components/shop/ShopReviewMarker.astro';
-import { changeOfMind, consumerGuarantees, seller } from '../../../data/shop/policies';
+import { consumerGuarantees, seller, shopContactLine } from '../../../data/shop/policies';
 
 const toc = [
   { id: 'consumer-guarantees', number: 1, title: 'Consumer guarantees' },
   { id: 'faulty-goods', number: 2, title: 'Faulty goods' },
   { id: 'change-of-mind', number: 3, title: 'Change of mind' },
-  { id: 'seller', number: 4, title: 'Who to contact' },
+  { id: 'how-to-claim', number: 4, title: 'How to make a claim' },
+  { id: 'complaints', number: 5, title: 'Complaints' },
+  { id: 'seller', number: 6, title: 'Who to contact' },
 ];
 ---
 
@@ -18,7 +20,7 @@ const toc = [
   title="Returns and warranty"
   description="Faulty goods supplied by BIGPONS are repaired, replaced, or refunded as the Australian Consumer Law requires."
   currentPath="/shop/policies/returns-and-warranty"
-  lead="If goods we supply are faulty, you contact BIGPONS. Consumer guarantees cannot be excluded."
+  lead="If goods we supply are faulty, contact BIGPONS. Your consumer guarantees cannot be excluded, and we will not send you to the manufacturer to start a claim."
   toc={toc}
   relatedHref="/shop/terms"
   relatedTitle="Goods terms"
@@ -26,20 +28,65 @@ const toc = [
 >
   <LegalSection id="consumer-guarantees" number={1} title="Consumer guarantees">
     <ShopReviewMarker block={consumerGuarantees} />
+    <p class="text-content">
+      These rights apply automatically. They can last longer than any manufacturer's warranty. They also apply to many business customers: if you order goods for your business and the goods cost less than AUD 100,000, you are generally covered, unless you order them to resell them or to use them up in making other goods. If goods are of a kind normally used at home, you are covered whatever they cost.
+    </p>
+    <p class="text-content">
+      BIGPONS does not give a separate warranty against defects. Any warranty period shown on an item page is the manufacturer's warranty. It is extra to your rights under the Australian Consumer Law. It does not replace or shorten them.
+    </p>
   </LegalSection>
   <LegalSection id="faulty-goods" number={2} title="Faulty goods">
     <p class="text-content">
-      Faulty goods are repaired, replaced, or refunded as the law requires. BIGPONS is who you contact. We do not send you to the manufacturer to start a claim. Faulty goods do not carry a restocking fee.
+      A failure is major if, for example, the goods are unsafe, or are very different from how we described them, or have one serious problem (or several smaller ones) that would have stopped you from ordering if you had known, or cannot be used for their normal purpose, or for a purpose you told us about before ordering, and cannot easily be fixed within a reasonable time.
+    </p>
+    <p class="text-content">
+      If there is a major failure, you can choose a refund or a replacement of the same type. Or you can keep the goods and be compensated for the drop in their value. A refund is the full amount you paid. We do not deduct anything for the time you used the goods. We refund in the same way you paid, unless you agree to something else. You may also be entitled to compensation for other loss or damage that was reasonably foreseeable.
+    </p>
+    <p class="text-content">
+      If the failure is minor, we will repair the goods for free within a reasonable time. We may choose instead to replace them or refund you. If we cannot or will not fix the problem within a reasonable time, you can have it fixed elsewhere and we will repay the reasonable cost, or you can reject the goods and ask for a refund or a replacement.
+    </p>
+    <p class="text-content">
+      You deal with BIGPONS, not the manufacturer. If the manufacturer's warranty gives you a quicker way, you can use it. You do not have to.
+    </p>
+    <p class="text-content">
+      We pay the reasonable costs of returning faulty goods. For large or heavy goods that are hard to return, we collect them at our cost within a reasonable time. There is no restocking fee for faulty goods. If we inspect the goods and find no fault, we may ask you to cover the reasonable cost of collecting and inspecting them. We will give you an estimate before we collect anything.
+    </p>
+    <p class="text-content">
+      Goods that store data, such as computers, laptops and drives, may lose that data if they are repaired. Where you can, back up your data before sending goods back. Goods presented for repair may be replaced by refurbished goods of the same type rather than being repaired. Refurbished parts may be used to repair the goods.
     </p>
   </LegalSection>
   <LegalSection id="change-of-mind" number={3} title="Change of mind">
     <p class="text-content">
-      This page does not promise a change-of-mind return. Consumer guarantees for faulty goods are separate and still apply.
+      Before we order from our supplier: if you change your mind, you can cancel and we will refund everything you have paid, in full. Tell us as soon as you can. We email you when we place your order with our supplier, so you will always know where things stand.
     </p>
-    <ShopReviewMarker block={changeOfMind} />
+    <p class="text-content">
+      After we order from our supplier: we do not give refunds if you have simply changed your mind. This applies to hardware, and to software and licences once the licence or download has been delivered.
+    </p>
+    <p class="text-content">
+      This does not limit your rights if goods are faulty, are not as we described them, or otherwise do not meet a consumer guarantee. Those rights are in section 1 and section 2.
+    </p>
   </LegalSection>
-  <LegalSection id="seller" number={4} title="Who to contact">
+  <LegalSection id="how-to-claim" number={4} title="How to make a claim">
+    <p class="text-content">
+      Email connect@brisbaneservers.com with your quote or order reference and a short description of what went wrong. Photos and the serial number help. If you told us what you wanted to use the goods for, say so. Your quote or invoice is enough proof of purchase. You do not need the original packaging.
+    </p>
+    <p class="text-content">
+      We reply within 2 business days. We may ask to assess the goods before we agree on a remedy. We will tell you what we will do, and we will arrange the return, repair, replacement or refund.
+    </p>
+    <p class="text-content">
+      We make refunds within 10 business days of agreeing them, in the same way you paid. PayID refunds go back to the account that paid.
+    </p>
+  </LegalSection>
+  <LegalSection id="complaints" number={5} title="Complaints">
+    <p class="text-content">
+      If you are not happy with how we handled a problem, reply to our email and put "Complaint" in the subject. We will reply with the outcome within 10 business days.
+    </p>
+    <p class="text-content">
+      If we cannot sort it out, you can contact the Queensland Office of Fair Trading through 13 QGOV (13 74 68) or at qld.gov.au. You can also report a business to the ACCC at accc.gov.au.
+    </p>
+  </LegalSection>
+  <LegalSection id="seller" number={6} title="Who to contact">
     <ShopReviewMarker block={seller} />
-    <p class="text-content">Email connect@brisbaneservers.com with the quote or order reference and what went wrong.</p>
+    <p class="text-content">{shopContactLine}</p>
   </LegalSection>
 </ShopLegalPage>

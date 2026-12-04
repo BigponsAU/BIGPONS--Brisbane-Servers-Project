@@ -4,11 +4,14 @@ export const prerender = true;
 import LegalSection from '../../../components/legal/LegalSection.astro';
 import ShopLegalPage from '../../../components/shop/ShopLegalPage.astro';
 import ShopReviewMarker from '../../../components/shop/ShopReviewMarker.astro';
-import { preOrder, seller } from '../../../data/shop/policies';
+import { seller } from '../../../data/shop/policies';
+import { sitePath } from '../../../lib/site-path';
 
 const toc = [
-  { id: 'pre-order', number: 1, title: 'Pre-order' },
-  { id: 'seller', number: 2, title: 'Seller' },
+  { id: 'pre-order', number: 1, title: 'What a pre-order is' },
+  { id: 'deposits', number: 2, title: 'Deposits and the balance' },
+  { id: 'changes-and-cancelling', number: 3, title: 'Changes and cancelling' },
+  { id: 'seller', number: 4, title: 'Seller' },
 ];
 ---
 
@@ -16,13 +19,47 @@ const toc = [
   title="Pre-orders"
   description="Pre-order terms for shop goods that are not in stock, including an estimate and a refund if we cannot supply."
   currentPath="/shop/policies/pre-orders"
-  lead="A pre-order is not in stock. The date we give is an estimate from our supplier."
+  lead="A pre-order is for an item that is not in stock. The date we give is an estimate from our supplier. If we cannot supply, or you cancel before we order, you get every dollar back."
   toc={toc}
 >
-  <LegalSection id="pre-order" number={1} title="Pre-order">
-    <ShopReviewMarker block={preOrder} />
+  <LegalSection id="pre-order" number={1} title="What a pre-order is">
+    <p class="text-content">
+      A pre-order is for an item that is not in stock. We do not hold stock, so we order it from our supplier only when the supplier confirms that your item is set aside for you.
+    </p>
+    <p class="text-content">
+      Your pre-order quote shows the estimated dispatch date, the total price including GST and delivery, the deposit, and the balance. The estimated date comes from our supplier. It is an estimate, not a promise.
+    </p>
+    <p class="text-content">
+      We only take payment for a pre-order when our supplier has given us an estimated date and we have no reason to think we cannot supply by then.
+    </p>
   </LegalSection>
-  <LegalSection id="seller" number={2} title="Seller">
+  <LegalSection id="deposits" number={2} title="Deposits and the balance">
+    <p class="text-content">
+      You pay a deposit by PayID to confirm your pre-order. The quote shows the deposit amount. The deposit is 25 percent of the total price.
+    </p>
+    <p class="text-content">
+      Your deposit is held for you. It is not spent on your item until our supplier confirms the stock is set aside. When that happens, we ask you for the balance. We place the order with our supplier only after the balance has cleared in our account.
+    </p>
+    <p class="text-content">
+      The price on your quote does not go up after you pay the deposit. If our supplier's price goes up, we will either supply at the quoted price or refund you in full. We will never ask you to pay more than the price on your quote.
+    </p>
+    <p class="text-content">
+      If you do not pay the balance within 7 days of our request, we may cancel the pre-order. If we do, we refund your deposit in full.
+    </p>
+  </LegalSection>
+  <LegalSection id="changes-and-cancelling" number={3} title="Changes and cancelling">
+    <p class="text-content">We tell you promptly if the estimated date changes.</p>
+    <p class="text-content">
+      You may cancel your pre-order at any time before we place the order with our supplier, and we refund everything you have paid, including the deposit.
+    </p>
+    <p class="text-content">
+      You may also cancel for a full refund, including the deposit, if we cannot supply by the estimated date or within a reasonable time, or if the estimated date moves back by more than 14 days. We make the refund within 10 business days.
+    </p>
+    <p class="text-content">
+      Your rights under the Australian Consumer Law are not affected. See our <a href={sitePath('/shop/policies/returns-and-warranty')}>Returns and warranty</a> page.
+    </p>
+  </LegalSection>
+  <LegalSection id="seller" number={4} title="Seller">
     <ShopReviewMarker block={seller} />
   </LegalSection>
 </ShopLegalPage>

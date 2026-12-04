@@ -12,7 +12,7 @@ const addOns = listPublicAddOns();
 <div class="inquiry-form" id="shop-quote-form-wrap">
   <h2 class="inquiry-form-title">Request a quote</h2>
   <p class="inquiry-form-subtitle">
-    No payment is taken here. We reply on business days with one total price including GST and delivery.
+    No payment is taken here. We reply within 2 business days with one total price including GST and delivery.
   </p>
   <ShopReviewMarker block={quoteReplyTime} />
   <p id="shop-basket-status" class="sr-only" aria-live="polite"></p>
@@ -142,7 +142,7 @@ const addOns = listPublicAddOns();
     <p>
       <label for="shop-quote-consent">
         <input type="checkbox" id="shop-quote-consent" name="consent" value="yes" required aria-required="true" aria-describedby="shop-quote-consent-error" />
-        I agree that BIGPONS may use these details to reply to this quote. See the <a href={sitePath('/privacy-policy')}>privacy policy</a>.
+        I understand that BIGPONS will use these details to prepare my quote and contact me about it. See the <a href={sitePath('/shop/terms#your-information')}>privacy notice</a>.
       </label>
       <span id="shop-quote-consent-error" class="form-error" role="alert" aria-live="polite"></span>
     </p>
@@ -153,7 +153,10 @@ const addOns = listPublicAddOns();
     </div>
 
     <p class="form-disclaimer" id="shop-quote-payment-note">
-      No payment is taken here. We reply on business days with one total price including GST and delivery.
+      No payment is taken here. We reply within 2 business days with one total price including GST and delivery.
+    </p>
+    <p class="form-disclaimer">
+      BIGPONS (Matthew Pons O'Donnell, ABN 93 297 393 962) uses your name, email, suburb, postcode, optional phone number and notes to prepare and send your quote and to contact you about it. We cannot quote without your name, email, suburb and postcode. If you accept a quote, we share your delivery details with our supplier and courier, and Stripe if you pay by card. Our hosting and email providers may handle it overseas. We do not sell it, and we do not add you to a marketing list. See the <a href={sitePath('/shop/terms#your-information')}>full privacy notice</a> and our <a href={sitePath('/privacy-policy')}>Privacy Policy</a>. To see or correct your information, email connect@brisbaneservers.com.
     </p>
 
     <button type="submit" class="btn btn-primary btn-block">

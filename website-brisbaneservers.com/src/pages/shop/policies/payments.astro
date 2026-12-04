@@ -5,21 +5,24 @@ import LegalSection from '../../../components/legal/LegalSection.astro';
 import ShopLegalPage from '../../../components/shop/ShopLegalPage.astro';
 import ShopReviewMarker from '../../../components/shop/ShopReviewMarker.astro';
 import { seller } from '../../../data/shop/policies';
+import { sitePath } from '../../../lib/site-path';
 
 const toc = [
   { id: 'how-you-pay', number: 1, title: 'How payment works' },
-  { id: 'gst-and-costs', number: 2, title: 'GST and payment costs' },
-  { id: 'tax-invoice', number: 3, title: 'Tax invoice' },
-  { id: 'card-details', number: 4, title: 'Card details' },
-  { id: 'seller', number: 5, title: 'Seller' },
+  { id: 'gst-and-costs', number: 2, title: 'Price, GST and payment costs' },
+  { id: 'tax-invoice', number: 3, title: 'Tax invoice and receipt' },
+  { id: 'refunds', number: 4, title: 'Refunds' },
+  { id: 'card-details', number: 5, title: 'Card details' },
+  { id: 'payment-safety', number: 6, title: 'Staying safe from payment scams' },
+  { id: 'seller', number: 7, title: 'Seller' },
 ];
 ---
 
 <ShopLegalPage
   title="Payments"
-  description="How payment works after a shop quote is accepted, including GST and card details entered only on Stripe."
+  description="How payment works after a shop quote is accepted. Hardware is PayID. Software and licences use Stripe."
   currentPath="/shop/policies/payments"
-  lead="No payment is taken on the quote form. Payment happens only after you accept a quote."
+  lead="No payment is taken on the quote form. You pay only after you accept a quote. Every price includes GST, and there is no extra fee for the way you pay."
   toc={toc}
   relatedHref="/shop/quote"
   relatedTitle="Request a quote"
@@ -27,21 +30,55 @@ const toc = [
 >
   <LegalSection id="how-you-pay" number={1} title="How payment works">
     <p class="text-content">
-      When a quote is accepted, payment is by Stripe or by PayID bank transfer. No payment is taken here, on the quote form.
+      Hardware, such as networking, storage and notebooks, is paid by PayID bank transfer. We do not take card payments for hardware at this time.
     </p>
-  </LegalSection>
-  <LegalSection id="gst-and-costs" number={2} title="GST and payment costs">
+    <p class="text-content">Software, licences and online services are paid by card through Stripe's hosted checkout page.</p>
     <p class="text-content">
-      Prices include GST. Price includes all payment costs.
+      Setup and support add-ons are paid by PayID against an invoice. If you prefer a card, ask us and we can arrange it through Stripe.
+    </p>
+    <p class="text-content">Your quote tells you which applies. Nothing is taken until you accept the quote.</p>
+    <p class="text-content">
+      For a PayID payment, we give you our PayID, the exact amount and a payment reference. Please pay the exact amount and use the reference. Your order is confirmed when your payment has cleared in our account. PayID payments normally arrive quickly, and we check for them on every business day.
+    </p>
+    <p class="text-content">We start your order only after your payment has cleared. We order your goods from our supplier after that.</p>
+  </LegalSection>
+  <LegalSection id="gst-and-costs" number={2} title="Price, GST and payment costs">
+    <p class="text-content">Every price we show or quote includes GST.</p>
+    <p class="text-content">
+      A quote shows one total price. It includes GST and delivery, and anything else we will charge for what is on the quote. If you choose optional extras, such as setup help, they are shown as separate lines that you tick yourself. Nothing is pre-ticked.
+    </p>
+    <p class="text-content">There is no extra fee for paying by PayID or by card. We do not offer a discount for any particular way of paying.</p>
+    <p class="text-content">
+      A quote is valid for 7 days. After that, we need to check our supplier's price and stock again, so we send a new quote. The price on a quote you have accepted does not change.
     </p>
   </LegalSection>
-  <LegalSection id="tax-invoice" number={3} title="Tax invoice">
-    <p class="text-content">A tax invoice is issued after payment.</p>
+  <LegalSection id="tax-invoice" number={3} title="Tax invoice and receipt">
+    <p class="text-content">
+      Once your payment has cleared, we email you a tax invoice. It is also your proof of purchase. It shows our ABN, the date, what you ordered, the price and the GST. It also carries the consumer guarantees statement from our <a href={sitePath('/shop/policies/returns-and-warranty')}>Returns and warranty</a> page.
+    </p>
+    <p class="text-content">If you need your business name or ABN on the invoice, tell us before you pay.</p>
   </LegalSection>
-  <LegalSection id="card-details" number={4} title="Card details">
-    <p class="text-content">Card details are entered only on Stripe. We do not ask you to send card numbers by email.</p>
+  <LegalSection id="refunds" number={4} title="Refunds">
+    <p class="text-content">
+      We refund you in the same way you paid. PayID refunds go back to the account that paid. Card refunds go back to the same card.
+    </p>
+    <p class="text-content">
+      If you cancel before we have ordered from our supplier, or we cannot supply, we refund everything you paid. We do not deduct fees or costs from a refund in those cases, or when goods are faulty.
+    </p>
+    <p class="text-content">We make refunds within 10 business days of agreeing them.</p>
+    <p class="text-content">If you have a problem with a payment, please contact us first. We reply within 2 business days.</p>
   </LegalSection>
-  <LegalSection id="seller" number={5} title="Seller">
+  <LegalSection id="card-details" number={5} title="Card details">
+    <p class="text-content">
+      Card details are entered only on Stripe's page. We never see your full card number. We will never ask you to send card details by email, phone or message.
+    </p>
+  </LegalSection>
+  <LegalSection id="payment-safety" number={6} title="Staying safe from payment scams">
+    <p class="text-content">
+      We only give our payment details on your quote or order page, or on an invoice that comes from connect@brisbaneservers.com. We will never change our payment details by email alone. If you get a message that says our details have changed, do not pay. Contact us using the email or phone number on this page first. Before you confirm a PayID payment, check that the name your bank shows matches the name on your quote.
+    </p>
+  </LegalSection>
+  <LegalSection id="seller" number={7} title="Seller">
     <ShopReviewMarker block={seller} />
   </LegalSection>
 </ShopLegalPage>
