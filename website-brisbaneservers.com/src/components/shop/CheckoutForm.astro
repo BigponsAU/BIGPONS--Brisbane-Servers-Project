@@ -1,0 +1,131 @@
+---
+import { consumerGuarantees } from '../../data/shop/policies';
+import { listPublicAddOns, listPublicItems } from '../../data/shop/catalogue';
+import { sitePath } from '../../lib/site-path';
+
+const items = listPublicItems();
+const addOns = listPublicAddOns();
+---
+
+<div class="inquiry-form" id="shop-checkout-form-wrap">
+  <h2 class="inquiry-form-title">Checkout</h2>
+  <p class="inquiry-form-subtitle">One total price including GST and delivery. The total is calculated on our server.</p>
+  <p id="shop-checkout-status" class="sr-only" aria-live="polite"></p>
+  <div id="shop-checkout-summary"></div>
+
+  <form id="shop-checkout-form" action="javascript:void(0)" aria-label="Checkout" autocomplete="on" novalidate>
+    <fieldset>
+      <legend>Items</legend>
+      {items.map((item) => (
+        <div>
+          <label for={`shop-checkout-item-${item.id}`}>
+            <input type="checkbox" id={`shop-checkout-item-${item.id}`} name="item" value={item.id} data-shop-item={item.name} />
+            {item.name}
+          </label>
+          <div class="form-group">
+            <label for={`shop-checkout-qty-${item.id}`}>Quantity for {item.name}</label>
+            <input
+              type="number"
+              id={`shop-checkout-qty-${item.id}`}
+              name={`qty-${item.id}`}
+              value="1"
+              min="1"
+              max="99"
+              inputmode="numeric"
+              data-shop-qty={item.id}
+            />
+          </div>
+        </div>
+      ))}
+    </fieldset>
+
+    <fieldset>
+      <legend>Optional add-on services</legend>
+      {addOns.map((addOn) => (
+        <p>
+          <label for={`shop-checkout-addon-${addOn.id}`}>
+            <input type="checkbox" id={`shop-checkout-addon-${addOn.id}`} name="addon" value={addOn.id} />
+            {addOn.name} (optional)
+          </label>
+        </p>
+      ))}
+    </fieldset>
+
+    <div class="form-group">
+      <label for="shop-checkout-name">Name <span class="required-indicator" aria-label="required">*</span></label>
+      <input type="text" id="shop-checkout-name" name="name" autocomplete="name" required aria-required="true" aria-describedby="shop-checkout-name-error" />
+      <span id="shop-checkout-name-error" class="form-error" role="alert" aria-live="polite"></span>
+    </div>
+    <div class="form-group">
+      <label for="shop-checkout-email">Email <span class="required-indicator" aria-label="required">*</span></label>
+      <input type="email" id="shop-checkout-email" name="email" autocomplete="email" required aria-required="true" aria-describedby="shop-checkout-email-error" />
+      <span id="shop-checkout-email-error" class="form-error" role="alert" aria-live="polite"></span>
+    </div>
+    <div class="form-group">
+      <label for="shop-checkout-phone">Phone (optional)</label>
+      <input type="tel" id="shop-checkout-phone" name="phone" autocomplete="tel" />
+    </div>
+    <div class="form-group">
+      <label for="shop-checkout-line1">Delivery address <span class="required-indicator" aria-label="required">*</span></label>
+      <input type="text" id="shop-checkout-line1" name="line1" autocomplete="address-line1" required aria-required="true" aria-describedby="shop-checkout-address-error" />
+    </div>
+    <div class="form-group">
+      <label for="shop-checkout-suburb">Suburb <span class="required-indicator" aria-label="required">*</span></label>
+      <input type="text" id="shop-checkout-suburb" name="suburb" autocomplete="address-level2" required aria-required="true" />
+    </div>
+    <div class="form-group">
+      <label for="shop-checkout-state">State <span class="required-indicator" aria-label="required">*</span></label>
+      <input type="text" id="shop-checkout-state" name="state" autocomplete="address-level1" required aria-required="true" />
+    </div>
+    <div class="form-group">
+      <label for="shop-checkout-postcode">Postcode <span class="required-indicator" aria-label="required">*</span></label>
+      <input type="text" id="shop-checkout-postcode" name="postcode" inputmode="numeric" autocomplete="postal-code" required aria-required="true" />
+      <span id="shop-checkout-address-error" class="form-error" role="alert" aria-live="polite"></span>
+    </div>
+
+    <fieldset>
+      <legend>Payment</legend>
+      <p>
+        <label for="shop-checkout-payid">
+          <input type="radio" id="shop-checkout-payid" name="paymentRail" value="payid" checked />
+          PayID
+        </label>
+      </p>
+      <p>
+        <label for="shop-checkout-card">
+          <input type="radio" id="shop-checkout-card" name="paymentRail" value="stripe_card" />
+          Pay by card on Stripe's secure page
+        </label>
+      </p>
+    </fieldset>
+
+    <p class="text-content">{consumerGuarantees.text}</p>
+    <p class="text-content">
+      <a href={sitePath('/shop/terms')}>Shop terms</a>,
+      <a href={sitePath('/shop/policies/returns-and-warranty')}>returns and warranty</a>,
+      <a href={sitePath('/privacy-policy')}>privacy policy</a>.
+    </p>
+
+    <p>
+      <label for="shop-checkout-consent">
+        <input type="checkbox" id="shop-checkout-consent" name="consent" value="yes" required aria-required="true" />
+        I have read the shop terms.
+      </label>
+    </p>
+
+    <div class="sr-only" aria-hidden="true">
+      <label for="shop-checkout-company">Company website</label>
+      <input type="text" id="shop-checkout-company" name="company" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <p>
+      <button type="button" class="btn btn-secondary" id="shop-checkout-review">Review total</button>
+    </p>
+    <button type="submit" class="btn btn-primary btn-block">Continue</button>
+  </form>
+</div>
+
+<script>
+  import { initShopCheckoutPage } from '../../scripts/shop-checkout';
+  initShopCheckoutPage();
+</script>

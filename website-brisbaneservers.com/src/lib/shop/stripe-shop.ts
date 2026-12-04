@@ -2,6 +2,7 @@ import { createHmac, randomBytes, timingSafeEqual } from 'crypto';
 import { getRuntimeEnv } from '../../utils/runtime-env';
 import { isShopCheckoutEnabled } from './flags';
 import { tokenMatches } from './link-token';
+import { sendPaymentReceived, trySend } from './order-mail';
 import { getOrderStore } from './order-store';
 import type { OrderEvent, ShopOrder } from './order-types';
 import { shopSiteUrl } from './shop-env';
@@ -200,6 +201,7 @@ async function markPaid(order: ShopOrder, object: Record<string, unknown>, now: 
       detail: { rail: order.paymentRail },
     });
     await remember(moved.order, now, moved.audit.event, moved.audit.detail);
+    await trySend(() => sendPaymentReceived(moved.order));
   } catch (error) {
     if (!(error instanceof OrderTransitionError)) throw error;
     await remember(order, now, 'payment_not_applied', { reason: error.reason, to: next });

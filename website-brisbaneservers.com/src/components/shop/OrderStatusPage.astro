@@ -1,0 +1,40 @@
+---
+import MarketingPageBands from '../MarketingPageBands.astro';
+import Hero from '../Hero.astro';
+import Breadcrumbs from '../Breadcrumbs.astro';
+import ShopSection from './ShopSection.astro';
+import ShopShell from './ShopShell.astro';
+import { isShopCheckoutEnabled, isShopOrderTrackingEnabled } from '../../lib/shop/flags';
+
+const open = isShopCheckoutEnabled() || isShopOrderTrackingEnabled();
+---
+
+<ShopShell
+  title="Your order"
+  description="Order status for a BIGPONS shop order."
+  currentPath="/shop/order"
+  pageId="shop-order"
+  noindex={true}
+>
+  <Hero eyebrow="Shop" title="Your order" subtitle="Payment is confirmed from our records, not from the page address." scrollTargetId="#shop-order" scrollLabel="Order status" />
+  <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Shop', href: '/shop' }, { label: 'Your order' }]} />
+  <MarketingPageBands>
+    <ShopSection id="shop-order" eyebrow="Order" title="Status" byline="We order your goods after your payment has cleared in our account.">
+      {open ? (
+        <div>
+          <p id="shop-order-status" class="text-content" role="status" aria-live="polite">Loading your order.</p>
+          <div id="shop-order-body"></div>
+        </div>
+      ) : (
+        <p class="text-content">Order pages are not open.</p>
+      )}
+    </ShopSection>
+  </MarketingPageBands>
+</ShopShell>
+
+{open && (
+  <script>
+    import { initShopOrderPage } from '../../scripts/shop-order';
+    initShopOrderPage();
+  </script>
+)}

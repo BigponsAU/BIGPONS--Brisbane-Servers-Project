@@ -2,10 +2,12 @@ import { randomBytes } from 'crypto';
 import { isValidEmail } from '../../utils/error-handling';
 import { isShopCheckoutEnabled } from './flags';
 import { newLinkToken } from './link-token';
+import { trySend, sendOrderReceived } from './order-mail';
 import { getOrderStore } from './order-store';
 import type { OrderLine, PaymentRail, ShopOrder } from './order-types';
 import { railAllowed } from './payment-policy';
-import { priceOrder, type PriceLineRequest } from './pricing';
+import { priceOrder, type PriceLineRequest, type PricedLine } from './pricing';
+import { preOrder } from '../../data/shop/policies';
 
 const AU_STATES = new Set(['ACT', 'NSW', 'NT', 'QLD', 'SA', 'TAS', 'VIC', 'WA']);
 
@@ -149,6 +151,7 @@ export async function createShopOrder(body: unknown, now = new Date()): Promise<
     event: 'order_created',
     detail: { to: 'awaiting_payment', rail: allowed.rail },
   });
+  await trySend(() => sendOrderReceived(order, token));
 
   return {
     ok: true,
@@ -161,5 +164,50 @@ export async function createShopOrder(body: unknown, now = new Date()): Promise<
     paymentRail: order.paymentRail,
     preOrder: order.preOrder,
     hardware: order.hardware,
+  };
+}
+
+export interface PricePreview {
+  ok: true;
+  lines: PricedLine[];
+  totalIncGstCents: number;
+  gstCents: number;
+  amountDueCents: number;
+  depositCents: number | null;
+  preOrder: boolean;
+  preOrderNotice: string | null;
+  hardware: boolean;
+  cardAllowed: boolean;
+  payidAllowed: boolean;
+}
+
+export async function previewShopPrice(
+  body: unknown,
+): Promise<PricePreview | { ok: false; status: number; code: string; error: string }> {
+  if (!isShopCheckoutEnabled()) {
+    return fail(403, 'CHECKOUT_DISABLED', 'Checkout is not open.');
+  }
+  const record = body && typeof body === 'object' ? (body as Record<string, unknown>) : {};
+  const lines = readLines(record.lines);
+  if (!lines) return fail(400, 'LINES_REQUIRED', 'Choose at least one item.');
+  const priced = priceOrder(lines);
+  if (!priced.ok) return fail(400, priced.code, priced.error);
+  if (priced.value.individualHardware) {
+    return fail(400, 'HARDWARE_QUOTE_ONLY', 'Individual hardware is quoted. Request a quote.');
+  }
+  const card = railAllowed(priced.value, 'stripe_card');
+  const payid = railAllowed(priced.value, 'payid');
+  return {
+    ok: true,
+    lines: priced.value.lines,
+    totalIncGstCents: priced.value.totalIncGstCents,
+    gstCents: priced.value.gstCents,
+    amountDueCents: priced.value.amountDueCents,
+    depositCents: priced.value.depositCents,
+    preOrder: priced.value.preOrder,
+    preOrderNotice: priced.value.preOrder ? preOrder.text : null,
+    hardware: priced.value.hardware,
+    cardAllowed: card.ok,
+    payidAllowed: payid.ok,
   };
 }
