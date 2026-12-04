@@ -32,6 +32,8 @@ export function bindWorkerRuntime(env: WorkerEnv): void {
     'RESEND_API_KEY',
     'AUTH_EMAIL_FROM',
     'AUTH_EMAIL_REPLY_TO',
+    'SHOP_NOTIFY_EMAIL',
+    'PUBLIC_SHOP_QUOTE_ENABLED',
     'ADMIN_EMAIL',
     'ADMIN_PASSWORD',
     'GOOGLE_OAUTH_CLIENT_ID',

@@ -1,0 +1,22 @@
+---
+import SectionIntro from '../SectionIntro.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  byline?: string;
+  variant?: 'surface' | 'primary-light';
+  id?: string;
+}
+
+const { eyebrow, title, byline, variant = 'surface', id } = Astro.props;
+const band = variant === 'primary-light' ? 'section-home-band--primary-light' : 'section-home-band--surface';
+---
+
+<section id={id} class:list={['section', 'section-tartan-accent', band, 'phi-line-symmetrical']}>
+  <div class="bg-pattern-phi-radial bg-pattern-subtle" aria-hidden="true"></div>
+  <div class="container">
+    <SectionIntro eyebrow={eyebrow} title={title} byline={byline} />
+    <slot />
+  </div>
+</section>

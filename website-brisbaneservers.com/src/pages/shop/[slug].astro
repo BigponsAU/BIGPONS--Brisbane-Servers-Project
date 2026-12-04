@@ -1,0 +1,57 @@
+---
+export const prerender = true;
+
+import MarketingPageBands from '../../components/MarketingPageBands.astro';
+import Hero from '../../components/Hero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ShopItemBody from '../../components/shop/ShopItemBody.astro';
+import ShopSection from '../../components/shop/ShopSection.astro';
+import ShopShell from '../../components/shop/ShopShell.astro';
+import { getPublicItemBySlug, listPublicItems } from '../../data/shop/catalogue';
+
+export function getStaticPaths() {
+  return listPublicItems().map((item) => ({
+    params: { slug: item.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const item = slug ? getPublicItemBySlug(slug) : undefined;
+if (!item) {
+  return Astro.redirect('/shop');
+}
+
+const currentPath = `/shop/${item.slug}`;
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Shop', href: '/shop' },
+  ...(item.categorySlug && item.categoryName
+    ? [{ label: item.categoryName, href: `/shop/category/${item.categorySlug}` }]
+    : [{ label: 'Bundles', href: '/shop/bundles' }]),
+  { label: item.name },
+];
+---
+
+<ShopShell
+  title={item.name}
+  description={`${item.name}. ${item.summary}`}
+  currentPath={currentPath}
+  pageId="shop-item"
+  noindex={true}
+>
+  <Hero
+    eyebrow={item.placeholder ? 'EXAMPLE - not for sale' : 'Shop'}
+    title={item.name}
+    subtitle={item.summary}
+    ctaText="Request a quote"
+    ctaHref={`/shop/quote?add=${encodeURIComponent(item.id)}`}
+    scrollTargetId="#shop-item-details"
+    scrollLabel="Item details"
+  />
+  <Breadcrumbs items={crumbs} />
+  <MarketingPageBands>
+    <ShopSection id="shop-item-details" eyebrow="Item" title={item.name} byline="Supplied by BIGPONS.">
+      <ShopItemBody item={item} />
+    </ShopSection>
+  </MarketingPageBands>
+</ShopShell>

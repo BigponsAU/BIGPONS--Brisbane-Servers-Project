@@ -9,6 +9,8 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'fs';
 import { dirname, join, relative } from 'path';
 import { fileURLToPath } from 'url';
 import { bundles } from '../src/data/shop/bundles';
+import { categories } from '../src/data/shop/categories';
+import { policyBlocks, type PolicyBlock } from '../src/data/shop/policies';
 import { prices, PRICES_APPROVED, type PriceEntry } from '../src/data/shop/prices';
 import { products } from '../src/data/shop/products';
 import { services } from '../src/data/shop/services';
@@ -38,6 +40,7 @@ const FORBIDDEN_PATTERNS: { label: string; pattern: RegExp }[] = [
   { label: 'hourly', pattern: /hourly/i },
   { label: 'surcharge', pattern: /surcharge/i },
   { label: 'dollar amount', pattern: /\$\d/ },
+  { label: 'buy', pattern: /\bbuy\b/i },
 ];
 
 export function checkPrices(
@@ -116,6 +119,59 @@ export function checkLivePlaceholderRefs(
   return issues;
 }
 
+const RESERVED_SLUGS = new Set([
+  'quote',
+  'category',
+  'bundles',
+  'policies',
+  'terms',
+  'checkout',
+  'order',
+  'buy',
+]);
+
+export function checkDuplicateSlugs(productRows: Product[], bundleRows: Bundle[]): ShopIssue[] {
+  const seen = new Map<string, string>();
+  const issues: ShopIssue[] = [];
+  for (const item of [...productRows, ...bundleRows]) {
+    const previous = seen.get(item.slug);
+    if (previous) {
+      issues.push({
+        code: 'DUPLICATE_SLUG',
+        message: `${item.id} reuses slug ${item.slug} from ${previous}`,
+      });
+    } else if (RESERVED_SLUGS.has(item.slug)) {
+      issues.push({
+        code: 'RESERVED_SLUG',
+        message: `${item.id} uses reserved slug ${item.slug}`,
+      });
+    } else {
+      seen.set(item.slug, item.id);
+    }
+  }
+  return issues;
+}
+
+export function checkProductCategories(productRows: Product[], categorySlugs: string[]): ShopIssue[] {
+  const known = new Set(categorySlugs);
+  return productRows
+    .filter((product) => !known.has(product.category))
+    .map((product) => ({
+      code: 'UNKNOWN_CATEGORY',
+      message: `${product.id} uses unknown category ${product.category}`,
+    }));
+}
+
+export function checkLivePolicyBlocks(blocks: PolicyBlock[], shopLive: boolean): ShopIssue[] {
+  if (!shopLive) return [];
+  return blocks
+    .filter((block) => block.tbd)
+    .map((block) => ({
+      code: 'TBD_WHILE_LIVE',
+      message: `${block.id} is still marked tbd while PUBLIC_SHOP_LIVE is set`,
+    }));
+}
+
 export function checkForbiddenCopy(files: { path: string; source: string }[]): ShopIssue[] {
   const issues: ShopIssue[] = [];
   for (const file of files) {
@@ -153,16 +209,41 @@ function readShopSources(dir: string): { path: string; source: string }[] {
   }));
 }
 
+function readShopFile(full: string): { path: string; source: string }[] {
+  if (!existsSync(full)) return [];
+  return [
+    {
+      path: relative(projectRoot, full).replace(/\\/g, '/'),
+      source: readFileSync(full, 'utf8'),
+    },
+  ];
+}
+
 export function collectShopIssues(): ShopIssue[] {
   const shopDataDir = join(projectRoot, 'src', 'data', 'shop');
   const shopPagesDir = join(projectRoot, 'src', 'pages', 'shop');
   const dataFiles = readShopSources(shopDataDir);
   const pageFiles = readShopSources(shopPagesDir);
+  const copyFiles = [
+    ...dataFiles,
+    ...pageFiles,
+    ...readShopSources(join(projectRoot, 'src', 'components', 'shop')),
+    ...readShopSources(join(projectRoot, 'src', 'lib', 'shop')),
+    ...readShopSources(join(projectRoot, 'src', 'pages', '_api', 'shop')),
+    ...readShopFile(join(projectRoot, 'src', 'scripts', 'shop-basket.ts')),
+  ];
+  const shopLive = process.env.PUBLIC_SHOP_LIVE === '1';
   return [
     ...checkPrices(prices, PRICES_APPROVED),
     ...checkBundleReferences(bundles, products, services),
+    ...checkDuplicateSlugs(products, bundles),
+    ...checkProductCategories(
+      products,
+      categories.map((category) => category.slug),
+    ),
+    ...checkLivePolicyBlocks(policyBlocks, shopLive),
     ...checkLivePlaceholderRefs(pageFiles, products, bundles),
-    ...checkForbiddenCopy([...dataFiles, ...pageFiles]),
+    ...checkForbiddenCopy(copyFiles),
   ];
 }
 

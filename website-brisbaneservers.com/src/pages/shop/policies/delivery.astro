@@ -1,0 +1,41 @@
+---
+export const prerender = true;
+
+import LegalSection from '../../../components/legal/LegalSection.astro';
+import ShopLegalPage from '../../../components/shop/ShopLegalPage.astro';
+import ShopReviewMarker from '../../../components/shop/ShopReviewMarker.astro';
+import { delivery, deliveryEstimates, seller } from '../../../data/shop/policies';
+
+const toc = [
+  { id: 'how-delivery-works', number: 1, title: 'How delivery works' },
+  { id: 'estimates', number: 2, title: 'Estimates' },
+  { id: 'seller', number: 3, title: 'Seller' },
+];
+---
+
+<ShopLegalPage
+  title="Delivery"
+  description="How BIGPONS delivers shop goods, including drop-ship on a BIGPONS delivery docket."
+  currentPath="/shop/policies/delivery"
+  lead="Goods are delivered direct from our supplier on a BIGPONS delivery docket. The quote confirms the window before you accept."
+  toc={toc}
+  relatedHref="/shop/policies/pre-orders"
+  relatedTitle="Pre-orders"
+  relatedDescription="What we say when an item is not in stock."
+>
+  <LegalSection id="how-delivery-works" number={1} title="How delivery works">
+    <p class="text-content">
+      Goods are delivered direct from our supplier on a BIGPONS delivery docket. The quote states whether metro freight is included or confirmed as its own line before you accept. Availability is confirmed on your quote.
+    </p>
+    <ShopReviewMarker block={delivery} />
+  </LegalSection>
+  <LegalSection id="estimates" number={2} title="Estimates">
+    <p class="text-content">
+      A dispatch or arrival window on a quote is an estimate. We tell you if it changes. We do not treat an estimate as a promise.
+    </p>
+    <ShopReviewMarker block={deliveryEstimates} />
+  </LegalSection>
+  <LegalSection id="seller" number={3} title="Seller">
+    <ShopReviewMarker block={seller} />
+  </LegalSection>
+</ShopLegalPage>

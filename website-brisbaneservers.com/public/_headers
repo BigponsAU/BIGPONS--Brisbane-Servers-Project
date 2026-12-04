@@ -32,3 +32,15 @@
 /account*
   Cache-Control: no-store
   CDN-Cache-Control: no-store
+
+/shop/order*
+  Cache-Control: no-store
+  CDN-Cache-Control: no-store
+
+/shop/checkout*
+  Cache-Control: no-store
+  CDN-Cache-Control: no-store
+
+/orders*
+  Cache-Control: no-store
+  CDN-Cache-Control: no-store

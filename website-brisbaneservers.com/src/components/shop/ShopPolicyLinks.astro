@@ -1,0 +1,19 @@
+---
+import { sitePath } from '../../lib/site-path';
+
+const links = [
+  { href: '/shop/policies/delivery', label: 'Delivery' },
+  { href: '/shop/policies/returns-and-warranty', label: 'Returns and warranty' },
+  { href: '/shop/policies/pre-orders', label: 'Pre-orders' },
+  { href: '/shop/policies/payments', label: 'Payments' },
+  { href: '/shop/terms', label: 'Goods terms' },
+];
+---
+
+<nav aria-label="Shop policies">
+  <ul>
+    {links.map((link) => (
+      <li><a href={sitePath(link.href)}>{link.label}</a></li>
+    ))}
+  </ul>
+</nav>

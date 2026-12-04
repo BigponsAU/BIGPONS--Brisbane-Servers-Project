@@ -1,0 +1,9 @@
+---
+interface Props {
+  placeholder: boolean;
+}
+
+const { placeholder } = Astro.props;
+---
+
+{placeholder && <p class="form-disclaimer" role="note">EXAMPLE - not for sale</p>}

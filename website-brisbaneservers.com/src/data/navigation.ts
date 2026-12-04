@@ -107,6 +107,10 @@ export const navigation: NavItem[] = [
     href: '/services',
   },
   {
+    label: 'Shop',
+    href: '/shop',
+  },
+  {
     label: 'About',
     href: '/about',
     groups: [

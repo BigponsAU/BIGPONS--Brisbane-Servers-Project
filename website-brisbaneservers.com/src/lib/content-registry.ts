@@ -3,6 +3,7 @@
  * Keeps sitemap paths and SEO requirements aligned when new guides, studies, or resources are added.
  */
 import { caseStudies, type CaseStudy } from '../data/case-studies';
+import { getShopIndexablePaths } from '../data/shop/catalogue';
 import { industries } from '../data/industries';
 import { getTopicGuide, isSubstantiveApiResource } from '../data/topic-guides';
 import type { Resource } from './resource-types';
@@ -79,6 +80,10 @@ export function buildStaticSitemapEntries(
   const entries = new Map<string, SitemapContentEntry>();
 
   for (const path of getStaticMarketingPaths()) {
+    entries.set(path, { path, lastmod: buildLastmod, source: 'static' });
+  }
+
+  for (const path of getShopIndexablePaths()) {
     entries.set(path, { path, lastmod: buildLastmod, source: 'static' });
   }
 

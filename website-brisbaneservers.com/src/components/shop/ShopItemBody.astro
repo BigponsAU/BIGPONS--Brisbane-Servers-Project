@@ -1,0 +1,75 @@
+---
+import { sitePath } from '../../lib/site-path';
+import { consumerGuarantees } from '../../data/shop/policies';
+import type { PublicShopItem } from '../../data/shop/catalogue';
+import ShopExampleNote from './ShopExampleNote.astro';
+import ShopPolicyLinks from './ShopPolicyLinks.astro';
+import ShopPriceLine from './ShopPriceLine.astro';
+import ShopTrustStrip from './ShopTrustStrip.astro';
+
+interface Props {
+  item: PublicShopItem;
+}
+
+const { item } = Astro.props;
+const quoteHref = sitePath(`/shop/quote?add=${encodeURIComponent(item.id)}`);
+---
+
+<ShopExampleNote placeholder={item.placeholder} />
+<p class="text-content">{item.summary}</p>
+<p class="text-content">Image to follow.</p>
+<ShopPriceLine id={item.id} />
+
+<h2 class="section-title">Who it is for</h2>
+<p class="text-content">{item.audience}</p>
+
+<h2 class="section-title">What is included</h2>
+<ul>
+  {item.included.map((line) => <li>{line}</li>)}
+</ul>
+
+{item.notIncluded.length > 0 && (
+  <>
+    <h2 class="section-title">What is not included</h2>
+    <ul>
+      {item.notIncluded.map((line) => <li>{line}</li>)}
+    </ul>
+  </>
+)}
+
+<h2 class="section-title">Brand and part number</h2>
+<ul>
+  {item.brandLines.map((line) => (
+    <li>{line.name}: {line.brand}, part {line.mpn}</li>
+  ))}
+</ul>
+
+<h2 class="section-title">Typical delivery</h2>
+<p class="text-content">{item.deliveryText}</p>
+
+<h2 class="section-title">Warranty and support</h2>
+<p class="text-content">{item.warrantyText}</p>
+
+{item.addOns.length > 0 && (
+  <>
+    <h2 class="section-title">Add-on services</h2>
+    <p class="text-content">Optional services are a fixed scope, confirmed on the quote.</p>
+    <ul>
+      {item.addOns.map((addOn) => (
+        <li>
+          {addOn.name}
+          {addOn.optional ? ' (optional)' : ' (included)'}
+          {addOn.scope.length ? `: ${addOn.scope.join(' ')}` : ''}
+        </li>
+      ))}
+    </ul>
+  </>
+)}
+
+<ShopTrustStrip />
+<p class="text-content">{consumerGuarantees.text}</p>
+
+<p>
+  <a class="btn btn-primary" href={quoteHref}>Request a quote</a>
+</p>
+<ShopPolicyLinks />

@@ -1,0 +1,11 @@
+---
+import { getDisplayPrice } from '../../data/shop/prices';
+
+interface Props {
+  id: string;
+}
+
+const label = getDisplayPrice(Astro.props.id);
+---
+
+<p class="section-description">{label}</p>

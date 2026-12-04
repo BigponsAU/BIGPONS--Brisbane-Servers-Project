@@ -1,0 +1,50 @@
+---
+export const prerender = true;
+
+import LegalSection from '../../components/legal/LegalSection.astro';
+import ShopLegalPage from '../../components/shop/ShopLegalPage.astro';
+import ShopReviewMarker from '../../components/shop/ShopReviewMarker.astro';
+import { consumerGuarantees, goodsTermsReview, seller } from '../../data/shop/policies';
+
+const toc = [
+  { id: 'goods', number: 1, title: 'These terms' },
+  { id: 'quote', number: 2, title: 'Quotes' },
+  { id: 'guarantees', number: 3, title: 'Consumer guarantees' },
+  { id: 'review', number: 4, title: 'Review' },
+  { id: 'seller', number: 5, title: 'Seller' },
+];
+---
+
+<ShopLegalPage
+  title="Goods terms"
+  description="Terms for goods supplied by BIGPONS. These terms are separate from the website terms of service."
+  currentPath="/shop/terms"
+  lead="These terms cover goods supplied by BIGPONS. They stand apart from the website terms of service."
+  toc={toc}
+  relatedHref="/shop/policies/returns-and-warranty"
+  relatedTitle="Returns and warranty"
+  relatedDescription="Faulty goods and consumer guarantees."
+>
+  <LegalSection id="goods" number={1} title="These terms">
+    <p class="text-content">
+      These terms apply to goods you ask us to quote and, if you accept, to supply. The website terms of service are not the terms for those goods. Consumer guarantees are not limited by those website terms.
+    </p>
+  </LegalSection>
+  <LegalSection id="quote" number={2} title="Quotes">
+    <p class="text-content">
+      A quote request is not an order and not a payment. No payment is taken here. If you accept a quote, the accepted quote states the goods, the total including GST and delivery, and the next step.
+    </p>
+  </LegalSection>
+  <LegalSection id="guarantees" number={3} title="Consumer guarantees">
+    <ShopReviewMarker block={consumerGuarantees} />
+  </LegalSection>
+  <LegalSection id="review" number={4} title="Review">
+    <p class="text-content">
+      The wording on this page is a working draft for review. It is not a substitute for advice on the Australian Consumer Law.
+    </p>
+    <ShopReviewMarker block={goodsTermsReview} />
+  </LegalSection>
+  <LegalSection id="seller" number={5} title="Seller">
+    <ShopReviewMarker block={seller} />
+  </LegalSection>
+</ShopLegalPage>

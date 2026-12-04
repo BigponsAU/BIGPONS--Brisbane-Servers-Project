@@ -1,0 +1,30 @@
+---
+import SiteShell from '../../layouts/SiteShell.astro';
+import { seller } from '../../data/shop/policies';
+
+interface Props {
+  title: string;
+  description: string;
+  currentPath: string;
+  pageId?: string;
+  noindex?: boolean;
+}
+
+const { title, description, currentPath, pageId = 'shop', noindex = false } = Astro.props;
+---
+
+<SiteShell
+  title={title}
+  description={description}
+  currentPath={currentPath}
+  pageId={pageId}
+  valueProfile="utility"
+  zoomProfile="focused"
+  mainClass="main-phi-chassis"
+  noindex={noindex}
+>
+  <slot />
+  <div class="container">
+    <p class="text-content">{seller.text}</p>
+  </div>
+</SiteShell>

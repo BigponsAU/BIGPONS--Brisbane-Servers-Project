@@ -1,12 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { bundles } from '../src/data/shop/bundles';
+import { getShopIndexablePaths, listPublicItems } from '../src/data/shop/catalogue';
+import { policyBlocks } from '../src/data/shop/policies';
 import { getDisplayPrice, PRICES_APPROVED, prices, type PriceEntry } from '../src/data/shop/prices';
 import { products } from '../src/data/shop/products';
 import { services } from '../src/data/shop/services';
 import {
   checkBundleReferences,
+  checkDuplicateSlugs,
   checkForbiddenCopy,
   checkLivePlaceholderRefs,
+  checkLivePolicyBlocks,
   checkPrices,
   checkShopData,
   isLiveShopPage,
@@ -95,6 +99,7 @@ describe('forbidden shop copy', () => {
       'hourly',
       'surcharge',
       'a $9 fee',
+      'Please buy this',
     ];
     for (const source of samples) {
       const issues = checkForbiddenCopy([{ path: 'src/data/shop/sample.ts', source }]);
@@ -107,5 +112,30 @@ describe('checked-in shop catalogue', () => {
   it('passes the build check', () => {
     const result = checkShopData();
     expect(result.passed, result.message).toBe(true);
+  });
+
+  it('keeps supplier fields off the public catalogue', () => {
+    const serialized = JSON.stringify(listPublicItems());
+    expect(serialized).not.toMatch(/stockCode|dealerex|rrpex|dicker|wasabi|microsoft_direct/i);
+  });
+
+  it('lists only the shop home and category pages for the sitemap', () => {
+    const paths = getShopIndexablePaths();
+    expect(paths).toContain('/shop');
+    expect(paths.some((path) => path.startsWith('/shop/category/'))).toBe(true);
+    expect(paths.some((path) => path === '/shop/example-switch')).toBe(false);
+    expect(paths.some((path) => path.startsWith('/shop/p/'))).toBe(false);
+  });
+});
+
+describe('shop slug and policy gates', () => {
+  it('flags a reused slug', () => {
+    const issues = checkDuplicateSlugs(products, [{ ...bundles[0]!, slug: products[0]!.slug }]);
+    expect(issues.some((issue) => issue.code === 'DUPLICATE_SLUG')).toBe(true);
+  });
+
+  it('fails a live build while a policy block is still tbd', () => {
+    expect(checkLivePolicyBlocks(policyBlocks, false)).toEqual([]);
+    expect(checkLivePolicyBlocks(policyBlocks, true).some((issue) => issue.code === 'TBD_WHILE_LIVE')).toBe(true);
   });
 });

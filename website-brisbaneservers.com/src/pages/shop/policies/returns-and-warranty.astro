@@ -1,0 +1,45 @@
+---
+export const prerender = true;
+
+import LegalSection from '../../../components/legal/LegalSection.astro';
+import ShopLegalPage from '../../../components/shop/ShopLegalPage.astro';
+import ShopReviewMarker from '../../../components/shop/ShopReviewMarker.astro';
+import { changeOfMind, consumerGuarantees, seller } from '../../../data/shop/policies';
+
+const toc = [
+  { id: 'consumer-guarantees', number: 1, title: 'Consumer guarantees' },
+  { id: 'faulty-goods', number: 2, title: 'Faulty goods' },
+  { id: 'change-of-mind', number: 3, title: 'Change of mind' },
+  { id: 'seller', number: 4, title: 'Who to contact' },
+];
+---
+
+<ShopLegalPage
+  title="Returns and warranty"
+  description="Faulty goods supplied by BIGPONS are repaired, replaced, or refunded as the Australian Consumer Law requires."
+  currentPath="/shop/policies/returns-and-warranty"
+  lead="If goods we supply are faulty, you contact BIGPONS. Consumer guarantees cannot be excluded."
+  toc={toc}
+  relatedHref="/shop/terms"
+  relatedTitle="Goods terms"
+  relatedDescription="The terms that apply to goods, separate from the website terms."
+>
+  <LegalSection id="consumer-guarantees" number={1} title="Consumer guarantees">
+    <ShopReviewMarker block={consumerGuarantees} />
+  </LegalSection>
+  <LegalSection id="faulty-goods" number={2} title="Faulty goods">
+    <p class="text-content">
+      Faulty goods are repaired, replaced, or refunded as the law requires. BIGPONS is who you contact. We do not send you to the manufacturer to start a claim. Faulty goods do not carry a restocking fee.
+    </p>
+  </LegalSection>
+  <LegalSection id="change-of-mind" number={3} title="Change of mind">
+    <p class="text-content">
+      This page does not promise a change-of-mind return. Consumer guarantees for faulty goods are separate and still apply.
+    </p>
+    <ShopReviewMarker block={changeOfMind} />
+  </LegalSection>
+  <LegalSection id="seller" number={4} title="Who to contact">
+    <ShopReviewMarker block={seller} />
+    <p class="text-content">Email connect@brisbaneservers.com with the quote or order reference and what went wrong.</p>
+  </LegalSection>
+</ShopLegalPage>

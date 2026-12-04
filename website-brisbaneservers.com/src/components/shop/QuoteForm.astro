@@ -1,0 +1,169 @@
+---
+import FeatureGlyph from '../marketing/FeatureGlyph.astro';
+import { sitePath } from '../../lib/site-path';
+import { listPublicAddOns, listPublicItems } from '../../data/shop/catalogue';
+import { quoteReplyTime } from '../../data/shop/policies';
+import ShopReviewMarker from './ShopReviewMarker.astro';
+
+const items = listPublicItems();
+const addOns = listPublicAddOns();
+---
+
+<div class="inquiry-form" id="shop-quote-form-wrap">
+  <h2 class="inquiry-form-title">Request a quote</h2>
+  <p class="inquiry-form-subtitle">
+    No payment is taken here. We reply on business days with one total price including GST and delivery.
+  </p>
+  <ShopReviewMarker block={quoteReplyTime} />
+  <p id="shop-basket-status" class="sr-only" aria-live="polite"></p>
+  <div id="shop-basket-list"></div>
+
+  <form id="shop-quote-form" action="javascript:void(0)" aria-label="Quote request" autocomplete="on" novalidate>
+    <fieldset>
+      <legend>Items</legend>
+      {items.map((item) => (
+        <div>
+          <label for={`shop-item-${item.id}`}>
+            <input
+              type="checkbox"
+              id={`shop-item-${item.id}`}
+              name="item"
+              value={item.id}
+              data-shop-item={item.name}
+            />
+            {item.name}
+          </label>
+          <div class="form-group">
+            <label for={`shop-qty-${item.id}`}>Quantity for {item.name}</label>
+            <input
+              type="number"
+              id={`shop-qty-${item.id}`}
+              name={`qty-${item.id}`}
+              value="1"
+              min="1"
+              max="99"
+              inputmode="numeric"
+              data-shop-qty={item.id}
+            />
+          </div>
+        </div>
+      ))}
+    </fieldset>
+
+    <fieldset>
+      <legend>Optional add-on services</legend>
+      {addOns.map((addOn) => (
+        <p>
+          <label for={`shop-addon-${addOn.id}`}>
+            <input type="checkbox" id={`shop-addon-${addOn.id}`} name="addon" value={addOn.id} data-shop-addon={addOn.name} />
+            {addOn.name} (optional)
+          </label>
+        </p>
+      ))}
+    </fieldset>
+
+    <div class="form-group">
+      <label for="shop-quote-name">
+        Name <span class="required-indicator" aria-label="required">*</span>
+      </label>
+      <input
+        type="text"
+        id="shop-quote-name"
+        name="name"
+        autocomplete="name"
+        required
+        aria-required="true"
+        aria-describedby="shop-quote-name-error"
+      />
+      <span id="shop-quote-name-error" class="form-error" role="alert" aria-live="polite"></span>
+    </div>
+
+    <div class="form-group">
+      <label for="shop-quote-email">
+        Email <span class="required-indicator" aria-label="required">*</span>
+      </label>
+      <input
+        type="email"
+        id="shop-quote-email"
+        name="email"
+        autocomplete="email"
+        required
+        aria-required="true"
+        aria-describedby="shop-quote-email-error"
+      />
+      <span id="shop-quote-email-error" class="form-error" role="alert" aria-live="polite"></span>
+    </div>
+
+    <div class="form-group">
+      <label for="shop-quote-phone">Phone (optional)</label>
+      <input type="tel" id="shop-quote-phone" name="phone" autocomplete="tel" aria-describedby="shop-quote-phone-error" />
+      <span id="shop-quote-phone-error" class="form-error" role="alert" aria-live="polite"></span>
+    </div>
+
+    <div class="form-group">
+      <label for="shop-quote-suburb">
+        Delivery suburb <span class="required-indicator" aria-label="required">*</span>
+      </label>
+      <input
+        type="text"
+        id="shop-quote-suburb"
+        name="suburb"
+        autocomplete="address-level2"
+        required
+        aria-required="true"
+        aria-describedby="shop-quote-suburb-error"
+      />
+      <span id="shop-quote-suburb-error" class="form-error" role="alert" aria-live="polite"></span>
+    </div>
+
+    <div class="form-group">
+      <label for="shop-quote-postcode">
+        Postcode <span class="required-indicator" aria-label="required">*</span>
+      </label>
+      <input
+        type="text"
+        id="shop-quote-postcode"
+        name="postcode"
+        inputmode="numeric"
+        autocomplete="postal-code"
+        required
+        aria-required="true"
+        aria-describedby="shop-quote-postcode-error"
+      />
+      <span id="shop-quote-postcode-error" class="form-error" role="alert" aria-live="polite"></span>
+    </div>
+
+    <div class="form-group">
+      <label for="shop-quote-notes">Notes</label>
+      <textarea id="shop-quote-notes" name="notes" rows="6" aria-describedby="shop-quote-notes-hint"></textarea>
+      <span id="shop-quote-notes-hint" class="sr-only">Anything we should know about the site or the items</span>
+    </div>
+
+    <p>
+      <label for="shop-quote-consent">
+        <input type="checkbox" id="shop-quote-consent" name="consent" value="yes" required aria-required="true" aria-describedby="shop-quote-consent-error" />
+        I agree that BIGPONS may use these details to reply to this quote. See the <a href={sitePath('/privacy-policy')}>privacy policy</a>.
+      </label>
+      <span id="shop-quote-consent-error" class="form-error" role="alert" aria-live="polite"></span>
+    </p>
+
+    <div class="sr-only" aria-hidden="true">
+      <label for="shop-quote-company">Company website</label>
+      <input type="text" id="shop-quote-company" name="company" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <p class="form-disclaimer" id="shop-quote-payment-note">
+      No payment is taken here. We reply on business days with one total price including GST and delivery.
+    </p>
+
+    <button type="submit" class="btn btn-primary btn-block">
+      <FeatureGlyph name="send" size={16} />
+      <span>Request a quote</span>
+    </button>
+  </form>
+</div>
+
+<script>
+  import { initShopQuotePage } from '../../scripts/shop-basket';
+  initShopQuotePage();
+</script>

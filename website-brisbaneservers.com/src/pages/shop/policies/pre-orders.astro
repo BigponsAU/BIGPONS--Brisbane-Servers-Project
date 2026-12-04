@@ -1,0 +1,28 @@
+---
+export const prerender = true;
+
+import LegalSection from '../../../components/legal/LegalSection.astro';
+import ShopLegalPage from '../../../components/shop/ShopLegalPage.astro';
+import ShopReviewMarker from '../../../components/shop/ShopReviewMarker.astro';
+import { preOrder, seller } from '../../../data/shop/policies';
+
+const toc = [
+  { id: 'pre-order', number: 1, title: 'Pre-order' },
+  { id: 'seller', number: 2, title: 'Seller' },
+];
+---
+
+<ShopLegalPage
+  title="Pre-orders"
+  description="Pre-order terms for shop goods that are not in stock, including an estimate and a refund if we cannot supply."
+  currentPath="/shop/policies/pre-orders"
+  lead="A pre-order is not in stock. The date we give is an estimate from our supplier."
+  toc={toc}
+>
+  <LegalSection id="pre-order" number={1} title="Pre-order">
+    <ShopReviewMarker block={preOrder} />
+  </LegalSection>
+  <LegalSection id="seller" number={2} title="Seller">
+    <ShopReviewMarker block={seller} />
+  </LegalSection>
+</ShopLegalPage>

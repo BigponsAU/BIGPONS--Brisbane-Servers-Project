@@ -1,0 +1,49 @@
+---
+export const prerender = true;
+
+import MarketingPageBands from '../../components/MarketingPageBands.astro';
+import Hero from '../../components/Hero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import QuoteForm from '../../components/shop/QuoteForm.astro';
+import ShopSection from '../../components/shop/ShopSection.astro';
+import ShopShell from '../../components/shop/ShopShell.astro';
+import { siteMailboxes } from '../../lib/site-mailboxes';
+import { isShopQuoteEnabled } from '../../lib/shop/flags';
+
+const currentPath = '/shop/quote';
+const quoteEnabled = isShopQuoteEnabled();
+---
+
+<ShopShell
+  title="Request a quote"
+  description="Request a quote for shop items. No payment is taken here."
+  currentPath={currentPath}
+  pageId="shop-quote"
+  noindex={true}
+>
+  <Hero
+    eyebrow="Shop"
+    title="Request a quote"
+    subtitle="No payment is taken here."
+    scrollTargetId="#shop-quote"
+    scrollLabel="Quote form"
+  />
+  <Breadcrumbs
+    items={[
+      { label: 'Home', href: '/' },
+      { label: 'Shop', href: '/shop' },
+      { label: 'Request a quote' },
+    ]}
+  />
+  <MarketingPageBands>
+    <ShopSection id="shop-quote" eyebrow="Quote" title="Your quote" byline="No payment is taken here.">
+      {quoteEnabled ? (
+        <QuoteForm />
+      ) : (
+        <p class="text-content">
+          Opening soon. Email us at <a href={`mailto:${siteMailboxes.connect}`}>{siteMailboxes.connect}</a> and name the item.
+        </p>
+      )}
+    </ShopSection>
+  </MarketingPageBands>
+</ShopShell>

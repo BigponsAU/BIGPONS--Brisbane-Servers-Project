@@ -1,0 +1,14 @@
+---
+import type { PolicyBlock } from '../../data/shop/policies';
+import { showShopReviewMarkers } from '../../lib/shop/flags';
+
+interface Props {
+  block: PolicyBlock;
+}
+
+const { block } = Astro.props;
+const showReview = showShopReviewMarkers();
+---
+
+{!block.tbd && <p class="text-content">{block.text}</p>}
+{block.tbd && showReview && <p class="form-disclaimer" role="note">{block.text}</p>}

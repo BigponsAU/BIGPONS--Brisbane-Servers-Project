@@ -29,4 +29,45 @@ export const seller: PolicyBlock = {
   text: "Matthew Pons O'Donnell trading as BIGPONS, ABN 93 297 393 962",
 };
 
-export const policyBlocks: PolicyBlock[] = [consumerGuarantees, preOrder, delivery, seller];
+/** Promised reply time is not set. Shown only with review markers. */
+export const quoteReplyTime: PolicyBlock = {
+  id: 'quote-reply-time',
+  tbd: true,
+  text: 'TBD (Matthew): the promised reply time for a shop quote.',
+};
+
+export const changeOfMind: PolicyBlock = {
+  id: 'change-of-mind',
+  tbd: true,
+  text: 'TBD (Matthew): whether change-of-mind returns are offered. Do not promise them until this is decided.',
+};
+
+export const deliveryEstimates: PolicyBlock = {
+  id: 'delivery-estimates',
+  tbd: true,
+  text: 'TBD (Matthew): delivery estimates once the supplier confirms typical transit times.',
+};
+
+export const goodsTermsReview: PolicyBlock = {
+  id: 'goods-terms-review',
+  tbd: true,
+  text: 'TBD (Matthew): lawyer review of these goods terms before they are treated as final.',
+};
+
+export const contactDetailsReview: PolicyBlock = {
+  id: 'contact-details',
+  tbd: true,
+  text: 'TBD (Matthew): which phone number, if any, belongs on shop policy pages.',
+};
+
+export const policyBlocks: PolicyBlock[] = [
+  consumerGuarantees,
+  preOrder,
+  delivery,
+  seller,
+  quoteReplyTime,
+  changeOfMind,
+  deliveryEstimates,
+  goodsTermsReview,
+  contactDetailsReview,
+];

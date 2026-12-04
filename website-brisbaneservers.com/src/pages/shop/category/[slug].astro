@@ -1,0 +1,74 @@
+---
+export const prerender = true;
+
+import MarketingPageBands from '../../../components/MarketingPageBands.astro';
+import Hero from '../../../components/Hero.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Card from '../../../components/Card.astro';
+import CardGrid from '../../../components/CardGrid.astro';
+import ShopSection from '../../../components/shop/ShopSection.astro';
+import ShopShell from '../../../components/shop/ShopShell.astro';
+import { categories } from '../../../data/shop/categories';
+import { productsInCategory } from '../../../data/shop/catalogue';
+
+export function getStaticPaths() {
+  return categories.map((category) => ({
+    params: { slug: category.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const category = categories.find((item) => item.slug === slug);
+if (!category) {
+  return Astro.redirect('/shop');
+}
+const items = productsInCategory(category.slug);
+const currentPath = `/shop/category/${category.slug}`;
+---
+
+<ShopShell
+  title={category.name}
+  description={category.sentence}
+  currentPath={currentPath}
+  pageId="shop-category"
+>
+  <Hero
+    eyebrow="Shop"
+    title={category.name}
+    subtitle={category.sentence}
+    ctaText="Request a quote"
+    ctaHref="/shop/quote"
+    scrollTargetId="#shop-category-items"
+    scrollLabel="Browse items"
+  />
+  <Breadcrumbs
+    items={[
+      { label: 'Home', href: '/' },
+      { label: 'Shop', href: '/shop' },
+      { label: category.name },
+    ]}
+  />
+  <MarketingPageBands>
+    <ShopSection
+      id="shop-category-items"
+      eyebrow="Catalogue"
+      title={category.name}
+      byline="These rows are examples. They are not for sale."
+    >
+      {items.length === 0 ? (
+        <p class="text-content">No items in this category yet.</p>
+      ) : (
+        <CardGrid columns={2}>
+          {items.map((item) => (
+            <Card
+              title={item.name}
+              description={`EXAMPLE - not for sale. ${item.summary}`}
+              href={`/shop/${item.slug}`}
+              actionLabel="View details"
+            />
+          ))}
+        </CardGrid>
+      )}
+    </ShopSection>
+  </MarketingPageBands>
+</ShopShell>

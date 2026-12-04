@@ -4,6 +4,8 @@ export interface WorkerEnv {
   RESEND_API_KEY?: string;
   AUTH_EMAIL_FROM?: string;
   AUTH_EMAIL_REPLY_TO?: string;
+  SHOP_NOTIFY_EMAIL?: string;
+  PUBLIC_SHOP_QUOTE_ENABLED?: string;
   PUBLIC_SITE_URL?: string;
   ADMIN_EMAIL?: string;
   ADMIN_PASSWORD?: string;

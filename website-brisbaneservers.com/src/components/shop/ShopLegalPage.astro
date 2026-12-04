@@ -1,0 +1,55 @@
+---
+import '../../styles/legal-pages.css';
+import SiteShell from '../../layouts/SiteShell.astro';
+import LegalDocumentLayout from '../legal/LegalDocumentLayout.astro';
+import type { LegalTocItem } from '../legal/LegalDocumentLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  currentPath: string;
+  lead: string;
+  toc: LegalTocItem[];
+  relatedHref?: string;
+  relatedTitle?: string;
+  relatedDescription?: string;
+}
+
+const {
+  title,
+  description,
+  currentPath,
+  lead,
+  toc,
+  relatedHref = '/privacy-policy',
+  relatedTitle = 'Privacy Policy',
+  relatedDescription = 'How a quote request uses your name, email, and delivery suburb.',
+} = Astro.props;
+---
+
+<SiteShell
+  title={title}
+  description={description}
+  currentPath={currentPath}
+  pageId={currentPath.replace(/^\//, '').replace(/\//g, '-')}
+  shellVariant="public"
+  valueProfile="evidence"
+  zoomProfile="focused"
+  density="compact"
+  mainClass="main-phi-chassis"
+>
+  <LegalDocumentLayout
+    eyebrow="Legal · BIGPONS"
+    title={title}
+    lead={lead}
+    lastUpdated="December 2026"
+    framework="Australian Consumer Law"
+    operatorNote="Matthew Pons O'Donnell trading as BIGPONS, ABN 93 297 393 962"
+    toc={toc}
+    relatedHref={relatedHref}
+    relatedTitle={relatedTitle}
+    relatedDescription={relatedDescription}
+  >
+    <slot />
+  </LegalDocumentLayout>
+</SiteShell>

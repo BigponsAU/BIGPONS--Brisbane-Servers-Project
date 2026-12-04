@@ -1,0 +1,58 @@
+---
+export const prerender = true;
+
+import MarketingPageBands from '../../../components/MarketingPageBands.astro';
+import Hero from '../../../components/Hero.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Card from '../../../components/Card.astro';
+import CardGrid from '../../../components/CardGrid.astro';
+import ShopSection from '../../../components/shop/ShopSection.astro';
+import ShopShell from '../../../components/shop/ShopShell.astro';
+import { listPublicItems } from '../../../data/shop/catalogue';
+
+const bundles = listPublicItems().filter((item) => item.kind === 'bundle');
+const currentPath = '/shop/bundles';
+---
+
+<ShopShell
+  title="Fixed-price bundles"
+  description="Example bundles quoted as one set of items and a defined scope of work, supplied by BIGPONS."
+  currentPath={currentPath}
+  pageId="shop-bundles"
+>
+  <Hero
+    eyebrow="Shop"
+    title="Fixed-price bundles"
+    subtitle="Each bundle is one quote for the items and the work named on the page."
+    ctaText="Request a quote"
+    ctaHref="/shop/quote"
+    scrollTargetId="#shop-bundle-list"
+    scrollLabel="Browse bundles"
+  />
+  <Breadcrumbs
+    items={[
+      { label: 'Home', href: '/' },
+      { label: 'Shop', href: '/shop' },
+      { label: 'Bundles' },
+    ]}
+  />
+  <MarketingPageBands>
+    <ShopSection
+      id="shop-bundle-list"
+      eyebrow="Bundles"
+      title="Bundles"
+      byline="These rows are examples. They are not for sale."
+    >
+      <CardGrid columns={2}>
+        {bundles.map((bundle) => (
+          <Card
+            title={bundle.name}
+            description={`EXAMPLE - not for sale. ${bundle.summary}`}
+            href={`/shop/${bundle.slug}`}
+            actionLabel="View details"
+          />
+        ))}
+      </CardGrid>
+    </ShopSection>
+  </MarketingPageBands>
+</ShopShell>
