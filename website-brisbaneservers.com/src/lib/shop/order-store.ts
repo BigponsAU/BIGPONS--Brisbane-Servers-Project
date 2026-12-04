@@ -76,6 +76,9 @@ function memoryStore(): ShopOrderStore {
       memory.stripeEvents.set(eventId, type);
       return true;
     },
+    async forgetStripeEvent(eventId) {
+      memory.stripeEvents.delete(eventId);
+    },
     async getChecks(orderId) {
       return { ...(memory.checks.get(orderId) ?? emptyChecks(orderId)) };
     },

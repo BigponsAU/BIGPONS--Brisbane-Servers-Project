@@ -267,6 +267,7 @@ export interface ShopOrderStore {
   appendEvent(event: OrderEvent): Promise<void>;
   listEvents(orderId: string): Promise<OrderEvent[]>;
   recordStripeEvent(eventId: string, type: string, receivedAt: string): Promise<boolean>;
+  forgetStripeEvent(eventId: string): Promise<void>;
   getChecks(orderId: string): Promise<SupplierChecks>;
   saveChecks(checks: SupplierChecks): Promise<void>;
   listOrders(): Promise<ShopOrder[]>;
@@ -381,6 +382,9 @@ export function createPgOrderStore(pool: Pool = getSharedPool()): ShopOrderStore
         [eventId, receivedAt, type],
       );
       return (result.rowCount ?? 0) > 0;
+    },
+    async forgetStripeEvent(eventId) {
+      await pool.query(`DELETE FROM shop_stripe_events WHERE event_id = $1`, [eventId]);
     },
     async getChecks(orderId) {
       const result = await pool.query(`SELECT * FROM shop_supplier_checks WHERE order_id = $1`, [orderId]);
