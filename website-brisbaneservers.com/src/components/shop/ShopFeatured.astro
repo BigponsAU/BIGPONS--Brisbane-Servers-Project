@@ -1,0 +1,36 @@
+---
+import Card from '../Card.astro';
+import CardGrid from '../CardGrid.astro';
+import { getDisplayPrice } from '../../data/shop/prices';
+import { getFeaturedNow } from '../../lib/shop/featured';
+import { isShopQuoteEnabled } from '../../lib/shop/flags';
+import ShopSection from './ShopSection.astro';
+
+/**
+ * Rotating featured items. Renders nothing unless the quote flag is on,
+ * FEATURED_APPROVED is true and at least one item is approved with an approved price
+ * (or approved as quote only). Reuses the existing section and card styles.
+ */
+const items = isShopQuoteEnabled() ? getFeaturedNow(new Date()) : [];
+---
+
+{items.length > 0 && (
+  <ShopSection
+    id="shop-featured"
+    variant="primary-light"
+    eyebrow="Featured"
+    title="Featured items"
+    byline="The selection changes regularly. Prices include GST. We confirm one total price including delivery on your quote."
+  >
+    <CardGrid columns={2}>
+      {items.map((item) => (
+        <Card
+          title={item.title}
+          description={`${item.summary} ${item.listing === 'priced' ? getDisplayPrice(item.id) : 'Quote on request'}`}
+          href={`/shop/quote?add=${encodeURIComponent(item.id)}`}
+          actionLabel="Request a quote"
+        />
+      ))}
+    </CardGrid>
+  </ShopSection>
+)}

@@ -1,0 +1,162 @@
+---
+import { getDisplayPrice, prices, PRICES_APPROVED } from '../../data/shop/prices';
+import type { BundleTemplate } from '../../lib/shop/bundle-pricing';
+import { sitePath } from '../../lib/site-path';
+
+interface Props {
+  template: BundleTemplate;
+}
+
+const { template } = Astro.props;
+
+/** Unit prices in cents, only for approved prices. Null until approved. */
+function unitPrice(partId: string): number | null {
+  const entry = prices[partId];
+  if (PRICES_APPROVED && entry && entry.priceIncGstCents !== null && entry.approvedOn) return entry.priceIncGstCents;
+  return null;
+}
+
+const partPrices: Record<string, number | null> = {};
+for (const slot of template.slots) {
+  for (const option of slot.options) partPrices[option.partId] = unitPrice(option.partId);
+}
+const payload = JSON.stringify({ template, partPrices, quoteHref: sitePath('/shop/quote') });
+---
+
+<div class="inquiry-form" id="shop-bundle-builder" data-bundle={payload}>
+  <h2 class="inquiry-form-title">{template.name}</h2>
+  <p class="inquiry-form-subtitle">
+    Start with the package, or switch to parts and change anything. The price updates as you go.
+  </p>
+
+  <form id="shop-bundle-form" action="javascript:void(0)" aria-label="Bundle options" novalidate>
+    <fieldset>
+      <legend>How would you like to order?</legend>
+      <p>
+        <label for="shop-bundle-mode-package">
+          <input type="radio" id="shop-bundle-mode-package" name="mode" value="package" checked />
+          As a package
+        </label>
+      </p>
+      <p>
+        <label for="shop-bundle-mode-separate">
+          <input type="radio" id="shop-bundle-mode-separate" name="mode" value="separate" />
+          Parts separately
+        </label>
+      </p>
+    </fieldset>
+
+    {template.slots.map((slot) => (
+      <fieldset data-slot={slot.id}>
+        <legend>{slot.role}{slot.required ? '' : ' (optional)'}</legend>
+        {!slot.required && (
+          <p>
+            <label for={`shop-bundle-inc-${slot.id}`}>
+              <input type="checkbox" id={`shop-bundle-inc-${slot.id}`} name={`inc-${slot.id}`} checked />
+              Include {slot.role.toLowerCase()}
+            </label>
+          </p>
+        )}
+        {slot.options.length > 1 ? (
+          <div class="form-group">
+            <label for={`shop-bundle-part-${slot.id}`}>Choice for {slot.role.toLowerCase()}</label>
+            <select id={`shop-bundle-part-${slot.id}`} name={`part-${slot.id}`}>
+              {slot.options.map((option) => (
+                <option value={option.partId}>{option.name}</option>
+              ))}
+            </select>
+          </div>
+        ) : (
+          <p class="text-content">{slot.options[0].name}</p>
+        )}
+        {slot.maxQty > slot.minQty && (
+          <div class="form-group">
+            <label for={`shop-bundle-qty-${slot.id}`}>Quantity for {slot.role.toLowerCase()}</label>
+            <input
+              type="number"
+              id={`shop-bundle-qty-${slot.id}`}
+              name={`qty-${slot.id}`}
+              value={slot.qty}
+              min={slot.minQty}
+              max={slot.maxQty}
+              inputmode="numeric"
+            />
+          </div>
+        )}
+      </fieldset>
+    ))}
+
+    <div id="shop-bundle-summary" aria-live="polite">
+      <p class="text-content" id="shop-bundle-total">{getDisplayPrice(template.id)}</p>
+      <p class="text-content" id="shop-bundle-detail"></p>
+    </div>
+
+    <p>
+      <a class="btn btn-primary" id="shop-bundle-quote" href={sitePath('/shop/quote')}>Request a quote</a>
+    </p>
+    <p class="form-disclaimer">
+      Prices include GST. We confirm one total price including delivery on your quote. No payment is taken here.
+    </p>
+  </form>
+</div>
+
+<script>
+  import {
+    priceBundle,
+    type BundlePrice,
+    type BundleSelection,
+    type BundleTemplate,
+  } from '../../lib/shop/bundle-pricing';
+
+  const root = document.getElementById('shop-bundle-builder');
+  const form = document.getElementById('shop-bundle-form') as HTMLFormElement | null;
+  if (root && form) {
+    const data = JSON.parse(root.dataset.bundle ?? '{}') as {
+      template: BundleTemplate;
+      partPrices: Record<string, number | null>;
+      quoteHref: string;
+    };
+    const money = (cents: number) => `${String.fromCharCode(36)}${(cents / 100).toLocaleString('en-AU', { minimumFractionDigits: 0, maximumFractionDigits: 2 })} inc GST`;
+
+    const read = (): { selection: Partial<BundleSelection>; separate: boolean } => {
+      const fd = new FormData(form);
+      const included: Record<string, boolean> = {};
+      const chosen: Record<string, string> = {};
+      const qty: Record<string, number> = {};
+      for (const slot of data.template.slots) {
+        included[slot.id] = slot.required || fd.get(`inc-${slot.id}`) !== null;
+        const part = fd.get(`part-${slot.id}`);
+        if (typeof part === 'string') chosen[slot.id] = part;
+        const q = fd.get(`qty-${slot.id}`);
+        if (typeof q === 'string' && q !== '') qty[slot.id] = Number(q);
+      }
+      return { selection: { included, chosen, qty }, separate: fd.get('mode') === 'separate' };
+    };
+
+    const render = () => {
+      const { selection, separate } = read();
+      const template = separate ? { ...data.template, discountPercent: 0 } : data.template;
+      const result: BundlePrice = priceBundle(template, (id) => data.partPrices[id] ?? null, selection);
+      const total = document.getElementById('shop-bundle-total');
+      const detail = document.getElementById('shop-bundle-detail');
+      const quote = document.getElementById('shop-bundle-quote') as HTMLAnchorElement | null;
+      if (total) total.textContent = result.bundleIncCents === null ? 'Quote on request' : money(result.bundleIncCents);
+      if (detail) {
+        detail.textContent =
+          result.bundleIncCents === null
+            ? 'Prices appear here once they are confirmed.'
+            : separate || result.discountIncCents === 0
+              ? 'Total for the parts you selected.'
+              : `Package price. Bought separately these parts are ${money(result.separateIncCents ?? 0)}, so the package saves ${money(result.discountIncCents ?? 0)}.`;
+      }
+      if (quote) {
+        const params = new URLSearchParams();
+        for (const line of result.lines) params.append('add', line.partId);
+        quote.href = `${data.quoteHref}?${params.toString()}`;
+      }
+    };
+    form.addEventListener('change', render);
+    form.addEventListener('input', render);
+    render();
+  }
+</script>

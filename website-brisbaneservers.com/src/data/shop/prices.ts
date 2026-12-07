@@ -15,6 +15,20 @@ export const prices: Record<string, PriceEntry> = {
   'example-office-starter': { priceIncGstCents: null, approvedOn: null, validDays: 7 },
   'example-setup': { priceIncGstCents: null, approvedOn: null, validDays: 7 },
   'example-handover': { priceIncGstCents: null, approvedOn: null, validDays: 7 },
+  'example-net-router-a': { priceIncGstCents: null, approvedOn: null, validDays: 7 },
+  'example-net-router-b': { priceIncGstCents: null, approvedOn: null, validDays: 7 },
+  'example-net-switch-a': { priceIncGstCents: null, approvedOn: null, validDays: 7 },
+  'example-net-switch-b': { priceIncGstCents: null, approvedOn: null, validDays: 7 },
+  'example-net-ap-a': { priceIncGstCents: null, approvedOn: null, validDays: 7 },
+  'example-net-ap-b': { priceIncGstCents: null, approvedOn: null, validDays: 7 },
+  'example-net-cable': { priceIncGstCents: null, approvedOn: null, validDays: 7 },
+  'example-net-ups-a': { priceIncGstCents: null, approvedOn: null, validDays: 7 },
+  'example-backup-1tb': { priceIncGstCents: null, approvedOn: null, validDays: 7 },
+  'feat-rtx-a400': { priceIncGstCents: null, approvedOn: null, validDays: 7 },
+  'feat-exos-20tb': { priceIncGstCents: null, approvedOn: null, validDays: 7 },
+  'feat-reyee-es228gsp': { priceIncGstCents: null, approvedOn: null, validDays: 7 },
+  'feat-instanton-ap32': { priceIncGstCents: null, approvedOn: null, validDays: 7 },
+  'feat-samsung-s85th-40': { priceIncGstCents: null, approvedOn: null, validDays: 7 },
 };
 
 /**
