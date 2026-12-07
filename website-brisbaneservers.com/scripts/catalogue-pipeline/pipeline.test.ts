@@ -4,7 +4,7 @@ import { proposeBundleDiscount, reachableSelections, suggestBundles, type Pairin
 import { parseCsv, parseCsvObjects, toCsv } from './csv';
 import { buildDraft, discoverNewSkus, readReviewed, toReviewCsv, type CuratedRange } from './draft';
 import { normaliseSku, parseDickerFeed } from './feed';
-import { marginAt, maxSafeDiscountPercent, priceLine, rrpCeilingIncCents } from './pricing';
+import { marginAt, maxSafeDiscountPercent, priceForMargin, priceLine, rrpCeilingIncCents } from './pricing';
 import { autoApprovals, bulkApprove, classify, summarise, validateApproval } from './review';
 import { DEFAULT_SETTINGS, type PreviousApproved, type WatchEntry } from './types';
 import type { BundleTemplate } from '../../src/lib/shop/bundle-pricing';
@@ -49,26 +49,43 @@ describe('feed', () => {
 });
 
 describe('pricing', () => {
-  it('matches the approval sheet formula for the RTX A400', () => {
-    const r = priceLine({ costExCents: 29900, rrpExCents: 45000 });
-    expect(r.suggestedIncCents).toBe(40600);
+  it('still computes the old 15% sheet figure as a reference only', () => {
+    expect(priceForMargin(29900, 0.15)).toBe(40600);
+  });
+  it('prices the RTX A400 at the top of the market when that holds the 10% floor', () => {
+    const r = priceLine({ costExCents: 29900, rrpExCents: 45000, marketHighIncCents: 38435 });
+    expect(r.floorIncCents).toBe(38300);
     expect(r.ceilingIncCents).toBe(49500);
-    expect(r.proposedIncCents).toBe(40600);
-    expect(r.marginAtProposed!).toBeGreaterThanOrEqual(0.15);
-    // One unit earns less than the A$75 per-order gross profit floor, so the order needs 2 units.
+    expect(r.suggestedIncCents).toBe(38400);
+    expect(r.proposedIncCents).toBe(38400);
+    expect(r.marginAtProposed!).toBeGreaterThanOrEqual(0.1);
+    expect(r.marginAtProposed!).toBeLessThan(0.15);
+    // One unit earns less than the A$75 per-order gross profit floor, so the order needs 3 units.
     expect(r.gpAtProposedCents!).toBeLessThan(7500);
-    expect(r.minQtyForGpFloor).toBe(2);
+    expect(r.minQtyForGpFloor).toBe(3);
     expect(r.gate).toBe('OK');
+  });
+  it('is quote-only when the market high is below the 10% floor', () => {
+    const r = priceLine({ costExCents: 29900, rrpExCents: 45000, marketHighIncCents: 34900 });
+    expect(r.gate).toBe('QUOTE_ONLY');
+    expect(r.proposedIncCents).toBeNull();
+  });
+  it('does not propose a price without market data', () => {
+    const r = priceLine({ costExCents: 29900, rrpExCents: 45000 });
+    expect(r.gate).toBe('NO_MARKET');
+    expect(r.proposedIncCents).toBeNull();
+    expect(r.floorIncCents).toBe(38300);
   });
   it('never prices above RRP', () => {
-    const r = priceLine({ costExCents: 100000, rrpExCents: 105000 });
-    expect(r.proposedIncCents).toBe(rrpCeilingIncCents(105000));
+    const r = priceLine({ costExCents: 100000, rrpExCents: 150000, marketHighIncCents: 200000 });
+    expect(r.proposedIncCents).toBe(rrpCeilingIncCents(150000));
     expect(r.cappedByRrp).toBe(true);
-    expect(r.gate).not.toBe('OK');
+    expect(r.gate).toBe('OK');
   });
   it('reports a healthy line as OK with a floor below the proposal', () => {
-    const r = priceLine({ costExCents: 135500, rrpExCents: 190000 });
+    const r = priceLine({ costExCents: 135500, rrpExCents: 190000, marketHighIncCents: 183500 });
     expect(r.gate).toBe('OK');
+    expect(r.proposedIncCents).toBe(183500);
     expect(r.floorIncCents).toBeLessThan(r.proposedIncCents!);
     expect(marginAt(r.floorIncCents, 135500).margin).toBeGreaterThanOrEqual(0.1 - 1e-6);
   });
@@ -94,6 +111,13 @@ const watch = (id: string, sku: string, category: string, extra: Partial<WatchEn
   id, sku, title: id, category, brand: 'TPLINK', featured: false, freightExCents: 0, ...extra,
 });
 
+const shopMarket = (
+  sku: string,
+  priceIncCents: number,
+): { sku: string; retailer: string; url: string; priceIncCents: number; seenOn: string } => ({
+  sku, retailer: 'x', url: 'u', priceIncCents, seenOn: '2026-12-07',
+});
+
 describe('draft and flags', () => {
   const feed = parseDickerFeed(FEED);
   const entries = [
@@ -105,7 +129,14 @@ describe('draft and flags', () => {
     watch('gone', 'NOPE', 'networking'),
     watch('a400', '900-5G172-2560-000', 'graphics', { brand: 'NVIDIA' }),
   ];
-  const first = buildDraft(feed, entries);
+  const market = [
+    shopMarket('SW1', 25000),
+    shopMarket('RT1', 35000),
+    shopMarket('OOS1', 35000),
+    shopMarket('OLD1', 35000),
+    shopMarket('900-5G172-2560-000', 38400),
+  ];
+  const first = buildDraft(feed, entries, { market });
   const byId = (rows: typeof first, id: string) => rows.find((r) => r.id === id)!;
 
   it('sends first-time rows to review as NEW_SKU', () => {
@@ -127,7 +158,7 @@ describe('draft and flags', () => {
     { id: 'sw1', priceIncCents: byId(first, 'sw1').price!.proposedIncCents!, costExCents: 18000, approvedOn: '2026-12-01' },
     { id: 'rt1', priceIncCents: 20000, costExCents: 25000, approvedOn: '2026-12-01' },
   ];
-  const second = buildDraft(feed, entries, { previous });
+  const second = buildDraft(feed, entries, { previous, market });
   it('auto-qualifies an unchanged, healthy, previously approved row', () => {
     expect(byId(second, 'sw1').disposition).toBe('AUTO');
   });
@@ -139,15 +170,23 @@ describe('draft and flags', () => {
   it('flags a cost jump', () => {
     const moved = buildDraft(feed, entries, {
       previous: [{ id: 'sw1', priceIncCents: 99999, costExCents: 15000, approvedOn: '2026-12-01' }],
+      market,
     });
     expect(byId(moved, 'sw1').flags).toContain('COST_JUMP');
   });
-  it('flags a price far above market', () => {
+  it('flags quote-only when the market high is below the 10% floor', () => {
     const rows = buildDraft(feed, entries, {
       previous,
-      market: [{ sku: 'SW1', retailer: 'x', url: 'u', priceIncCents: 20000, seenOn: '2026-12-07' }],
+      market: [shopMarket('SW1', 20000), shopMarket('RT1', 35000), shopMarket('900-5G172-2560-000', 38400)],
     });
-    expect(byId(rows, 'sw1').flags).toContain('ABOVE_MARKET');
+    expect(byId(rows, 'sw1').flags).toContain('QUOTE_ONLY');
+    expect(byId(rows, 'sw1').disposition).toBe('REVIEW');
+    expect(byId(rows, 'sw1').price!.proposedIncCents).toBeNull();
+  });
+  it('flags a watched row with no market data', () => {
+    const rows = buildDraft(feed, [watch('sw1', 'SW1', 'networking')], { previous });
+    expect(byId(rows, 'sw1').flags).toContain('NO_MARKET');
+    expect(byId(rows, 'sw1').disposition).toBe('REVIEW');
   });
   it('summarises and exports the review sheet without AUTO rows', () => {
     const s = summarise(second);
@@ -248,10 +287,11 @@ describe('prices.ts patching', () => {
 describe('bundle suggestions from pairing rules', () => {
   const feed = parseDickerFeed(FEED);
   const prev: PreviousApproved[] = [
-    { id: 'sw1', priceIncCents: priceLine({ costExCents: 18000, rrpExCents: 30000 }).proposedIncCents!, costExCents: 18000, approvedOn: '2026-12-01' },
-    { id: 'rt1', priceIncCents: priceLine({ costExCents: 25000, rrpExCents: 40000 }).proposedIncCents!, costExCents: 25000, approvedOn: '2026-12-01' },
+    { id: 'sw1', priceIncCents: 25000, costExCents: 18000, approvedOn: '2026-12-01' },
+    { id: 'rt1', priceIncCents: 35000, costExCents: 25000, approvedOn: '2026-12-01' },
   ];
-  const rows = buildDraft(feed, [watch('sw1', 'SW1', 'networking'), watch('rt1', 'RT1', 'routers')], { previous: prev });
+  const market = [shopMarket('SW1', 25000), shopMarket('RT1', 35000)];
+  const rows = buildDraft(feed, [watch('sw1', 'SW1', 'networking'), watch('rt1', 'RT1', 'routers')], { previous: prev, market });
   const rules: PairingRule[] = [
     {
       id: 'network-starter', name: 'Network Starter', tagline: 't', audience: 'a',

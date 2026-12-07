@@ -35,25 +35,27 @@ All commands take `--date YYYY-MM-DD` (default today).
 
 ## The rules
 
-Defaults live in `types.ts` and can be overridden in `config.json`. Matthew sets them.
+Defaults live in `types.ts` and can be overridden in `config.json`. Matthew chose this policy on 7 Dec 2026. The former 15% target no longer applies.
 
 | Rule | Default |
 |---|---|
-| Target margin of sell price ex GST | 15% |
-| Floor margin | 10% |
-| Minimum gross profit per order | A$75 (checked per order, so a unit can need a minimum quantity) |
+| Sell price | The top of the observed AU market range (GST inclusive), rounded down to whole dollars |
+| Floor margin of sell price ex GST | 10%. A line that cannot hold 10% at market is quote-only (no sell price) |
 | Never above | RRP including GST, rounded down to whole dollars |
+| Minimum gross profit per order | A$75 (a flag and a minimum quantity, not a block on the unit price) |
 | Card fee | 1.65% of the GST-inclusive price plus A$0.30 |
 | Refund and warranty reserve | 2% of sell ex GST |
 | Sell prices | GST inclusive, whole dollars |
 
+Market prices come from `market.csv` (real retailer pages). Without market data the row is flagged `NO_MARKET` and no price is proposed.
+
 ## Sorting: AUTO, REVIEW, HOLD
 
-- **AUTO**: in the curated range, previously approved, margin at or above target, price within 5% and cost within 3% of the last approved figures, complete data, not far above the market median. Approved by rule, no person needed.
-- **REVIEW**: anything with one of these flags: `NEW_SKU`, `PRICE_CHANGE_OVER_X`, `COST_JUMP`, `OVER_RRP_CAPPED`, `BELOW_TARGET`, `BELOW_FLOOR`, `MISSING_DATA`, `ABOVE_MARKET`.
+- **AUTO**: in the curated range, previously approved, holds the 10% floor at the market-high price, price within 5% and cost within 3% of the last approved figures, complete data. Approved by rule, no person needed.
+- **REVIEW**: anything with one of these flags: `NEW_SKU`, `PRICE_CHANGE_OVER_X`, `COST_JUMP`, `OVER_RRP_CAPPED`, `QUOTE_ONLY`, `NO_MARKET`, `BELOW_FLOOR`, `MISSING_DATA`, `ABOVE_MARKET`.
 - **HOLD**: `OUT_OF_STOCK`, `DISCONTINUED`, `NOT_IN_FEED`. No price shows and nobody needs to act. The row returns when the feed does.
-- Informational only: `LOW_STOCK`, `MIN_QTY_FOR_GP`.
-- Bulk approval never clears `MISSING_DATA` or `BELOW_FLOOR`.
+- Informational only: `LOW_STOCK`, `MIN_QTY_FOR_GP`. The A$75 per-order gross profit check never blocks a unit price; it sets a minimum quantity.
+- Bulk approval never clears `MISSING_DATA` or `BELOW_FLOOR`. Quote-only rows have no proposed price, so they are skipped in bulk approve until a person decides.
 
 The first run puts every row in REVIEW as `NEW_SKU`. Approve by category once, then later runs are mostly AUTO.
 
