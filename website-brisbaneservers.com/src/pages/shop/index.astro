@@ -6,6 +6,7 @@ import Hero from '../../components/Hero.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Card from '../../components/Card.astro';
 import CardGrid from '../../components/CardGrid.astro';
+import ShopFeatured from '../../components/shop/ShopFeatured.astro';
 import ShopPolicyLinks from '../../components/shop/ShopPolicyLinks.astro';
 import ShopSection from '../../components/shop/ShopSection.astro';
 import ShopShell from '../../components/shop/ShopShell.astro';
@@ -33,6 +34,7 @@ const currentPath = '/shop';
   />
   <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Shop' }]} />
   <MarketingPageBands>
+    <ShopFeatured />
     <ShopSection
       id="shop-categories"
       eyebrow="Catalogue"

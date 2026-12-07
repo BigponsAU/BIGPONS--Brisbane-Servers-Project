@@ -1,0 +1,63 @@
+---
+export const prerender = true;
+
+import MarketingPageBands from '../../../../components/MarketingPageBands.astro';
+import Hero from '../../../../components/Hero.astro';
+import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+import ShopBundleBuilder from '../../../../components/shop/ShopBundleBuilder.astro';
+import ShopExampleNote from '../../../../components/shop/ShopExampleNote.astro';
+import ShopSection from '../../../../components/shop/ShopSection.astro';
+import ShopShell from '../../../../components/shop/ShopShell.astro';
+import { BUNDLE_BUILDER_APPROVED, bundleTemplates } from '../../../../data/shop/bundle-templates';
+import { siteMailboxes } from '../../../../lib/site-mailboxes';
+import { isShopQuoteEnabled } from '../../../../lib/shop/flags';
+
+export function getStaticPaths() {
+  return bundleTemplates.map((template) => ({ params: { slug: template.slug } }));
+}
+
+const { slug } = Astro.params;
+const template = bundleTemplates.find((item) => item.slug === slug);
+if (!template) {
+  return Astro.redirect('/shop/bundles');
+}
+
+const open = isShopQuoteEnabled() && BUNDLE_BUILDER_APPROVED;
+const currentPath = `/shop/bundles/build/${template.slug}`;
+---
+
+<ShopShell
+  title={template.name}
+  description={`${template.name}. ${template.tagline}`}
+  currentPath={currentPath}
+  pageId="shop-bundle-build"
+  noindex={true}
+>
+  <Hero
+    eyebrow={template.placeholder ? 'EXAMPLE - not for sale' : 'Shop'}
+    title={template.name}
+    subtitle={template.tagline}
+    scrollTargetId="#shop-bundle-build"
+    scrollLabel="Build your package"
+  />
+  <Breadcrumbs
+    items={[
+      { label: 'Home', href: '/' },
+      { label: 'Shop', href: '/shop' },
+      { label: 'Bundles', href: '/shop/bundles' },
+      { label: template.name },
+    ]}
+  />
+  <MarketingPageBands>
+    <ShopSection id="shop-bundle-build" eyebrow="Package" title="Build your package" byline={template.audience}>
+      <ShopExampleNote placeholder={template.placeholder} />
+      {open ? (
+        <ShopBundleBuilder template={template} />
+      ) : (
+        <p class="text-content">
+          Opening soon. Email us at <a href={`mailto:${siteMailboxes.connect}`}>{siteMailboxes.connect}</a> and tell us what the site needs. We reply within 2 business days.
+        </p>
+      )}
+    </ShopSection>
+  </MarketingPageBands>
+</ShopShell>
