@@ -2,6 +2,11 @@
  * Types for the catalogue pipeline. Money is always integer cents.
  * Dicker cost (dealerExCents) lives only in private files and in memory.
  * Nothing in the repo may contain a real cost.
+ *
+ * Pricing policy (chosen 7 Dec 2026): sell at the top of the observed
+ * AU market range, GST-inclusive, never above RRP, never below a 10%
+ * margin of sell ex GST. A line that cannot hold 10% at market is
+ * quote-only. The former 15% target no longer applies.
  */
 export interface FeedRow {
   sku: string; // normalised StockCode (trimmed, upper case)
@@ -22,9 +27,8 @@ export interface FeedRow {
 }
 
 export interface PricingSettings {
-  targetMargin: number; // of sell ex GST
-  floorMargin: number;
-  minGpCents: number; // per unit; per-order floor is checked at quote time
+  floorMargin: number; // of sell ex GST; the minimum, and the only margin rule
+  minGpCents: number; // per-order floor, surfaced as a minimum quantity, not a block
   reserve: number; // refund/warranty reserve of sell ex GST
   cardRate: number; // on GST-inclusive amount
   cardFixedCents: number;
@@ -32,7 +36,6 @@ export interface PricingSettings {
 }
 
 export const DEFAULT_SETTINGS: PricingSettings = {
-  targetMargin: 0.15,
   floorMargin: 0.1,
   minGpCents: 7500,
   reserve: 0.02,
@@ -41,13 +44,15 @@ export const DEFAULT_SETTINGS: PricingSettings = {
   gstRate: 0.1,
 };
 
-export type Gate = 'OK' | 'BELOW_TARGET' | 'BELOW_FLOOR' | 'NO_DATA';
+export type Gate = 'OK' | 'QUOTE_ONLY' | 'NO_MARKET' | 'BELOW_FLOOR' | 'NO_DATA';
 
 export interface PriceResult {
-  suggestedIncCents: number; // price that hits the target margin
+  /** Observed market high, rounded down to whole dollars (0 if no market). */
+  suggestedIncCents: number;
   ceilingIncCents: number | null; // RRP inc GST, rounded down to whole dollars
-  proposedIncCents: number | null; // min(suggested, ceiling)
-  floorIncCents: number; // lowest price that still meets the floor margin
+  /** min(market high, RRP ceiling) when that holds the floor; otherwise null (quote-only or no market). */
+  proposedIncCents: number | null;
+  floorIncCents: number; // lowest price that still meets the 10% floor margin
   unitGpFloorIncCents: number; // price at which a single unit earns the minimum gross profit
   minQtyForGpFloor: number; // units per order needed to reach the minimum gross profit at the proposed price
   cappedByRrp: boolean;
@@ -88,7 +93,6 @@ export type Flag =
   | 'PRICE_CHANGE_OVER_X'
   | 'COST_JUMP'
   | 'OVER_RRP_CAPPED'
-  | 'BELOW_TARGET'
   | 'BELOW_FLOOR'
   | 'OUT_OF_STOCK'
   | 'LOW_STOCK'
@@ -97,7 +101,9 @@ export type Flag =
   | 'DISCONTINUED'
   | 'NEW_SKU'
   | 'ABOVE_MARKET'
-  | 'NOT_IN_FEED';
+  | 'NOT_IN_FEED'
+  | 'QUOTE_ONLY'
+  | 'NO_MARKET';
 
 export type Disposition = 'AUTO' | 'REVIEW' | 'HOLD' | 'EXCLUDED';
 
@@ -117,7 +123,9 @@ export interface DraftRow {
   previous: PreviousApproved | null;
   priceChangePct: number | null;
   costChangePct: number | null;
+  marketLowIncCents: number | null;
   marketMedianIncCents: number | null;
+  marketHighIncCents: number | null;
   flags: Flag[];
   disposition: Disposition;
 }

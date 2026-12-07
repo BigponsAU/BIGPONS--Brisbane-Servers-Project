@@ -30,7 +30,8 @@ export const DEFAULT_POLICY: ReviewPolicy = {
 export const REVIEW_FLAGS: Flag[] = [
   'MISSING_DATA',
   'BELOW_FLOOR',
-  'BELOW_TARGET',
+  'QUOTE_ONLY',
+  'NO_MARKET',
   'OVER_RRP_CAPPED',
   'PRICE_CHANGE_OVER_X',
   'COST_JUMP',

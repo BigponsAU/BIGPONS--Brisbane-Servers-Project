@@ -42,6 +42,12 @@ function median(values: number[]): number | null {
   return sorted.length % 2 ? sorted[mid] : Math.round((sorted[mid - 1] + sorted[mid]) / 2);
 }
 
+function marketRange(market: MarketPrice[], sku: string): { low: number | null; median: number | null; high: number | null } {
+  const values = market.filter((m) => m.sku === sku).map((m) => m.priceIncCents);
+  if (values.length === 0) return { low: null, median: null, high: null };
+  return { low: Math.min(...values), median: median(values), high: Math.max(...values) };
+}
+
 function buildRow(
   entry: WatchEntry,
   feed: FeedRow | undefined,
@@ -51,7 +57,7 @@ function buildRow(
   policy: ReviewPolicy,
 ): DraftRow {
   const flags: Flag[] = [];
-  const marketMedian = median(market.filter((m) => m.sku === normaliseSku(entry.sku)).map((m) => m.priceIncCents));
+  const range = marketRange(market, normaliseSku(entry.sku));
   const base: DraftRow = {
     id: entry.id,
     sku: normaliseSku(entry.sku),
@@ -68,7 +74,9 @@ function buildRow(
     previous: prev ?? null,
     priceChangePct: null,
     costChangePct: null,
-    marketMedianIncCents: marketMedian,
+    marketLowIncCents: range.low,
+    marketMedianIncCents: range.median,
+    marketHighIncCents: range.high,
     flags,
     disposition: 'EXCLUDED',
   };
@@ -82,10 +90,16 @@ function buildRow(
   if (!feed.stockUnlimited && (feed.stock ?? 0) < minStock) flags.push('OUT_OF_STOCK');
   else if (!feed.stockUnlimited && (feed.stock ?? 0) < policy.lowStock) flags.push('LOW_STOCK');
   if (feed.issues.some((issue) => issue === 'missing cost' || issue === 'missing RRP')) flags.push('MISSING_DATA');
-  const price = priceLine({ costExCents: feed.dealerExCents, freightExCents: entry.freightExCents, rrpExCents: feed.rrpExCents }, s);
+  const price = priceLine({
+    costExCents: feed.dealerExCents,
+    freightExCents: entry.freightExCents,
+    rrpExCents: feed.rrpExCents,
+    marketHighIncCents: range.high,
+  }, s);
   base.price = price;
   if (price.gate === 'BELOW_FLOOR') flags.push('BELOW_FLOOR');
-  if (price.gate === 'BELOW_TARGET') flags.push('BELOW_TARGET');
+  if (price.gate === 'QUOTE_ONLY') flags.push('QUOTE_ONLY');
+  if (price.gate === 'NO_MARKET') flags.push('NO_MARKET');
   if (price.cappedByRrp) flags.push('OVER_RRP_CAPPED');
   if (price.minQtyForGpFloor > 1) flags.push('MIN_QTY_FOR_GP');
   if (prev && price.proposedIncCents) {
@@ -98,7 +112,9 @@ function buildRow(
   } else if (!prev) {
     flags.push('NEW_SKU');
   }
-  if (marketMedian && price.proposedIncCents && price.proposedIncCents > marketMedian * (1 + policy.maxAboveMarketPct)) {
+  // ABOVE_MARKET is a policy breach: a proposed price above the observed market high.
+  // The default policy prices at the market high, so this should not fire on a normal draft.
+  if (range.high && price.proposedIncCents && price.proposedIncCents > range.high) {
     flags.push('ABOVE_MARKET');
   }
   base.disposition = classify([...new Set(flags)]);
@@ -122,10 +138,13 @@ export function discoverNewSkus(
     if (vendors.size > 0 && !vendors.has(row.vendor.toUpperCase())) continue;
     if (row.stockUnlimited || (row.stock ?? 0) < range.minStock) continue;
     if (!row.dealerExCents || !row.rrpExCents || row.rrpExCents > range.maxRrpExCents) continue;
+    // Discovery does not need market data yet. A line is a candidate if it can
+    // hold the 10% floor at or below RRP; a person then adds market prices.
     const price = priceLine({ costExCents: row.dealerExCents, rrpExCents: row.rrpExCents }, s);
-    if (price.gate !== 'OK') continue;
+    if (price.gate === 'NO_DATA' || !price.floorIncCents) continue;
+    if (price.ceilingIncCents !== null && price.ceilingIncCents < price.floorIncCents) continue;
     found.push({
-      margin: price.marginAtProposed ?? 0,
+      margin: price.ceilingIncCents != null ? price.ceilingIncCents - price.floorIncCents : 0,
       entry: {
         id: `new-${row.sku.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
         sku: row.sku,
@@ -167,7 +186,7 @@ export function buildDraft(feed: FeedRow[], watch: WatchEntry[], options: DraftO
 const REVIEW_HEADER = [
   'id', 'sku', 'title', 'brand', 'category', 'disposition', 'flags',
   'cost_ex_PRIVATE', 'rrp_ex', 'proposed_inc', 'floor_inc', 'margin_pct', 'gp', 'min_qty_for_gp', 'prev_inc',
-  'price_change_pct', 'market_median_inc', 'stock_PRIVATE', 'approve_YN', 'approved_inc', 'initials',
+  'price_change_pct', 'market_low_inc', 'market_median_inc', 'market_high_inc', 'stock_PRIVATE', 'approve_YN', 'approved_inc', 'initials',
 ];
 
 const dollars = (c: number | null) => (c === null ? '' : (c / 100).toFixed(2));
@@ -183,7 +202,8 @@ export function toReviewCsv(rows: DraftRow[]): string {
       row.price?.marginAtProposed != null ? (row.price.marginAtProposed * 100).toFixed(1) : '',
       dollars(row.price?.gpAtProposedCents ?? null), row.price?.minQtyForGpFloor ?? '', dollars(row.previous?.priceIncCents ?? null),
       row.priceChangePct != null ? (row.priceChangePct * 100).toFixed(1) : '',
-      dollars(row.marketMedianIncCents), row.stock ?? '', '', '', '',
+      dollars(row.marketLowIncCents), dollars(row.marketMedianIncCents), dollars(row.marketHighIncCents),
+      row.stock ?? '', '', '', '',
     ]);
   return toCsv(REVIEW_HEADER, body);
 }

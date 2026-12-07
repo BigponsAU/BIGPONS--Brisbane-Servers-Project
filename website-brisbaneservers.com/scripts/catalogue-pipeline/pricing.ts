@@ -12,7 +12,7 @@ function denominator(margin: number, s: PricingSettings): number {
 }
 
 /** Whole-dollar price (in cents) that earns `margin` of sell ex GST after card fee and reserve. */
-function priceForMargin(costCents: number, margin: number, s: PricingSettings): number {
+export function priceForMargin(costCents: number, margin: number, s: PricingSettings = DEFAULT_SETTINGS): number {
   const exDollars = (costCents + s.cardFixedCents) / 100 / denominator(margin, s);
   return Math.ceil(exDollars * (1 + s.gstRate) - EPS) * 100;
 }
@@ -20,6 +20,11 @@ function priceForMargin(costCents: number, margin: number, s: PricingSettings): 
 function priceForGp(costCents: number, gpCents: number, s: PricingSettings): number {
   const exDollars = (costCents + s.cardFixedCents + gpCents) / 100 / denominator(0, s);
   return Math.ceil(exDollars * (1 + s.gstRate) - EPS) * 100;
+}
+
+/** Never above the observed figure: whole dollars, rounded down. */
+export function wholeDollarsDown(cents: number): number {
+  return Math.floor((cents + EPS) / 100) * 100;
 }
 
 export function marginAt(
@@ -47,13 +52,16 @@ export interface PriceInput {
   costExCents: number | null;
   freightExCents?: number;
   rrpExCents: number | null;
+  /** Top of the observed AU market range, GST-inclusive. Omit or null when there is no market data. */
+  marketHighIncCents?: number | null;
 }
 
 export function priceLine(input: PriceInput, s: PricingSettings = DEFAULT_SETTINGS): PriceResult {
+  const ceiling = input.rrpExCents ? rrpCeilingIncCents(input.rrpExCents, s) : null;
   if (input.costExCents === null || input.costExCents <= 0) {
     return {
       suggestedIncCents: 0,
-      ceilingIncCents: input.rrpExCents ? rrpCeilingIncCents(input.rrpExCents, s) : null,
+      ceilingIncCents: ceiling,
       proposedIncCents: null,
       floorIncCents: 0,
       unitGpFloorIncCents: 0,
@@ -65,27 +73,48 @@ export function priceLine(input: PriceInput, s: PricingSettings = DEFAULT_SETTIN
     };
   }
   const cost = input.costExCents + (input.freightExCents ?? 0);
-  const suggested = priceForMargin(cost, s.targetMargin, s);
   const floor = priceForMargin(cost, s.floorMargin, s);
   const unitGpFloor = priceForGp(cost, s.minGpCents, s);
-  const ceiling = input.rrpExCents ? rrpCeilingIncCents(input.rrpExCents, s) : null;
-  const proposed = ceiling !== null ? Math.min(suggested, ceiling) : suggested;
-  const m = marginAt(proposed, cost, s);
-  let gate: Gate = 'OK';
-  // The minimum gross profit is a per-order rule, so it never fails a unit; it sets a minimum quantity.
-  if (m.margin < s.floorMargin - EPS) gate = 'BELOW_FLOOR';
-  else if (m.margin < s.targetMargin - 0.0005) gate = 'BELOW_TARGET';
+  const marketHigh = input.marketHighIncCents ?? null;
+  const hasMarket = marketHigh !== null && marketHigh > 0;
+  const suggested = hasMarket ? wholeDollarsDown(marketHigh) : 0;
+  const cappedByRrp = hasMarket && ceiling !== null && ceiling < suggested;
+  const candidate = hasMarket ? (ceiling !== null ? Math.min(suggested, ceiling) : suggested) : null;
+
+  const empty = {
+    suggestedIncCents: suggested,
+    ceilingIncCents: ceiling,
+    proposedIncCents: null as number | null,
+    floorIncCents: floor,
+    unitGpFloorIncCents: unitGpFloor,
+    minQtyForGpFloor: 0,
+    cappedByRrp,
+    marginAtProposed: null as number | null,
+    gpAtProposedCents: null as number | null,
+  };
+
+  if (!hasMarket) {
+    return { ...empty, gate: 'NO_MARKET' as Gate };
+  }
+
+  const m = marginAt(candidate!, cost, s);
+  // A line that cannot hold the 10% floor at the market-high (RRP-capped) price is quote-only.
+  if (candidate! < floor || m.margin < s.floorMargin - EPS) {
+    const gate: Gate = ceiling !== null && ceiling < floor ? 'BELOW_FLOOR' : 'QUOTE_ONLY';
+    return { ...empty, gate };
+  }
+
   return {
     suggestedIncCents: suggested,
     ceilingIncCents: ceiling,
-    proposedIncCents: proposed,
+    proposedIncCents: candidate,
     floorIncCents: floor,
     unitGpFloorIncCents: unitGpFloor,
     minQtyForGpFloor: m.gpCents > 0 ? Math.max(1, Math.ceil(s.minGpCents / m.gpCents)) : 0,
-    cappedByRrp: ceiling !== null && ceiling < suggested,
+    cappedByRrp,
     marginAtProposed: m.margin,
     gpAtProposedCents: m.gpCents,
-    gate,
+    gate: 'OK',
   };
 }
 
