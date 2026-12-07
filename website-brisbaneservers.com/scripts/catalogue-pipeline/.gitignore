@@ -1,0 +1,8 @@
+# Private catalogue files must never be committed.
+*.csv
+*.zip
+*.xlsx
+*.xls
+private/
+out/
+approved.json
