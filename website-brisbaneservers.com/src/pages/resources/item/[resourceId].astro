@@ -7,7 +7,7 @@ import GuideInfographic from '~/components/GuideInfographic.astro';
 import { getIndustryBySlug, getTopicBySlug } from '~/data/industries';
 import { isIndexableResource } from '~/lib/content-registry';
 import { getPageDescriptor } from '~/lib/page-descriptors';
-import { publishedResourcePageTitle, publishedResourceSeo } from '~/lib/content-seo';
+import { publishedResourcePageTitle, publishedResourceSeo, resourceCatalogLink } from '~/lib/content-seo';
 import { getPublishedResourceById, getPublishedResourcesForPage } from '~/lib/public-published-resources';
 import { sitePath } from '~/lib/site-path';
 import { normalizeTopicSlug } from '~/lib/resource-slug';
@@ -26,7 +26,8 @@ export async function getStaticPaths() {
 const { resourceId } = Astro.params;
 const resource = await getPublishedResourceById(resourceId!);
 const industry = resource ? getIndustryBySlug(resource.industry) : null;
-const topic = resource ? getTopicBySlug(resource.industry, resource.topic) : null;
+const topic = resource ? getTopicBySlug(resource.industry, normalizeTopicSlug(resource.topic)) : null;
+const catalogLink = resource ? resourceCatalogLink(resource) : { href: '/resources', label: 'resources' };
 const infographics = resource ? listResourceInfographics(resource) : [];
 const description = resource
   ? displayCatalogDescription({
@@ -111,8 +112,8 @@ const { structuredData, breadcrumbs: breadcrumbItems } = publishedResourceSeo(
       )}
 
       <div style="margin-top: var(--space-2xl);">
-        <a href={sitePath(`/resources/${resource.industry}/${normalizeTopicSlug(resource.topic)}`)} class="btn btn-secondary">
-          ← Back to {topic?.name ?? resource.topic} resources
+        <a href={sitePath(catalogLink.href)} class="btn btn-secondary">
+          ← Back to {catalogLink.label}
         </a>
       </div>
     </div>
