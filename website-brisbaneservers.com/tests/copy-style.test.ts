@@ -17,6 +17,8 @@ describe('formatHeadingCopy', () => {
   it('keeps all-caps acronyms intact', () => {
     expect(formatHeadingCopy('POS integration')).toBe('POS Integration');
     expect(formatHeadingCopy('Inventory & POS systems')).toBe('Inventory & POS Systems');
+    expect(formatHeadingCopy('Upload, generate &amp; rewrite')).toBe('Upload, Generate & Rewrite');
+    expect(formatHeadingCopy('Users &amp; sign-in audit')).toBe('Users & Sign-In Audit');
   });
 });
 

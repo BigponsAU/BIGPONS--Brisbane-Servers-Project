@@ -40,7 +40,7 @@
     "express-rate-limit": "^8.2.2",
     "express-validator": "^7.0.1",
     "mime-types": "^2.1.35",
-    "multer": "^2.0.2"
+    "multer": "^2.5.0"
   },
   "devDependencies": {
     "@types/cookie-parser": "^1.4.6",

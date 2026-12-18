@@ -23,6 +23,9 @@ export default defineConfig({
   site,
   base,
   srcDir: './src',
+  // Astro 7 defaults compressHTML to 'jsx', which drops spaces between inline tags.
+  // Keep the previous HTML-aware compression so existing markup spacing stays intact.
+  compressHTML: true,
   // Production SEO: static HTML + publish-public-surfaces.ts (CDN purge + Pages deploy hook).
   // SSR for /resources/** deferred — Pages SESSION KV caused prod 500; static path is canonical.
   output: 'static',
@@ -67,19 +70,17 @@ export default defineConfig({
       cssCodeSplit: true,
       cssMinify: true,
       assetsInlineLimit: 4096,
-      rollupOptions: {
+      rolldownOptions: {
         output: {
           // Keep shared portal helpers out of account-workspace-app so lazy panels
           // (admin-users, etc.) do not create a circular chunk import.
-          manualChunks(id) {
-            const normalized = id.replace(/\\/g, '/');
-            if (
-              normalized.includes('/src/scripts/portal-confirm-dialog')
-              || normalized.includes('/src/scripts/portal-markov-tracker')
-              || normalized.includes('/src/scripts/account-workspace-utils')
-            ) {
-              return 'portal-shared';
-            }
+          codeSplitting: {
+            groups: [
+              {
+                name: 'portal-shared',
+                test: /\/src\/scripts\/(?:portal-confirm-dialog|portal-markov-tracker|account-workspace-utils)(?:\.[cm]?[jt]s)?/,
+              },
+            ],
           },
         },
       },
@@ -94,8 +95,12 @@ export default defineConfig({
       sourcemap: process.env.NODE_ENV === 'development' ? 'inline' : false
     },
     css: {
-      devSourcemap: true,
       postcss: undefined,
-    }
+    },
+    dev: {
+      sourcemap: {
+        css: true,
+      },
+    },
   }
 });
