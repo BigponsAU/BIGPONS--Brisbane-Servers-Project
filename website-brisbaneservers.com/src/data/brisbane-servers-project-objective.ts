@@ -28,7 +28,7 @@ export const projectPurposeNav = {
   inferenceHub: { label: 'Inference on Resources', href: resourcesInferencePath },
   contribute: { label: 'Contribute evidence', href: '/contribute' },
   publicLead:
-    'Project purpose is separate from the voice framework: voice governs how we write; project purpose governs what we implement (2032 network capacity) and what history we capture for inference on Resources.',
+    'Project purpose is separate from the voice framework. Voice governs how we write. Project purpose records why Brisbane will need network capacity by 2032, and states that an owned data facility is a future direction only — not something BIGPONS operates today.',
 } as const;
 
 export const brisbaneServersProjectObjective = {
@@ -41,14 +41,14 @@ export const brisbaneServersProjectObjective = {
    * documented so inference (on Resources and in workspace data) stays grounded.
    */
   primaryOutcome:
-    'Implement and document data networking hardware, backbone capacity, and operational structure required for Brisbane 2032 — with evidence captured on this site so conclusions follow from history, not assertion.',
+    'Record why Brisbane will need network capacity for 2032, without claiming that BIGPONS is building it. An owned Brisbane or Queensland data facility is a long-term direction, and only if demand proves it. It does not exist today.',
 
   businessObjective: {
     title: 'Modelable business objective',
     summary:
-      'The site exists to make implementation legible: what was true in the past, what is being built now, and what future scenarios (especially 2032) require — so readers and contributors can infer next steps from documented fact.',
+      'The page records civic context for 2032: what the city is likely to need, and what BIGPONS is not doing today. The current business is quoted hardware and software, fixed-price bundles, and optional add-ons — not an operating data facility.',
     implementationGoal:
-      'Deliver structured network and platform implementation (paths, hardware, compute, observability) for Games-adjacent and civic-scale demand, phased with test events and written gates — the same discipline we apply to SME engagements, extended to this one-time civic horizon.',
+      'BIGPONS does not operate a data centre or deliver the Games network. If an owned Brisbane or Queensland facility is ever built, that happens only after demand proves it. Until then, supply is by quote: pre-order and drop-ship, no stock held.',
   },
 
   indicators: [
@@ -60,31 +60,31 @@ export const brisbaneServersProjectObjective = {
     },
     {
       id: 'implemented-capacity',
-      label: 'Implemented capacity',
+      label: 'Not in place today',
       description:
-        'Physical routes, active networking hardware, and platform capacity deployed to agreed reference designs — not catalogue purchases without integration.',
+        'No BIGPONS data facility, backbone, or Games network is operating. Hardware on a customer quote is pre-ordered and drop-shipped; it is not stock in a Brisbane facility.',
     },
     {
       id: 'tested-under-load',
-      label: 'Tested under load',
+      label: 'Not a Games test log',
       description:
-        'Trial events and measured failover/latency results stored as evidence, informing adjustments before the main event window.',
+        'This site does not publish BIGPONS load tests, failover times, or venue builds for 2032. Those would be someone else’s project unless a future quote says otherwise.',
     },
     {
       id: 'inference-ready-corpus',
       label: 'Inference-ready corpus',
       description:
-        'Resources, 2032 context pages, and BIGPONS-authored entries structured for context → evidence → action so future readers can reason from captured history.',
+        'Industry notes and this 2032 page are background. They are not a record of a facility BIGPONS has built.',
     },
   ] satisfies ObjectiveIndicator[],
 
   inferenceProgram: {
     title: 'Inference from captured history',
     lead:
-      'Resources are the public inference layer: industry guides, topic articles, and reviewed API-backed entries form a growing graph. Brisbane 2032 infrastructure narrative and delivery notes BIGPONS publishes here extend that graph for civic-scale decisions.',
+      'Industry notes are background for readers. The 2032 page explains civic demand. It is not a delivery log for a BIGPONS facility.',
     temporalFrame: {
       capture:
-        'Record what was decided, built, and measured — implementation artefacts, trade-offs, and outcomes — as primary-source material.',
+        'Record what this site actually claims: the current quote-based offer, and the future facility direction, kept separate.',
       contemplation:
         'Use that history to stress-test future plans: if peak load, venue count, or supplier mix changes, inference chains are re-run against documented evidence rather than restarted from opinion.',
     },
@@ -117,5 +117,5 @@ export const brisbaneServersProjectObjective = {
   },
 
   necessityForSite:
-    'Without a modelable objective, the site would be marketing copy only. Implementation of networking hardware and capacity — and the data BIGPONS captures while doing it — gives Resources something substantive to infer from: history that develops forward into 2032 and beyond.',
+    'The 2032 notes stay on the site so the long-term facility direction is written down. They must not be read as a facility, partnership, or Games role that exists today.',
 } as const;

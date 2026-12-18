@@ -20,7 +20,7 @@ const currentPath = '/case-studies';
 const overviewOnlyHubs = industryHubStatus.filter((item) => item.status === 'overview-only');
 const siteOrigin = (Astro.site ?? new URL('https://brisbaneservers.com')).origin;
 const hubDescription =
-  'Documented projects with context, approach, and measurable outcomes — evidence you can read before you scope work with us.';
+  'Illustrative scenarios, not verified client engagements. No measured results or prices are published.';
 const { structuredData, breadcrumbs: breadcrumbItems } = caseStudiesHubSeo(
   caseStudies,
   siteOrigin,
@@ -30,7 +30,7 @@ const { structuredData, breadcrumbs: breadcrumbItems } = caseStudiesHubSeo(
 ---
 
 <SiteShell
-  title="Case studies"
+  title="Illustrative scenarios"
   description={hubDescription}
   ogType="article"
   structuredData={structuredData}
@@ -44,8 +44,8 @@ const { structuredData, breadcrumbs: breadcrumbItems } = caseStudiesHubSeo(
 
   <Hero
     eyebrow={valueProposition.brandEyebrow}
-    title="Case studies with measurable outcomes"
-    subtitle="Each write-up covers business context, implementation approach, and measurable results, following the same evidence-led standard used across our resources and project pages."
+    title="Illustrative scenarios"
+    subtitle="These write-ups show how a quote might be shaped. They are not client engagements, and they do not publish measured results or prices."
   />
 
   <MarketingPageBands class="marketing-page-bands--case-studies">
@@ -53,8 +53,8 @@ const { structuredData, breadcrumbs: breadcrumbItems } = caseStudiesHubSeo(
       <div class="container">
         <SectionIntro
           eyebrow="Published write-ups"
-          title="Case studies you can read now"
-          byline="Open a study for challenge, approach, outcomes, and lessons, then continue to related industry resources for deeper implementation detail."
+          title="Scenarios you can read now"
+          byline="Each page is labelled as an illustration. Open one for context and approach, then continue to industry notes if you want background for a quote."
         />
 
         <CardGrid columns={2}>
@@ -65,7 +65,7 @@ const { structuredData, breadcrumbs: breadcrumbItems } = caseStudiesHubSeo(
                 description={study.cardDescription}
                 icon={study.icon}
                 href={`/case-studies/${study.slug}`}
-                actionLabel="Read case study"
+                actionLabel="Read scenario"
                 industry={study.industryFilter}
               />
             ))
@@ -105,7 +105,7 @@ const { structuredData, breadcrumbs: breadcrumbItems } = caseStudiesHubSeo(
         <SectionIntro
           eyebrow="Your situation"
           title="Nothing here matches your context?"
-          byline="Tell us what you operate and what you want to change. We will map feasible options, delivery sequencing, and relevant incentives where applicable."
+          byline="Tell us what you need quoted. Any note about grants or tax incentives is general — confirm it with your adviser."
         />
         <div class="case-studies-hub-cta">
           <a href={sitePath('/projects')} class="btn btn-secondary">Projects overview</a>
@@ -118,7 +118,7 @@ const { structuredData, breadcrumbs: breadcrumbItems } = caseStudiesHubSeo(
     <InquiryForm
       id="inquiry-section"
       title={valueProposition.inquiry.title}
-      subtitle="Tell us what you operate and what you want to change. We will map feasible options, delivery sequencing, and relevant incentives where applicable."
+      subtitle="Tell us what you need quoted. Grant or tax comments are general — confirm them with your adviser."
     />
   </MarketingPageBands>
 </SiteShell>

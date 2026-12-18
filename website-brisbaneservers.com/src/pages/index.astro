@@ -62,7 +62,7 @@ const displayIndustries = industriesFallback(safeIndustries).slice(0, 4);
         <SectionSatelliteConstellation variant="strategy" semanticKey={HOME_BAND_SEMANTIC_KEYS.strategy} />
         <div class="home-phase-indicator home-phase-indicator--strategy" aria-hidden="true"></div>
         <h2 class="section-title">
-          <SemanticText text="Our core services" semanticLevel="high" isParent={true} />
+          <SemanticText text="What we supply" semanticLevel="high" isParent={true} />
         </h2>
         <p class="section-description">
           <SemanticText text={valueProposition.home.coreServicesLead} semanticLevel="normal" isChild={true} />
@@ -70,20 +70,20 @@ const displayIndustries = industriesFallback(safeIndustries).slice(0, 4);
         
         <CardGrid layout="grid" columns={3}>
           <Card
-            title="Web development and digital presence"
-            description="High-performance sites, web applications, e-commerce, APIs, and SEO-minded performance work — built for clarity, speed, and conversion where that matters to you."
+            title="Hardware and software"
+            description="Sourced through distributors, quoted, pre-ordered and drop-shipped. No stock is held, and no price is published until you accept a quote."
             featureGlyph="web-presence"
             size="medium"
           />
           <Card
-            title="Automation and custom development"
-            description="Process automation, bespoke software, integrations, and AI-assisted workflows where they earn their keep — scoped in phases, grant-aware when programs apply."
+            title="Fixed-price bundles"
+            description="Bundles are a single fixed quote. There is no hourly rate, and this site does not list dollar amounts."
             featureGlyph="automation"
             size="medium"
           />
           <Card
-            title="IT consulting and ongoing support"
-            description="Strategy, assessments, security-minded reviews, infrastructure direction, and dependable support so your team is not carrying vendor noise alone."
+            title="Add-ons, storage and licensing"
+            description="Setup, support and backup are optional add-ons. Wasabi data storage and Microsoft licensing are quoted the same way."
             featureGlyph="integration"
             size="medium"
           />
@@ -143,10 +143,10 @@ const displayIndustries = industriesFallback(safeIndustries).slice(0, 4);
       <div class="container">
         <div class="home-phase-indicator home-phase-indicator--proof" aria-hidden="true"></div>
         <h2 class="section-title">
-          <SemanticText text="Why choose Brisbane Servers" semanticLevel="high" isParent={true} />
+          <SemanticText text="Why work with BIGPONS" semanticLevel="high" isParent={true} />
         </h2>
         <p class="section-description">
-          <SemanticText text="A Brisbane-based consulting practice with a focused client portfolio, so each engagement receives senior attention, modern engineering practices, and documentation you can rely on as priorities change." semanticLevel="normal" isChild={true} />
+          <SemanticText text="A Brisbane sole trader, BIGPONS. Each quote is handled by the person doing the work. Hardware and software are pre-ordered and drop-shipped; prices stay in the quote, not on this site." semanticLevel="normal" isChild={true} />
         </p>
 
         <CardGrid layout="grid" columns={2}>
@@ -159,7 +159,7 @@ const displayIndustries = industriesFallback(safeIndustries).slice(0, 4);
           />
           <Card
             title="Grants and incentives"
-            description="We map digital transformation grants, tax incentives, and subsidies that match your industry and project shape, so funding opportunities are part of the plan from the start."
+            description="We can note digital transformation grants, tax incentives, and subsidies that may match your industry. Confirm eligibility and tax treatment with your adviser."
             featureGlyph="grants"
             size="medium"
           />
@@ -216,7 +216,7 @@ const displayIndustries = industriesFallback(safeIndustries).slice(0, 4);
       <div class="container">
         <SectionSatelliteConstellation variant="about" semanticKey={HOME_BAND_SEMANTIC_KEYS.about} />
         <h2 class="section-title section-title--center">
-          <SemanticText text="About Brisbane Servers" semanticLevel="high" isParent={true} />
+          <SemanticText text="About BIGPONS" semanticLevel="high" isParent={true} />
         </h2>
 
         <CardGrid layout="grid" columns={2}>
@@ -227,8 +227,8 @@ const displayIndustries = industriesFallback(safeIndustries).slice(0, 4);
             size="medium"
           />
           <Card
-            title="Practical expertise"
-            description="Brisbane Servers is operated by BIGPONS, providing practical technology expertise to Australian businesses — scoped to constraints, not vendor fashion."
+            title="Who publishes this site"
+            description="Matthew O'Donnell trades as BIGPONS (ABN 93 297 393 962). Brisbane Servers is the site name, not a registered business name."
             featureGlyph="credential"
             size="medium"
           />
@@ -237,9 +237,9 @@ const displayIndustries = industriesFallback(safeIndustries).slice(0, 4);
         <p class="section-description home-about-links" style="margin-top: var(--space-xl); max-width: 62ch;">
           Explore{' '}
           <a href={sitePath('/resources')}>Resources</a>,{' '}
-          <a href={sitePath('/case-studies')}>case studies</a>, and{' '}
+          <a href={sitePath('/case-studies')}>illustrative scenarios</a>, and{' '}
           <a href={sitePath('/projects')}>Projects</a>{' '}
-          for evidence-led guides and documented delivery — or use the account workspace for reviewed inference.
+          for background before a quote — or use the account workspace when you are signed in.
         </p>
         
         <div style="text-align: center; margin-top: var(--space-xl);">
@@ -304,10 +304,10 @@ const displayIndustries = industriesFallback(safeIndustries).slice(0, 4);
       <div class="container">
         <SectionSatelliteConstellation variant="solutions" semanticKey={HOME_BAND_SEMANTIC_KEYS.solutions} scale="rim" placement="backdrop" />
         <h2 class="section-title">
-          <SemanticText text="Proven solution patterns" semanticLevel="high" isParent={true} />
+          <SemanticText text="How a quote is shaped" semanticLevel="high" isParent={true} />
         </h2>
         <p class="section-description">
-          <SemanticText text="Documented implementations, industry playbooks, and strategic guidance shaped to your context, so recommendations stay evidence-led and implementation-ready." semanticLevel="normal" isChild={true} />
+          <SemanticText text="Industry notes on this site are background for a quote. They are not measured client results, and they are not a price list." semanticLevel="normal" isChild={true} />
         </p>
 
         <div class="home-info-panel home-info-panel--on-dark" aria-label={valueProposition.home.solutionsPanel.eyebrow}>
@@ -332,13 +332,13 @@ const displayIndustries = industriesFallback(safeIndustries).slice(0, 4);
           />
           <Card
             title="Financial optimisation"
-            description={`Direction on grants, subsidies, and tax incentives that can reduce implementation cost for your industry and goals. <a href="${sitePath('/projects')}" class="evidence-citation">View examples</a>`}
+            description={`Notes on grants, subsidies, and tax incentives are general. Confirm eligibility and tax treatment with your adviser. <a href="${sitePath('/projects')}" class="evidence-citation">View scenarios</a>`}
             featureGlyph="grants"
             size="medium"
           />
           <Card
             title="Process automation"
-            description={`Focused automation opportunities that reduce repetitive work and free capacity for higher-value tasks. <a href="${sitePath('/projects')}" class="evidence-citation">View case studies</a>`}
+            description={`Where a bundle includes setup, the quote says what is included. Illustrative write-ups are not client results. <a href="${sitePath('/case-studies')}" class="evidence-citation">View scenarios</a>`}
             featureGlyph="automation"
             size="medium"
           />
@@ -357,10 +357,10 @@ const displayIndustries = industriesFallback(safeIndustries).slice(0, 4);
       <div class="container">
         <SectionSatelliteConstellation variant="partnership" semanticKey={HOME_BAND_SEMANTIC_KEYS.partnership} />
         <h2 class="section-title">
-          <SemanticText text="Strategic technology partnership" semanticLevel="high" isParent={true} />
+          <SemanticText text="How a quote works" semanticLevel="high" isParent={true} />
         </h2>
         <p class="section-description">
-          <SemanticText text="We run the research, vendor comparison, and documentation work so your team can approve direction quickly, with trade-offs, costs, and sequencing clearly documented." semanticLevel="normal" isChild={true} />
+          <SemanticText text="You get a written quote before anything is ordered. Hardware and software are pre-ordered through distributors and drop-shipped. The quote is a fixed price, not an hourly rate." semanticLevel="normal" isChild={true} />
         </p>
 
         <CardGrid layout="grid" columns={2}>
