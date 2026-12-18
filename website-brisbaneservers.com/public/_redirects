@@ -2,6 +2,16 @@
 /portal        /account/        301
 /portal/       /account/        301
 
+# Former breadcrumb targets with no topic route. Industry hubs are the overview pages.
+/resources/construction/overview /resources/construction 301
+/resources/construction/overview/ /resources/construction 301
+/resources/finance/overview /resources/finance 301
+/resources/finance/overview/ /resources/finance 301
+/resources/manufacturing/overview /resources/manufacturing 301
+/resources/manufacturing/overview/ /resources/manufacturing 301
+/resources/platform/inference-on-resources /resources 301
+/resources/platform/inference-on-resources/ /resources 301
+
 # Canonical HTTPS host (Cloudflare Pages / compatible static hosts)
 https://www.brisbaneservers.com/*  https://brisbaneservers.com/:splat  301
 http://www.brisbaneservers.com/*   https://brisbaneservers.com/:splat  301

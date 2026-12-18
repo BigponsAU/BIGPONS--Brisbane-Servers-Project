@@ -4,7 +4,7 @@
  */
 import type { CaseStudy } from '../data/case-studies';
 import type { Industry, Topic } from '../data/industries';
-import { getTopicBySlug } from '../data/industries';
+import { getIndustryBySlug, getTopicBySlug } from '../data/industries';
 import type { Resource } from './resource-types';
 import {
   buildArticleJsonLd,
@@ -177,22 +177,57 @@ export function topicGuideSeo(
   });
 }
 
+/**
+ * Industry hub and topic guide that actually exist for a resource.
+ * Corpus topics such as `overview`, `case-studies`, and non-catalog industries
+ * (`platform`) must not become `/resources/...` hrefs — those routes 404.
+ */
+export function resolveResourceCatalog(
+  resource: Pick<Resource, 'industry' | 'topic'>,
+): { industry?: Industry; topic?: Topic } {
+  const industry = resource.industry ? getIndustryBySlug(resource.industry) : undefined;
+  if (!industry) return {};
+  const topicSlug = resource.topic ? normalizeTopicSlug(resource.topic) : '';
+  const topic = topicSlug ? getTopicBySlug(industry.slug, topicSlug) : undefined;
+  return { industry, topic };
+}
+
+/** Nearest public catalog page: topic guide, else industry hub, else the resources index. */
+export function resourceCatalogLink(
+  resource: Pick<Resource, 'industry' | 'topic'>,
+): { href: string; label: string } {
+  const { industry, topic } = resolveResourceCatalog(resource);
+  if (industry && topic) {
+    return {
+      href: `/resources/${industry.slug}/${topic.slug}`,
+      label: `${topic.name} resources`,
+    };
+  }
+  if (industry) {
+    return {
+      href: `/resources/${industry.slug}`,
+      label: industry.name,
+    };
+  }
+  return { href: '/resources', label: 'resources' };
+}
+
 export function publishedResourceSeo(
   resource: Resource,
   siteOrigin: string,
   baseUrl = '/',
   industryName?: string,
 ): ContentPageSeoResult {
-  const topicRecord = getTopicBySlug(resource.industry, resource.topic);
-  const topicLabel = topicRecord?.name ?? resource.topic;
+  const { industry, topic } = resolveResourceCatalog(resource);
+  const industryLabel = industryName ?? industry?.name;
   const breadcrumbs: BreadcrumbItem[] = [
     HOME_CRUMB,
     RESOURCES_CRUMB,
-    ...(industryName
-      ? [{ label: industryName, href: `/resources/${resource.industry}` }]
+    ...(industry && industryLabel
+      ? [{ label: industryLabel, href: `/resources/${industry.slug}` }]
       : []),
-    ...(resource.topic && resource.industry
-      ? [{ label: topicLabel, href: `/resources/${resource.industry}/${normalizeTopicSlug(resource.topic)}` }]
+    ...(industry && topic
+      ? [{ label: topic.name, href: `/resources/${industry.slug}/${topic.slug}` }]
       : []),
     { label: resource.title },
   ];

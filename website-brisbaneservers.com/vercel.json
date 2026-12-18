@@ -1,6 +1,10 @@
 {
   "redirects": [
     { "source": "/portal", "destination": "/account/", "permanent": true },
-    { "source": "/portal/", "destination": "/account/", "permanent": true }
+    { "source": "/portal/", "destination": "/account/", "permanent": true },
+    { "source": "/resources/construction/overview", "destination": "/resources/construction", "permanent": true },
+    { "source": "/resources/finance/overview", "destination": "/resources/finance", "permanent": true },
+    { "source": "/resources/manufacturing/overview", "destination": "/resources/manufacturing", "permanent": true },
+    { "source": "/resources/platform/inference-on-resources", "destination": "/resources", "permanent": true }
   ]
 }
