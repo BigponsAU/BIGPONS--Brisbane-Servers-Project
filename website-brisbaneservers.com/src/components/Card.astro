@@ -51,7 +51,8 @@ const {
 } = Astro.props;
 
 const resolvedGlyph = featureGlyph ?? resolveFeatureGlyph(icon);
-const headingTitle = formatHeadingCopy(title || 'Card Title');
+const headingTitle = formatHeadingCopy(title || 'Card title');
+const ctaLabel = formatHeadingCopy(actionLabel);
 
 const Tag = href ? 'a' : 'div';
 const cardClass = [
@@ -89,7 +90,7 @@ const resolvedHref =
   <slot />
   {href && (
     <span class="card-link-cta">
-      <span class="card-link-cta__label">{actionLabel}</span>
+      <span class="card-link-cta__label">{ctaLabel}</span>
       <span class="card-link-cta__icon" aria-hidden="true">→</span>
     </span>
   )}

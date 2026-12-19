@@ -10,8 +10,8 @@ describe('shop navigation', () => {
       'Shop home',
       'Networking',
       'Storage',
-      'Business Notebooks',
-      'Software and Licensing',
+      'Business notebooks',
+      'Software and licensing',
       'Bundles',
       'Request a quote',
     ]);

@@ -1,4 +1,5 @@
 ---
+import { formatHeadingCopy } from '../../lib/copy-style';
 import PageHero from '../PageHero.astro';
 import MarketingPageBands from '../MarketingPageBands.astro';
 import SectionConstellationLayer from '../SectionConstellationLayer.astro';
@@ -80,7 +81,7 @@ const {
               <li>
                 <a class="legal-toc__link" href={`#${item.id}`}>
                   <span class="legal-toc__num" aria-hidden="true">{item.number}</span>
-                  <span class="legal-toc__text">{item.title}</span>
+                  <span class="legal-toc__text">{formatHeadingCopy(item.title)}</span>
                 </a>
               </li>
             ))}
@@ -90,7 +91,7 @@ const {
         <div class="legal-aside-card legal-aside-card--related">
           <p class="legal-aside-card__eyebrow">Related</p>
           <h3 class="legal-aside-card__title">
-            <SiteLink href={relatedHref}>{relatedTitle}</SiteLink>
+            <SiteLink href={relatedHref}>{formatHeadingCopy(relatedTitle)}</SiteLink>
           </h3>
           <p class="legal-aside-card__copy">{relatedDescription}</p>
         </div>
@@ -116,7 +117,7 @@ const {
         </aside>
 
         <nav class="legal-footer-nav" aria-label="Legal navigation">
-          <SiteLink href={relatedHref} class="legal-footer-nav__link">{relatedTitle}</SiteLink>
+          <SiteLink href={relatedHref} class="legal-footer-nav__link">{formatHeadingCopy(relatedTitle)}</SiteLink>
           <span class="legal-footer-nav__sep" aria-hidden="true">·</span>
           <SiteLink href="/" class="legal-footer-nav__link">Home</SiteLink>
         </nav>

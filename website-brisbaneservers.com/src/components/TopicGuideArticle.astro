@@ -6,6 +6,7 @@ import FeatureGlyph from './marketing/FeatureGlyph.astro';
 import { getInfographicSpec } from '../data/topic-guides/infographics';
 import type { HubCard } from '../data/resource-hub-copy';
 import type { IndustryOverviewGuide, TopicGuide } from '../data/topic-guides/types';
+import { formatHeadingCopy } from '../lib/copy-style';
 import type { FeatureGlyphName } from '../lib/marketing/feature-glyphs';
 
 interface Props {
@@ -79,7 +80,9 @@ const hasPairedLayout = Boolean(infographic && modelSections.length > 0);
     !hideLede && (
       <header class="guide-blend__lede">
         <p class="guide-blend__eyebrow">
-          {topicName ? `${topicName} · ${industryName}` : industryName}
+          {topicName
+            ? `${formatHeadingCopy(topicName)} · ${formatHeadingCopy(industryName)}`
+            : formatHeadingCopy(industryName)}
         </p>
         <p class="guide-blend__proposition">
           <SemanticText text={guide.proposition} semanticLevel="high" isParent={true} />

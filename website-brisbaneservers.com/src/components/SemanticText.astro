@@ -9,8 +9,8 @@ interface Props {
   isChild?: boolean;
   parentClass?: string;
   /**
-   * @deprecated Parent headings use Title Case; brand marks stay as authored.
-   * Kept so existing call sites (Header, Footer) keep compiling.
+   * Skip sentence case. Brand marks in the header and footer pass this
+   * so "Brisbane Servers" is not rewritten.
    */
   preserveCase?: boolean;
 }

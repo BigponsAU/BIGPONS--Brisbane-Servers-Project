@@ -9,7 +9,7 @@ import { loadResources, saveResources } from './resources-api';
 export const INFERENCE_META_STARTER_ID = 'starter-inference-on-resources';
 const SEED_ACTOR = 'system-seed';
 
-const META_STARTER_CONTENT = `# Inference on Resources
+const META_STARTER_CONTENT = `# Inference on resources
 
 This starter block explains how Brisbane Servers combines **voice profiling**, **retrieval (RAG)**, and **inference** in the account workspace. It is written to be indexed, retrieved, and improved like any other resource — so the corpus can describe its own pipeline.
 
@@ -68,7 +68,7 @@ export function buildInferenceMetaStarterResource(): Resource {
     id: INFERENCE_META_STARTER_ID,
     industry: 'platform',
     topic: 'inference-on-resources',
-    title: 'Inference on Resources — voice, RAG, and generation',
+    title: 'Inference on resources — voice, RAG, and generation',
     description:
       'How voice profiling, semantic retrieval, and inference (NVIDIA / Workers AI) work together in the Brisbane Servers resource workspace.',
     content: META_STARTER_CONTENT,

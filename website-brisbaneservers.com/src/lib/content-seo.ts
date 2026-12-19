@@ -12,6 +12,7 @@ import {
   buildCanonicalUrl,
   type BreadcrumbItem,
 } from './seo';
+import { formatHeadingCopy } from './copy-style';
 import { normalizeTopicSlug } from './resource-slug';
 
 export const HOME_CRUMB: BreadcrumbItem = { label: 'Home', href: '/' };
@@ -41,28 +42,33 @@ export type ContentPageSeoResult = {
 export function buildContentPageSeo(options: ContentPageSeoOptions): ContentPageSeoResult {
   const baseUrl = options.baseUrl ?? '/';
   const canonicalUrl = buildCanonicalUrl(options.path, options.siteOrigin, baseUrl);
+  const breadcrumbs = options.breadcrumbs.map((item) => ({
+    ...item,
+    label: formatHeadingCopy(item.label),
+  }));
+  const headline = formatHeadingCopy(options.headline);
   const structuredData: Record<string, unknown>[] = [
-    buildBreadcrumbListJsonLd(options.breadcrumbs, options.siteOrigin, baseUrl),
+    buildBreadcrumbListJsonLd(breadcrumbs, options.siteOrigin, baseUrl),
     buildArticleJsonLd({
-      headline: options.headline,
+      headline,
       description: options.description,
       url: canonicalUrl,
       datePublished: options.datePublished,
       dateModified: options.dateModified,
       authorName: options.authorName,
-      articleSection: options.articleSection,
+      articleSection: options.articleSection ? formatHeadingCopy(options.articleSection) : undefined,
     }),
   ];
 
   if (options.collectionItems?.length) {
     structuredData.push({
       '@type': 'CollectionPage',
-      name: options.headline,
+      name: headline,
       description: options.description,
       url: canonicalUrl,
       hasPart: options.collectionItems.map((item) => ({
         '@type': 'WebPage',
-        name: item.name,
+        name: formatHeadingCopy(item.name),
         url: buildCanonicalUrl(item.path, options.siteOrigin, baseUrl),
       })),
     });
@@ -71,7 +77,7 @@ export function buildContentPageSeo(options: ContentPageSeoOptions): ContentPage
   return {
     canonicalUrl,
     structuredData,
-    breadcrumbs: options.breadcrumbs,
+    breadcrumbs,
   };
 }
 
@@ -146,7 +152,7 @@ export function industryHubSeo(
     breadcrumbs: [HOME_CRUMB, RESOURCES_CRUMB, { label: industry.name }],
     headline,
     description: industry.description,
-    articleSection: industry.name,
+    articleSection: formatHeadingCopy(industry.name),
     collectionItems: industry.topics.map((topic) => ({
       name: topic.name,
       path: `/resources/${industry.slug}/${topic.slug}`,
@@ -173,7 +179,7 @@ export function topicGuideSeo(
     ],
     headline,
     description: topic.description,
-    articleSection: industry.name,
+    articleSection: formatHeadingCopy(industry.name),
   });
 }
 
@@ -207,13 +213,13 @@ export function publishedResourceSeo(
     datePublished: resource.generatedAt,
     dateModified: resource.generatedAt,
     authorName: resource.generatedBy ?? 'Brisbane Servers',
-    articleSection: industryName,
+    articleSection: industryName ? formatHeadingCopy(industryName) : undefined,
   });
 }
 
 /** Standard title for a topic guide page (before `formatPageTitle` in BaseLayout). */
 export function topicGuidePageTitle(topic: Topic, industry: Industry): string {
-  return `${topic.name} — ${industry.name} resources`;
+  return formatHeadingCopy(`${topic.name} — ${industry.name} resources`);
 }
 
 /** Standard title for a published resource detail page. */

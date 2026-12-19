@@ -25,7 +25,7 @@ export const resourcesInferencePath = '/resources#resources-project-objective' a
 export const projectPurposeNav = {
   groupTitle: 'Project purpose',
   programPage: { label: 'Brisbane 2032 program', href: projectPurposePath },
-  inferenceHub: { label: 'Inference on Resources', href: resourcesInferencePath },
+  inferenceHub: { label: 'Inference on resources', href: resourcesInferencePath },
   contribute: { label: 'Contribute evidence', href: '/contribute' },
   publicLead:
     'Project purpose is separate from the voice framework: voice governs how we write; project purpose governs what we implement (2032 network capacity) and what history we capture for inference on Resources.',

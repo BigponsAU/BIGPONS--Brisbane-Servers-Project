@@ -1175,7 +1175,7 @@ class SemanticSearch {
     
     formatIndustry(industry: string): string {
         const industries: Record<string, string> = {
-            'professional-services': 'Professional Services',
+            'professional-services': 'Professional services',
             'retail': 'Retail',
             'healthcare': 'Healthcare',
             'hospitality': 'Hospitality',

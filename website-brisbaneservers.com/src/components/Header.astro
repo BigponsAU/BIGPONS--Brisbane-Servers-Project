@@ -6,6 +6,7 @@ import MobileNavMenu from './MobileNavMenu.astro';
 import NavMegaMenu from './NavMegaMenu.astro';
 import NavSimpleMenu from './NavSimpleMenu.astro';
 import SemanticText from './SemanticText.astro';
+import { formatHeadingCopy } from '../lib/copy-style';
 import { inquiryNavHref } from '../lib/inquiry-nav';
 
 interface Props {
@@ -72,7 +73,7 @@ const inquireHref = inquiryNavHref(currentPath, sitePath);
                 aria-controls={menuId}
                 id={toggleId}
               >
-                <SemanticText text={item.label} semanticLevel="normal" />
+                <SemanticText text={formatHeadingCopy(item.label)} semanticLevel="normal" />
                 <span class="sr-only"> submenu</span>
               </a>
               {item.groups ? (
@@ -103,7 +104,7 @@ const inquireHref = inquiryNavHref(currentPath, sitePath);
                 role="menuitem"
                 aria-current={isActive(item.href) ? 'page' : undefined}
               >
-                <SemanticText text={item.label} semanticLevel="normal" />
+                <SemanticText text={formatHeadingCopy(item.label)} semanticLevel="normal" />
               </a>
             </li>
           );

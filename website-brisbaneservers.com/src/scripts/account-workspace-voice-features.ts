@@ -131,17 +131,22 @@ export function industryLabel(key: string, coverage?: IndustryCoverageItem[]): s
     }
     const fromId = INDUSTRY_LABELS[fromCoverage.id] || INDUSTRY_LABELS[coverageSlug];
     if (fromId) return fromId;
-    return titleCaseSlug(fromCoverage.name);
+    return sentenceCaseSlug(fromCoverage.name);
   }
 
-  return titleCaseSlug(key);
+  return sentenceCaseSlug(key);
 }
 
-function titleCaseSlug(value: string): string {
-  return value
-    .replace(/[-_]+/g, ' ')
-    .trim()
-    .replace(/\b\w/g, (ch) => ch.toUpperCase());
+function sentenceCaseSlug(value: string): string {
+  const words = value.replace(/[-_]+/g, ' ').trim().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return value;
+  return words
+    .map((word, index) => {
+      if (/^[A-Z0-9]{2,}$/.test(word) && /[A-Z]/.test(word)) return word;
+      const lower = word.toLowerCase();
+      return index === 0 ? lower.charAt(0).toUpperCase() + lower.slice(1) : lower;
+    })
+    .join(' ');
 }
 
 function nodeColor(node: MapNode): string {

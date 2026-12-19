@@ -1,5 +1,6 @@
 ---
 import type { InfographicNode, InfographicSpec } from '../data/topic-guides/infographic-types';
+import { formatHeadingCopy } from '../lib/copy-style';
 
 interface Props {
   spec: InfographicSpec;
@@ -40,7 +41,7 @@ function edgePath(from: InfographicNode, to: InfographicNode): string {
 >
   <header class="guide-infographic__header">
     <p class="guide-infographic__eyebrow">Positioning model</p>
-    <h3 class="guide-infographic__title" id={`ig-title-${spec.id}`}>{spec.title}</h3>
+    <h3 class="guide-infographic__title" id={`ig-title-${spec.id}`}>{formatHeadingCopy(spec.title)}</h3>
     <p class="guide-infographic__caption">{spec.caption}</p>
     {badgeNote && (isAside || isFeature) && <p class="guide-infographic__note">{badgeNote}</p>}
   </header>
@@ -116,7 +117,7 @@ function edgePath(from: InfographicNode, to: InfographicNode): string {
 
         {
           spec.nodes.map((node) => {
-            const lines = node.label.split('\n');
+            const lines = formatHeadingCopy(node.label).split('\n');
             if (node.kind === 'risk') {
               const s = 18;
               return (

@@ -2,13 +2,6 @@ import { caseStudies } from './case-studies';
 import { projectPurposeNav } from './brisbane-servers-project-objective';
 import { categories } from './shop/categories';
 
-const shopCategoryLabels: Record<string, string> = {
-  networking: 'Networking',
-  storage: 'Storage',
-  'business-notebooks': 'Business Notebooks',
-  'software-and-licensing': 'Software and Licensing',
-};
-
 const projectPurposeGroup = {
   title: projectPurposeNav.groupTitle,
   items: [
@@ -82,13 +75,13 @@ export const navigation: NavItem[] = [
       {
         title: 'Industry hubs',
         items: [
-          { label: 'Professional Services', href: '/resources/professional-services' },
-          { label: 'Retail & E-commerce', href: '/resources/retail' },
-          { label: 'Healthcare & Medical Practices', href: '/resources/healthcare' },
-          { label: 'Hospitality & Tourism', href: '/resources/hospitality' },
-          { label: 'Construction & Trades', href: '/resources/construction' },
-          { label: 'Finance & Accounting', href: '/resources/finance' },
-          { label: 'Manufacturing & Production', href: '/resources/manufacturing' },
+          { label: 'Professional services', href: '/resources/professional-services' },
+          { label: 'Retail & e-commerce', href: '/resources/retail' },
+          { label: 'Healthcare & medical practices', href: '/resources/healthcare' },
+          { label: 'Hospitality & tourism', href: '/resources/hospitality' },
+          { label: 'Construction & trades', href: '/resources/construction' },
+          { label: 'Finance & accounting', href: '/resources/finance' },
+          { label: 'Manufacturing & production', href: '/resources/manufacturing' },
         ],
       },
     ],
@@ -124,7 +117,7 @@ export const navigation: NavItem[] = [
     children: [
       { label: 'Shop home', href: '/shop', match: 'exact' },
       ...categories.map((category) => ({
-        label: shopCategoryLabels[category.slug] ?? category.name,
+        label: category.name,
         href: `/shop/category/${category.slug}`,
       })),
       { label: 'Bundles', href: '/shop/bundles' },

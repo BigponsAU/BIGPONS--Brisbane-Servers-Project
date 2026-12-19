@@ -1,4 +1,5 @@
 ---
+import { formatHeadingCopy } from '../lib/copy-style';
 import { sitePath } from '../lib/site-path';
 import SemanticText from './SemanticText.astro';
 
@@ -26,12 +27,12 @@ const { items } = Astro.props;
               aria-current={index === items.length - 1 ? 'page' : undefined}
             >
               <span itemprop="name">
-                <SemanticText text={item.label} semanticLevel="normal" />
+                <SemanticText text={formatHeadingCopy(item.label)} semanticLevel="normal" />
               </span>
             </a>
           ) : (
             <span itemprop="name" aria-current="page">
-              <SemanticText text={item.label} semanticLevel="normal" />
+              <SemanticText text={formatHeadingCopy(item.label)} semanticLevel="normal" />
             </span>
           )}
           <meta itemprop="position" content={(index + 1).toString()} />

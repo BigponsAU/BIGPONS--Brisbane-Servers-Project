@@ -1,5 +1,6 @@
 ---
 import { industries } from '../../data/industries';
+import { formatHeadingCopy } from '../../lib/copy-style';
 
 interface Props {
   id: string;
@@ -15,7 +16,7 @@ const proposeId = `${id}-propose`;
     <option value="">Select industry…</option>
     <option value="__propose__">Propose a new industry…</option>
     {industries.map((industry) => (
-      <option value={industry.slug}>{industry.name}</option>
+      <option value={industry.slug}>{formatHeadingCopy(industry.name)}</option>
     ))}
   </select>
   <div class="industry-propose" hidden data-industry-propose-panel>

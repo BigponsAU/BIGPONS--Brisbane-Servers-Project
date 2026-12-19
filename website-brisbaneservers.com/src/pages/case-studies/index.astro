@@ -12,6 +12,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { caseStudies } from '../../data/case-studies';
 import { industryHubStatus } from '../../data/site-completeness';
 import { caseStudiesHubSeo } from '../../lib/content-seo';
+import { formatHeadingCopy } from '../../lib/copy-style';
 import { inquiryNavHref } from '../../lib/inquiry-nav';
 import { sitePath } from '../../lib/site-path';
 import { valueProposition } from '../../data/value-proposition';
@@ -88,7 +89,7 @@ const { structuredData, breadcrumbs: breadcrumbItems } = caseStudiesHubSeo(
                 overviewOnlyHubs.map((item) => (
                   <li class="completeness-list__item">
                     <a href={sitePath(item.href!)} class="completeness-list__link">
-                      {item.label}
+                      {formatHeadingCopy(item.label)}
                     </a>
                     <span class="completeness-list__note">{item.note}</span>
                   </li>

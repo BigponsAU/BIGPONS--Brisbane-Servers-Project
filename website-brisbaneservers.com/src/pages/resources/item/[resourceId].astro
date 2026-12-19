@@ -8,6 +8,7 @@ import { getIndustryBySlug, getTopicBySlug } from '~/data/industries';
 import { isIndexableResource } from '~/lib/content-registry';
 import { getPageDescriptor } from '~/lib/page-descriptors';
 import { publishedResourcePageTitle, publishedResourceSeo } from '~/lib/content-seo';
+import { formatHeadingCopy } from '~/lib/copy-style';
 import { getPublishedResourceById, getPublishedResourcesForPage } from '~/lib/public-published-resources';
 import { sitePath } from '~/lib/site-path';
 import { normalizeTopicSlug } from '~/lib/resource-slug';
@@ -112,7 +113,7 @@ const { structuredData, breadcrumbs: breadcrumbItems } = publishedResourceSeo(
 
       <div style="margin-top: var(--space-2xl);">
         <a href={sitePath(`/resources/${resource.industry}/${normalizeTopicSlug(resource.topic)}`)} class="btn btn-secondary">
-          ← Back to {topic?.name ?? resource.topic} resources
+          ← Back to {formatHeadingCopy(topic?.name ?? resource.topic)} resources
         </a>
       </div>
     </div>

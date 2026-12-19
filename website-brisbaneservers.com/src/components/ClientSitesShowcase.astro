@@ -1,5 +1,6 @@
 ---
 import { clientSites } from '../data/client-sites';
+import { formatHeadingCopy } from '../lib/copy-style';
 import { clientSitePreviewSrc } from '../lib/client-site-preview';
 import { sitePath } from '../lib/site-path';
 
@@ -76,7 +77,7 @@ const layout = layoutProp ?? (clientSites.length <= 2 ? 'featured' : 'grid');
                     loading="lazy"
                   />
                   <div class="client-site-card__text">
-                    <span class="client-site-card__name">{site.name}</span>
+                    <span class="client-site-card__name">{formatHeadingCopy(site.name)}</span>
                     <span class="client-site-card__host">{host}</span>
                     <span class="client-site-card__tagline">{site.tagline}</span>
                   </div>

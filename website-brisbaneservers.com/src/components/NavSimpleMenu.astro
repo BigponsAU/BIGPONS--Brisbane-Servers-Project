@@ -1,5 +1,6 @@
 ---
 import { sitePath } from '../lib/site-path';
+import { formatHeadingCopy } from '../lib/copy-style';
 import { navHrefIsActive, type NavItem } from '../data/navigation';
 
 interface Props {
@@ -21,7 +22,7 @@ const { children, menuId, toggleId, currentPath } = Astro.props;
   {
     children.map((child) => (
       <a href={sitePath(child.href)} class={navHrefIsActive(child.href, currentPath, child.match) ? 'active' : ''} role="menuitem">
-        {child.label}
+        {formatHeadingCopy(child.label)}
       </a>
     ))
   }

@@ -1,5 +1,6 @@
 ---
 import { industries } from '../../data/industries';
+import { formatHeadingCopy } from '../../lib/copy-style';
 import AccountWorkspacePanelBand from './AccountWorkspacePanelBand.astro';
 ---
 
@@ -49,7 +50,7 @@ import AccountWorkspacePanelBand from './AccountWorkspacePanelBand.astro';
             <select id="bigpons-industry-filter" aria-label="Limit site voice corpus to one industry">
               <option value="">All industries (public website library)</option>
               {industries.map((industry) => (
-                <option value={industry.slug}>{industry.name}</option>
+                <option value={industry.slug}>{formatHeadingCopy(industry.name)}</option>
               ))}
             </select>
           </div>

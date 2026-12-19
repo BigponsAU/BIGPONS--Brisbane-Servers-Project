@@ -3,20 +3,65 @@ import { formatHeadingCopy } from '../src/lib/copy-style';
 import { buildSierpinskiSatelliteMarkup } from '../src/lib/sierpinski-satellite';
 
 describe('formatHeadingCopy', () => {
-  it('title-cases underlined section and card titles', () => {
-    expect(formatHeadingCopy('Our core services')).toBe('Our Core Services');
+  it('uses sentence case for section and card titles', () => {
+    expect(formatHeadingCopy('Our core services')).toBe('Our core services');
     expect(formatHeadingCopy('Web development and digital presence')).toBe(
-      'Web Development And Digital Presence',
+      'Web development and digital presence',
+    );
+    expect(formatHeadingCopy('Web Development And Digital Presence')).toBe(
+      'Web development and digital presence',
     );
     expect(formatHeadingCopy('IT consulting and ongoing support')).toBe(
-      'IT Consulting And Ongoing Support',
+      'IT consulting and ongoing support',
     );
-    expect(formatHeadingCopy('Client management systems')).toBe('Client Management Systems');
+    expect(formatHeadingCopy('Client management systems')).toBe('Client management systems');
+    expect(formatHeadingCopy('Client Management Systems')).toBe('Client management systems');
   });
 
-  it('keeps all-caps acronyms intact', () => {
-    expect(formatHeadingCopy('POS integration')).toBe('POS Integration');
-    expect(formatHeadingCopy('Inventory & POS systems')).toBe('Inventory & POS Systems');
+  it('keeps acronyms, brands, and proper nouns', () => {
+    expect(formatHeadingCopy('POS integration')).toBe('POS integration');
+    expect(formatHeadingCopy('Inventory & POS systems')).toBe('Inventory & POS systems');
+    expect(formatHeadingCopy('Why choose Brisbane Servers')).toBe('Why choose Brisbane Servers');
+    expect(formatHeadingCopy('The challenge Australian businesses face')).toBe(
+      'The challenge Australian businesses face',
+    );
+    expect(formatHeadingCopy('One Moment In Brisbane’s History')).toBe(
+      'One moment in Brisbane’s history',
+    );
+    expect(formatHeadingCopy('PayID manual grant')).toBe('PayID manual grant');
+    expect(formatHeadingCopy('A BIGPONS project')).toBe('A BIGPONS project');
+    expect(formatHeadingCopy('BIGPONS · Access to truth in technology')).toBe(
+      'BIGPONS · Access to truth in technology',
+    );
+  });
+
+  it('keeps e-commerce hyphenation sensible', () => {
+    expect(formatHeadingCopy('E-Commerce Integration')).toBe('E-commerce integration');
+    expect(formatHeadingCopy('Retail & E-commerce')).toBe('Retail & e-commerce');
+    expect(formatHeadingCopy('Customer Systems For Retail & E-Commerce')).toBe(
+      'Customer systems for retail & e-commerce',
+    );
+    expect(formatHeadingCopy('Retail: inventory and e-commerce integration')).toBe(
+      'Retail: inventory and e-commerce integration',
+    );
+  });
+
+  it('keeps catalogue product names and is idempotent', () => {
+    expect(formatHeadingCopy('Example Metro Switch')).toBe('Example Metro Switch');
+    expect(formatHeadingCopy('Fixed-Price Bundles')).toBe('Fixed-price bundles');
+    expect(formatHeadingCopy('How Ordering Works')).toBe('How ordering works');
+    expect(formatHeadingCopy('AI Boost')).toBe('AI Boost');
+    expect(formatHeadingCopy('Continue with AI Boost')).toBe('Continue with AI Boost');
+    const samples = [
+      'Access to truth in technology',
+      'Hardware and software, quoted',
+      'Professional services: decisions grounded in sector context',
+      'Example Office Starter',
+      'Brisbane 2032 and the network the city must build',
+    ];
+    for (const sample of samples) {
+      expect(formatHeadingCopy(formatHeadingCopy(sample))).toBe(formatHeadingCopy(sample));
+    }
   });
 });
 
