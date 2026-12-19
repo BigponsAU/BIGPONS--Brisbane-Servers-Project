@@ -1,6 +1,6 @@
 # Shop docs
 
-Staff notes for the BIGPONS shop on brisbaneservers.com. The seller is Matthew Pons O'Donnell trading as BIGPONS, ABN 93 297 393 962. The phone on the policy pages is 0490 478 864. The shop email is connect@brisbaneservers.com.
+Staff notes for the BIGPONS shop on brisbaneservers.com. The seller is BIGPONS, ABN 93 297 393 962. The phone on the policy pages is 0490 478 864. The shop email is connect@brisbaneservers.com.
 
 These pages are the public shop, not the account workspace behind the login.
 

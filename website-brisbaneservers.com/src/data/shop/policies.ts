@@ -33,7 +33,7 @@ export const delivery: PolicyBlock = {
 export const seller: PolicyBlock = {
   id: 'seller',
   tbd: false,
-  text: "Matthew Pons O'Donnell trading as BIGPONS, ABN 93 297 393 962",
+  text: "BIGPONS, ABN 93 297 393 962",
 };
 
 export const shopPhoneDisplay = '0490 478 864';

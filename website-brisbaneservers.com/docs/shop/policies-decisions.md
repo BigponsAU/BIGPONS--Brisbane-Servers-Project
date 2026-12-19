@@ -2,7 +2,7 @@
 
 Approved by Matthew on 4 December 2026 (Brisbane time). The public pages use this text. This note is not legal advice, and no lawyer has reviewed the goods terms. Matthew chose to publish them anyway. The public terms page does not say they are a draft.
 
-Seller: Matthew Pons O'Donnell trading as BIGPONS, ABN 93 297 393 962. Phone 0490 478 864. Email connect@brisbaneservers.com.
+Seller: BIGPONS, ABN 93 297 393 962. Phone 0490 478 864. Email connect@brisbaneservers.com.
 
 | Decision | What was approved |
 |---|---|
