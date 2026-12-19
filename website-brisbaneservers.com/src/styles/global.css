@@ -1174,7 +1174,8 @@ nav {
     visibility: hidden;
     pointer-events: none;
     transform: translateY(-0.375rem);
-    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+    /* Visibility is not transitioned, so keyboard focus can enter the menu on open. */
+    transition: opacity 0.15s ease, transform 0.15s ease;
     z-index: 1001;
     /* Higher than header z-index to ensure visibility */
     backdrop-filter: none;
@@ -1230,6 +1231,18 @@ nav {
         pointer-events: auto;
         transform: translateY(0);
     }
+}
+
+/* Escape returns focus to the toggle. Hide the panel until the next open,
+   so :focus-within on that toggle does not show a menu marked closed. */
+.nav-dropdown.nav-dropdown--suppress .nav-dropdown-menu,
+.nav-dropdown.nav-dropdown--suppress:hover .nav-dropdown-menu,
+.nav-dropdown.nav-dropdown--suppress:focus-within .nav-dropdown-menu,
+.nav-dropdown.nav-dropdown--suppress.is-open .nav-dropdown-menu {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-0.375rem);
 }
 
 .nav-dropdown-menu a {

@@ -228,6 +228,8 @@ function initializeDropdownMenus(): void {
         
         if (!dropdown || !parent) return;
 
+        let ignoreFocusOpen = false;
+
         const clearCloseTimer = (): void => {
             const timer = closeTimers.get(parent);
             if (timer) {
@@ -278,8 +280,7 @@ function initializeDropdownMenus(): void {
                 const firstLink = dropdown.querySelector('a') as HTMLElement;
                 firstLink?.focus();
             } else if (e.key === 'Escape') {
-                closeDropdown(toggleElement, dropdown);
-                toggleElement.focus();
+                closeAndFocusToggle();
             }
         });
         
@@ -300,8 +301,7 @@ function initializeDropdownMenus(): void {
                         prevLink?.focus();
                     }
                 } else if (e.key === 'Escape') {
-                    closeDropdown(toggleElement, dropdown);
-                    toggleElement.focus();
+                    closeAndFocusToggle();
                 } else if (e.key === 'Home') {
                     e.preventDefault();
                     (links[0] as HTMLElement)?.focus();
@@ -313,7 +313,18 @@ function initializeDropdownMenus(): void {
         });
         
         // Focus management
+        const closeAndFocusToggle = (): void => {
+            ignoreFocusOpen = true;
+            parent.classList.add('nav-dropdown--suppress');
+            closeDropdown(toggleElement, dropdown);
+            toggleElement.focus();
+            setTimeout(() => {
+                ignoreFocusOpen = false;
+            }, 0);
+        };
+
         parent.addEventListener('focusin', () => {
+            if (ignoreFocusOpen) return;
             clearCloseTimer();
             if (parent.matches(':focus-within')) {
                 closeDesktopNavDropdowns(parent);
@@ -367,6 +378,7 @@ function clampDropdownToViewport(dropdown: HTMLElement): void {
 
 function openDropdown(toggle: HTMLElement, dropdown: HTMLElement): void {
     const parent = toggle.closest('.nav-dropdown') as HTMLElement;
+    parent?.classList.remove('nav-dropdown--suppress');
     closeDesktopNavDropdowns(parent);
     toggle.setAttribute('aria-expanded', 'true');
     parent?.classList.add('is-open');

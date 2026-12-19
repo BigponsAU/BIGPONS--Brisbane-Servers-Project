@@ -1,0 +1,115 @@
+---
+import FeatureGlyph from '../marketing/FeatureGlyph.astro';
+import SemanticText from '../SemanticText.astro';
+import { sitePath } from '../../lib/site-path';
+import type { FeatureGlyphName } from '../../lib/marketing/feature-glyphs';
+
+const steps: { n: string; glyph: FeatureGlyphName; title: string; text: string }[] = [
+  {
+    n: '1',
+    glyph: 'quoting',
+    title: 'Request a quote',
+    text: 'Tell us the items and the suburb. No payment is taken on the form.',
+  },
+  {
+    n: '2',
+    glyph: 'verified',
+    title: 'We confirm one total price',
+    text: 'The quote includes GST and delivery in one figure.',
+  },
+  {
+    n: '3',
+    glyph: 'billing',
+    title: 'You pay',
+    text: 'You accept the quote before any payment.',
+  },
+  {
+    n: '4',
+    glyph: 'delivery',
+    title: 'We order and deliver',
+    text: 'Goods go out on a BIGPONS delivery docket.',
+  },
+];
+
+const policies: { href: string; label: string; glyph: FeatureGlyphName; text: string }[] = [
+  {
+    href: '/shop/policies/delivery',
+    label: 'Delivery',
+    glyph: 'logistics',
+    text: 'Goods are sent straight from our supplier to you, on a BIGPONS delivery docket.',
+  },
+  {
+    href: '/shop/policies/returns-and-warranty',
+    label: 'Returns and warranty',
+    glyph: 'verified',
+    text: 'If goods we supply are faulty, contact BIGPONS.',
+  },
+  {
+    href: '/shop/policies/pre-orders',
+    label: 'Pre-orders',
+    glyph: 'calendar',
+    text: 'A pre-order is for an item that is not in stock.',
+  },
+  {
+    href: '/shop/policies/payments',
+    label: 'Payments',
+    glyph: 'lock',
+    text: 'No payment is taken on the quote form.',
+  },
+  {
+    href: '/shop/terms',
+    label: 'Goods terms',
+    glyph: 'book',
+    text: 'These terms cover goods we supply and any setup or support add-ons on the same quote.',
+  },
+];
+---
+
+<div class="shop-wall">
+  <ol class="shop-wall__steps">
+    {
+      steps.map((step) => (
+        <li class="shop-wall__hit">
+          <article class="shop-wall__face">
+            <div class="shop-wall__mark">
+              <span class="shop-wall__glyph" aria-hidden="true">
+                <FeatureGlyph name={step.glyph} size={22} />
+              </span>
+              <span class="shop-wall__num">{step.n}</span>
+            </div>
+            <h3 class="shop-wall__title">
+              <SemanticText text={step.title} semanticLevel="medium" isParent={true} />
+            </h3>
+            <p class="shop-wall__text">{step.text}</p>
+          </article>
+        </li>
+      ))
+    }
+  </ol>
+
+  <nav class="shop-wall__policies" aria-label="Shop policies">
+    {
+      policies.map((policy) => (
+        <a class="shop-wall__policy" href={sitePath(policy.href)}>
+          <span class="shop-wall__hit shop-wall__hit--link">
+            <span class="shop-wall__face shop-wall__face--policy">
+              <span class="shop-wall__mark">
+                <span class="shop-wall__glyph" aria-hidden="true">
+                  <FeatureGlyph name={policy.glyph} size={20} />
+                </span>
+                <span class="shop-wall__kicker">Policy</span>
+              </span>
+              <span class="shop-wall__title shop-wall__title--policy">{policy.label}</span>
+              <span class="shop-wall__text">{policy.text}</span>
+              <span class="shop-wall__action">Open</span>
+            </span>
+          </span>
+        </a>
+      ))
+    }
+  </nav>
+
+  <p class="shop-wall__cta">
+    <a class="btn btn-primary" href={sitePath('/shop/quote')}>Request a quote</a>
+  </p>
+</div>

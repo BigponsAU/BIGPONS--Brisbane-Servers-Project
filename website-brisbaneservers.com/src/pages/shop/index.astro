@@ -1,12 +1,13 @@
 ---
 export const prerender = true;
 
+import '../../styles/shop-home.css';
 import MarketingPageBands from '../../components/MarketingPageBands.astro';
 import Hero from '../../components/Hero.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Card from '../../components/Card.astro';
 import CardGrid from '../../components/CardGrid.astro';
-import ShopPolicyLinks from '../../components/shop/ShopPolicyLinks.astro';
+import ShopOrderingWall from '../../components/shop/ShopOrderingWall.astro';
 import ShopSection from '../../components/shop/ShopSection.astro';
 import ShopShell from '../../components/shop/ShopShell.astro';
 import { sitePath } from '../../lib/site-path';
@@ -32,7 +33,7 @@ const currentPath = '/shop';
     scrollLabel="Browse categories"
   />
   <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Shop' }]} />
-  <MarketingPageBands>
+  <MarketingPageBands class="shop-home">
     <ShopSection
       id="shop-categories"
       eyebrow="Catalogue"
@@ -41,12 +42,14 @@ const currentPath = '/shop';
     >
       <CardGrid columns={2}>
         {categories.map((category) => (
-          <Card
-            title={category.name}
-            description={`EXAMPLE - not for sale. ${category.sentence}`}
-            href={`/shop/category/${category.slug}`}
-            actionLabel="View details"
-          />
+          <div class="shop-card-hover">
+            <Card
+              title={category.name}
+              description={`EXAMPLE - not for sale. ${category.sentence}`}
+              href={`/shop/category/${category.slug}`}
+              actionLabel="View details"
+            />
+          </div>
         ))}
       </CardGrid>
     </ShopSection>
@@ -59,12 +62,14 @@ const currentPath = '/shop';
     >
       <CardGrid columns={2}>
         {bundles.map((bundle) => (
-          <Card
-            title={bundle.name}
-            description={`EXAMPLE - not for sale. ${bundle.tagline}`}
-            href={`/shop/${bundle.slug}`}
-            actionLabel="View details"
-          />
+          <div class="shop-card-hover">
+            <Card
+              title={bundle.name}
+              description={`EXAMPLE - not for sale. ${bundle.tagline}`}
+              href={`/shop/${bundle.slug}`}
+              actionLabel="View details"
+            />
+          </div>
         ))}
       </CardGrid>
       <p>
@@ -77,28 +82,7 @@ const currentPath = '/shop';
       title="How ordering works"
       byline="No payment is taken here."
     >
-      <CardGrid columns={2}>
-        <Card
-          title="Request a quote"
-          description="Tell us the items and the suburb. No payment is taken on the form."
-        />
-        <Card
-          title="We confirm one total price"
-          description="The quote includes GST and delivery in one figure."
-        />
-        <Card
-          title="You pay"
-          description="You accept the quote before any payment."
-        />
-        <Card
-          title="We order and deliver"
-          description="Goods go out on a BIGPONS delivery docket."
-        />
-      </CardGrid>
-      <p>
-        <a class="btn btn-primary" href={sitePath('/shop/quote')}>Request a quote</a>
-      </p>
-      <ShopPolicyLinks />
+      <ShopOrderingWall />
     </ShopSection>
   </MarketingPageBands>
 </ShopShell>

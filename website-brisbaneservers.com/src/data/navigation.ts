@@ -1,5 +1,13 @@
 import { caseStudies } from './case-studies';
 import { projectPurposeNav } from './brisbane-servers-project-objective';
+import { categories } from './shop/categories';
+
+const shopCategoryLabels: Record<string, string> = {
+  networking: 'Networking',
+  storage: 'Storage',
+  'business-notebooks': 'Business Notebooks',
+  'software-and-licensing': 'Software and Licensing',
+};
 
 const projectPurposeGroup = {
   title: projectPurposeNav.groupTitle,
@@ -16,6 +24,8 @@ export interface NavItem {
   children?: NavItem[];
   /** Multi-column panel (desktop) */
   groups?: NavGroup[];
+  /** Exact path only. Use when this href is a prefix of a sibling link. */
+  match?: 'exact';
 }
 
 export interface NavGroup {
@@ -23,22 +33,24 @@ export interface NavGroup {
   items: NavItem[];
 }
 
+export function navHrefIsActive(href: string, currentPath: string, match?: 'exact'): boolean {
+  const pathOnly = href.split('#')[0] || href;
+  const current = currentPath.split('#')[0] || currentPath;
+  if (match === 'exact') return current === pathOnly;
+  if (pathOnly === '/' && current === '/') return true;
+  if (pathOnly !== '/' && current.startsWith(pathOnly)) return true;
+  return false;
+}
+
 export function navItemIsActive(item: NavItem, currentPath: string): boolean {
-  const pathOnly = (href: string) => href.split('#')[0] || href;
-  const matches = (href: string) => {
-    const p = pathOnly(href);
-    if (p === '/' && currentPath === '/') return true;
-    if (p !== '/' && currentPath.startsWith(p)) return true;
-    return false;
-  };
-  if (matches(item.href)) return true;
+  if (navHrefIsActive(item.href, currentPath, item.match)) return true;
   if (item.href === '/projects' && currentPath.startsWith('/case-studies')) return true;
   const nested = [...(item.children ?? []), ...(item.groups?.flatMap((g) => g.items) ?? [])];
   return nested.some((child) => {
-    const childPath = pathOnly(child.href);
+    const childPath = child.href.split('#')[0] || child.href;
     /* Portal framework lives at /account but is not the About section — don't light up About */
     if (item.href === '/about' && childPath === '/account') return false;
-    return matches(child.href);
+    return navHrefIsActive(child.href, currentPath, child.match);
   });
 }
 
@@ -109,6 +121,15 @@ export const navigation: NavItem[] = [
   {
     label: 'Shop',
     href: '/shop',
+    children: [
+      { label: 'Shop home', href: '/shop', match: 'exact' },
+      ...categories.map((category) => ({
+        label: shopCategoryLabels[category.slug] ?? category.name,
+        href: `/shop/category/${category.slug}`,
+      })),
+      { label: 'Bundles', href: '/shop/bundles' },
+      { label: 'Request a quote', href: '/shop/quote' },
+    ],
   },
   {
     label: 'About',

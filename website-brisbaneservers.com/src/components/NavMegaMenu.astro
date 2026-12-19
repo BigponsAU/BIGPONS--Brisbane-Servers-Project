@@ -1,6 +1,6 @@
 ---
 import { sitePath } from '../lib/site-path';
-import type { NavGroup } from '../data/navigation';
+import { navHrefIsActive, type NavGroup } from '../data/navigation';
 
 interface Props {
   groups: NavGroup[];
@@ -10,13 +10,6 @@ interface Props {
 }
 
 const { groups, menuId, toggleId, currentPath } = Astro.props;
-
-function isActive(href: string): boolean {
-  const pathOnly = href.split('#')[0] || href;
-  if (pathOnly === '/' && currentPath === '/') return true;
-  if (pathOnly !== '/' && currentPath.startsWith(pathOnly)) return true;
-  return false;
-}
 ---
 
 <div
@@ -35,7 +28,7 @@ function isActive(href: string): boolean {
               <li>
                 <a
                   href={sitePath(child.href)}
-                  class:list={['nav-mega__link', isActive(child.href) && 'active']}
+                  class:list={['nav-mega__link', navHrefIsActive(child.href, currentPath, child.match) && 'active']}
                   role="menuitem"
                 >
                   {child.label}

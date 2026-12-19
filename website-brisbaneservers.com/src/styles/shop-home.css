@@ -1,0 +1,294 @@
+/**
+ * Shop home: stable hover (transform inside a hit buffer) and the ordering wall.
+ * Loaded only with the shop home page.
+ */
+
+body[data-page-id='shop'] .shop-card-hover {
+  display: flex;
+  min-width: 0;
+  height: 100%;
+  /* Buffer stays under the pointer when the card lifts. */
+  padding: 0.7rem;
+}
+
+body[data-page-id='shop'] .shop-home .card-grid {
+  gap: 0;
+}
+
+body[data-page-id='shop'] .shop-card-hover > .card,
+body[data-page-id='shop'] .shop-card-hover > .card:hover {
+  width: 100%;
+  margin: 0;
+  border-left-width: var(--phi-line-width);
+  transform: none;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+
+body[data-page-id='shop'] .shop-card-hover:hover > .card,
+body[data-page-id='shop'] .shop-card-hover:focus-within > .card {
+  transform: translateY(-0.2rem);
+  border-left-width: var(--phi-line-width);
+}
+
+body[data-page-id='shop'] .shop-card-hover .card .card-icon,
+body[data-page-id='shop'] .shop-card-hover:hover .card .card-icon,
+body[data-page-id='shop'] .shop-card-hover:hover .card .feature-glyph,
+body[data-page-id='shop'] .shop-card-hover .card:hover .feature-glyph {
+  transform: none;
+}
+
+body[data-page-id='shop'] .btn:hover,
+body[data-page-id='shop'] .btn:focus-visible,
+body[data-page-id='shop'] .btn-primary:hover,
+body[data-page-id='shop'] .btn-primary:active,
+body[data-page-id='shop'] .hero-scroll-cta:hover,
+body[data-page-id='shop'] .main-phi-chassis .hero-scroll-cta:hover {
+  transform: none;
+}
+
+body[data-page-id='shop'] .btn-primary:hover::before,
+body[data-page-id='shop'] .btn-primary:focus-visible::before {
+  left: -100%;
+  transition: none;
+}
+
+.shop-wall {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: clamp(0.85rem, 2vw, 1.25rem);
+  border-radius: 1.15rem;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(var(--primary-color-rgb), 0.07)),
+    repeating-linear-gradient(
+      0deg,
+      rgba(var(--primary-color-rgb), 0.05) 0 2.4rem,
+      rgba(255, 255, 255, 0.35) 2.4rem 2.55rem
+    );
+  border: 1px solid rgba(var(--primary-color-rgb), 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 16px 40px rgba(15, 23, 42, 0.06);
+}
+
+.shop-wall__steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+
+.shop-wall__steps::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  top: 2.15rem;
+  left: 8%;
+  right: 8%;
+  height: 2px;
+  background: rgba(var(--primary-color-rgb), 0.45);
+  pointer-events: none;
+}
+
+.shop-wall__hit {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-width: 0;
+  height: 100%;
+  padding: 0.45rem;
+}
+
+.shop-wall__face {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  padding: 1rem 1rem 1.05rem;
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(var(--primary-color-rgb), 0.22);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.05);
+  color: var(--text-primary);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.shop-wall__hit:hover .shop-wall__face,
+.shop-wall__hit:focus-within .shop-wall__face {
+  transform: translateY(-0.2rem);
+  border-color: rgba(var(--primary-color-rgb), 0.55);
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.1);
+}
+
+.shop-wall__mark {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+}
+
+.shop-wall__glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 0.7rem;
+  color: var(--primary-dark);
+  background: rgba(var(--primary-color-rgb), 0.1);
+  border: 1px solid rgba(var(--primary-color-rgb), 0.2);
+}
+
+.shop-wall__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 999px;
+  background: var(--primary-color);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+}
+
+.shop-wall__kicker {
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.02em;
+  color: var(--primary-color);
+}
+
+.shop-wall__title {
+  margin: 0 0 0.45rem;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+.shop-wall__title--policy {
+  display: block;
+  font-size: 1rem;
+}
+
+.shop-wall__text {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.shop-wall__policies {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+}
+
+.shop-wall__policy {
+  display: flex;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.shop-wall__policy:hover,
+.shop-wall__policy:focus-visible {
+  color: inherit;
+  text-decoration: none;
+}
+
+.shop-wall__policy:focus-visible {
+  outline: none;
+}
+
+.shop-wall__policy:focus-visible .shop-wall__face {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 3px;
+}
+
+.shop-wall__face--policy {
+  gap: 0;
+}
+
+.shop-wall__action {
+  display: inline-flex;
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 0.85rem;
+  font-size: 0.82rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.02em;
+  color: var(--primary-dark);
+}
+
+.shop-wall__action::after {
+  content: ' →';
+}
+
+.shop-wall__cta {
+  margin: 0.15rem 0.45rem 0.35rem;
+}
+
+.shop-wall__cta .btn {
+  text-decoration: none;
+}
+
+@media (max-width: 1100px) {
+  .shop-wall__policies {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .shop-wall__steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shop-wall__steps::before {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .shop-wall__steps,
+  .shop-wall__policies {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .shop-wall__steps::before {
+    display: block;
+    top: 0.7rem;
+    bottom: 0.7rem;
+    left: 1.55rem;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  .shop-wall__cta .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page-id='shop'] .shop-card-hover .card,
+  body[data-page-id='shop'] .shop-card-hover:hover .card,
+  body[data-page-id='shop'] .shop-card-hover:focus-within .card,
+  .shop-wall__face,
+  .shop-wall__hit:hover .shop-wall__face,
+  .shop-wall__hit:focus-within .shop-wall__face {
+    transform: none;
+    transition: none;
+  }
+}
