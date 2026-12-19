@@ -10,9 +10,11 @@ interface Props {
   quoteHref: string;
   /** Card rows stay as they are while the preview is off. */
   hideWhenClosed?: boolean;
+  /** Listing cards already show the proposed-price note beside the dollar figure. */
+  hideNote?: boolean;
 }
 
-const { itemId, buyable = false, quoteHref, hideWhenClosed = false } = Astro.props;
+const { itemId, buyable = false, quoteHref, hideWhenClosed = false, hideNote = false } = Astro.props;
 const preview = isShopBuyPreview();
 const showBuy = preview && buyable;
 const basketHref = itemId
@@ -28,7 +30,7 @@ const visible = !hideWhenClosed || preview;
       {showBuy && <a class="btn btn-primary" href={basketHref}>Buy now</a>}
       <a class={showBuy ? 'btn btn-secondary' : 'btn btn-primary'} href={resolvedQuote}>Request a quote</a>
     </p>
-    {showBuy && <p class="form-disclaimer">{PREVIEW_PRICE_NOTE}</p>}
+    {showBuy && !hideNote && <p class="form-disclaimer">{PREVIEW_PRICE_NOTE}</p>}
     {preview && !buyable && (
       <p class="text-content">Delivery for this item is quoted, so Buy now is not offered.</p>
     )}

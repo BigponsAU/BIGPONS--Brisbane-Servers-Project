@@ -1,11 +1,13 @@
 ---
 export const prerender = true;
 
+import '../../../styles/shop-catalogue.css';
 import MarketingPageBands from '../../../components/MarketingPageBands.astro';
 import Hero from '../../../components/Hero.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import Card from '../../../components/Card.astro';
 import CardGrid from '../../../components/CardGrid.astro';
+import ShopBundleCardPrice from '../../../components/shop/ShopBundleCardPrice.astro';
 import ShopPurchaseActions from '../../../components/shop/ShopPurchaseActions.astro';
 import ShopSection from '../../../components/shop/ShopSection.astro';
 import ShopShell from '../../../components/shop/ShopShell.astro';
@@ -58,9 +60,11 @@ const preview = isShopBuyPreview();
               href={`/shop/${bundle.slug}`}
               actionLabel="View details"
             />
+            <ShopBundleCardPrice id={bundle.id} />
             {preview && previewItem(bundle.id)?.buyable && (
               <ShopPurchaseActions
                 hideWhenClosed
+                hideNote
                 buyable
                 itemId={bundle.id}
                 quoteHref={`/shop/quote?add=${encodeURIComponent(bundle.id)}`}

@@ -1,0 +1,18 @@
+---
+import { isShopBuyPreview } from '../../lib/shop/flags';
+import { formatAudIncGst } from '../../lib/shop/money';
+import { proposedBundlePrice, PROPOSED_PRICE_NOTE } from '../../lib/shop/preview-prices';
+
+interface Props {
+  id: string;
+}
+
+const proposed = proposedBundlePrice(Astro.props.id);
+const showProposed = isShopBuyPreview() && proposed?.proposedPriceIncGst != null;
+---
+
+{showProposed && proposed?.proposedPriceIncGst != null && (
+  <p class="shop-bundle-card-price">
+    Proposed price {formatAudIncGst(Math.round(proposed.proposedPriceIncGst * 100))}. {PROPOSED_PRICE_NOTE}
+  </p>
+)}

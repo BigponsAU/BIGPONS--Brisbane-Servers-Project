@@ -68,6 +68,11 @@ describe('card fee inclusion', () => {
       expect(row.priceApproved).toBe(false);
     }
     expect(rows.find((row) => row.bundleId === 'office-network-essential')?.priceBeforeCardFeeIncGst).toBe(1909);
+    expect(rows.find((row) => row.bundleId === 'office-network-essential')?.proposedPriceIncGst).toBe(1949);
+    expect(rows.find((row) => row.bundleId === 'office-network-better')?.proposedPriceIncGst).toBe(4899);
+    expect(rows.find((row) => row.bundleId === 'office-network-best')?.proposedPriceIncGst).toBe(5379);
+    expect(rows.find((row) => row.bundleId === 'business-nas-backup-pack')?.proposedPriceIncGst).toBe(2809);
+    expect(rows.find((row) => row.bundleId === 'team-laptop-rollout-3pack')?.proposedPriceIncGst).toBe(9739);
   });
 });
 
