@@ -168,7 +168,7 @@ body > .mobile-menu .mobile-menu__feature-title:focus-visible {
   box-shadow: none !important;
 }
 
-header .nav-menu a:not(:hover):not(.active):not(.nav-account-cta):not(.nav-inquire-cta) :is(.semantic-text, .semantic-normal, .semantic-medium, .semantic-high) {
+header .nav-menu a:not(:hover):not(.active):not(.nav-account-cta):not(.nav-inquire-cta):not(.nav-shop-cta) :is(.semantic-text, .semantic-normal, .semantic-medium, .semantic-high) {
   color: var(--text-primary) !important;
   -webkit-text-fill-color: currentColor !important;
 }
@@ -202,6 +202,60 @@ header .nav-dropdown.is-open > .nav-dropdown-toggle::after,
 header .nav-dropdown-toggle:is(:hover, .active)::after {
   color: #fff !important;
   border-color: #fff !important;
+}
+
+/* Shop matches Sign in: filled gradient even when the menu is closed. */
+@media (min-width: 1024px) {
+  header .nav-menu a.nav-shop-cta,
+  header .nav-menu a.nav-shop-cta:hover,
+  header .nav-menu a.nav-shop-cta:focus-visible,
+  header .nav-menu a.nav-shop-cta.active,
+  header .nav-dropdown--shop > .nav-dropdown-toggle,
+  header .nav-dropdown--shop:hover > .nav-dropdown-toggle,
+  header .nav-dropdown--shop:focus-within > .nav-dropdown-toggle,
+  header .nav-dropdown--shop.is-open > .nav-dropdown-toggle {
+    background: var(--brand-gradient-chroma) !important;
+    background-image: var(--brand-gradient-chroma) !important;
+    background-color: #8b5cf6 !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    box-shadow: 0 4px 14px -4px rgba(139, 92, 246, 0.38);
+    text-decoration: none !important;
+  }
+
+  header .nav-menu a.nav-shop-cta :is(.semantic-text, .semantic-high, .semantic-medium, .semantic-normal, .semantic-parent, .semantic-child),
+  header .nav-menu a.nav-shop-cta:is(:hover, :focus-visible, .active) :is(.semantic-text, .semantic-high, .semantic-medium, .semantic-normal, .semantic-parent, .semantic-child) {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+  }
+
+  header .nav-menu a.nav-shop-cta::after,
+  header .nav-dropdown--shop > .nav-dropdown-toggle::after {
+    color: #fff !important;
+    border-color: #fff !important;
+  }
+}
+
+header .mobile-menu__feature--shop > .mobile-menu__feature-title,
+header .mobile-menu__feature--shop > .mobile-menu__feature-title:hover,
+header .mobile-menu__feature--shop > .mobile-menu__feature-title:focus-visible,
+header .mobile-menu__feature--shop[open] > .mobile-menu__feature-title,
+body > .mobile-menu .mobile-menu__feature--shop > .mobile-menu__feature-title,
+body > .mobile-menu .mobile-menu__feature--shop > .mobile-menu__feature-title:hover,
+body > .mobile-menu .mobile-menu__feature--shop > .mobile-menu__feature-title:focus-visible,
+body > .mobile-menu .mobile-menu__feature--shop[open] > .mobile-menu__feature-title {
+  background: var(--brand-gradient-chroma) !important;
+  background-image: var(--brand-gradient-chroma) !important;
+  background-color: #8b5cf6 !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  box-shadow: 0 4px 14px -4px rgba(139, 92, 246, 0.38) !important;
+}
+
+header .mobile-menu__feature--shop .mobile-menu__feature-chevron,
+body > .mobile-menu .mobile-menu__feature--shop .mobile-menu__feature-chevron {
+  border-color: #fff !important;
+  opacity: 1;
 }
 
 /* Dropdown panel: opaque over dark hero (backdrop-filter was picking up hero ink) */
@@ -565,7 +619,9 @@ input[type='submit'].btn-primary {
 @media (prefers-contrast: high) {
   a.btn.btn-primary,
   .btn.btn-primary,
-  header .nav-menu a.nav-account-cta {
+  header .nav-menu a.nav-account-cta,
+  header .nav-menu a.nav-shop-cta,
+  header .mobile-menu__feature--shop > .mobile-menu__feature-title {
     background: var(--primary-color) !important;
     background-image: none !important;
     background-color: var(--primary-color) !important;

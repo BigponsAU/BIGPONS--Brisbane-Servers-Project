@@ -37,8 +37,8 @@ const featureItems = navItems.filter((item) => item.groups?.length || item.child
     featureItems.map((item) => {
       const active = navDropdownToggleIsActive(item, currentPath);
       return (
-        <details class:list={['mobile-menu__feature', active && 'mobile-menu__feature--active']} open={active || undefined}>
-          <summary class:list={['mobile-menu__feature-title', active && 'is-active']}>
+        <details class:list={['mobile-menu__feature', item.href === '/shop' && 'mobile-menu__feature--shop', active && 'mobile-menu__feature--active']} open={active || undefined}>
+          <summary class:list={['mobile-menu__feature-title', item.href === '/shop' && 'nav-shop-cta', active && 'is-active']}>
             <span>{item.label}</span>
             <span class="mobile-menu__feature-chevron" aria-hidden="true" />
           </summary>

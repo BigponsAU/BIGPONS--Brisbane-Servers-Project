@@ -61,7 +61,11 @@ const inquireHref = inquiryNavHref(currentPath, sitePath);
             >
               <a
                 href={sitePath(item.href)}
-                class:list={['nav-dropdown-toggle', active && 'active']}
+                class:list={[
+                  'nav-dropdown-toggle',
+                  item.href === '/shop' && 'nav-shop-cta',
+                  active && 'active',
+                ]}
                 role="menuitem"
                 aria-haspopup="true"
                 aria-expanded="false"
