@@ -8,11 +8,8 @@ import { evaluateSupplierOrderGate, gateAllowsSupplierOrder } from '../src/lib/s
 import { isShopBuyPreview } from '../src/lib/shop/flags';
 import { emptyChecks } from '../src/lib/shop/order-types';
 import { previewBuyCatalogue, previewItem } from '../src/lib/shop/preview-catalogue';
-import {
-  PREVIEW_DELIVERY_INC_GST_CENTS,
-  PREVIEW_UNIT_INC_GST_CENTS,
-  previewTotalForLines,
-} from '../src/lib/shop/preview-total';
+import { previewTotalForLines } from '../src/lib/shop/preview-total';
+import { proposedBundlePrice } from '../src/lib/shop/preview-prices';
 import { gstIncludedCents } from '../src/lib/shop/money';
 import { priceOrder } from '../src/lib/shop/pricing';
 
@@ -67,20 +64,20 @@ describe('preview placeholder prices', () => {
     for (const entry of Object.values(prices)) {
       expect(entry.priceIncGstCents).toBeNull();
     }
-    const priced = priceOrder([{ id: 'example-mailbox', qty: 1 }]);
+    const priced = priceOrder([{ id: 'ubiquiti-cybersecure-1y', qty: 1 }]);
     expect(priced.ok).toBe(false);
     if (!priced.ok) expect(priced.code).toBe('PRICES_NOT_APPROVED');
   });
 
-  it('builds one placeholder total with GST and delivery', () => {
+  it('builds one proposed bundle total with GST', () => {
+    const proposed = proposedBundlePrice('office-network-essential');
     const total = previewTotalForLines([
-      { id: 'example-mailbox', name: 'Example Mailbox Licence', qty: 2 },
+      { id: 'office-network-essential', name: 'Small-office network pack (Essential, installed)', qty: 2 },
     ]);
-    expect(total.goodsIncGstCents).toBe(PREVIEW_UNIT_INC_GST_CENTS * 2);
-    expect(total.deliveryIncGstCents).toBe(PREVIEW_DELIVERY_INC_GST_CENTS);
-    expect(total.totalIncGstCents).toBe(PREVIEW_UNIT_INC_GST_CENTS * 2 + PREVIEW_DELIVERY_INC_GST_CENTS);
+    expect(proposed?.proposedPriceIncGst).toBeGreaterThan(proposed?.priceBeforeCardFeeIncGst ?? 0);
+    expect(total.goodsIncGstCents).toBe(Math.round((proposed?.proposedPriceIncGst ?? 0) * 100) * 2);
     expect(total.gstCents).toBe(gstIncludedCents(total.totalIncGstCents));
-    expect(total.note).toMatch(/not an approved price/i);
+    expect(total.note).toMatch(/not approved/i);
     expect(total.note).toMatch(/not for sale/i);
   });
 
@@ -91,19 +88,16 @@ describe('preview placeholder prices', () => {
   });
 
   it('offers fixed-price examples and keeps quoted delivery on a quote', () => {
-    expect(previewItem('example-mailbox')?.buyable).toBe(true);
-    expect(previewItem('example-mailbox')?.hardware).toBe(false);
-    expect(previewItem('example-switch')?.buyable).toBe(true);
-    expect(previewItem('example-switch')?.hardware).toBe(true);
-    expect(previewItem('example-disk')?.buyable).toBe(false);
-    expect(previewItem('example-notebook')?.buyable).toBe(false);
-    expect(previewItem('example-office-starter')?.buyable).toBe(true);
-    expect(previewItem('example-office-starter')?.hardware).toBe(true);
+    expect(previewItem('ubiquiti-cybersecure-1y')?.buyable).toBe(false);
+    expect(previewItem('ubiquiti-u7-pro')?.buyable).toBe(false);
+    expect(previewItem('ubiquiti-u7-pro')?.hardware).toBe(true);
+    expect(previewItem('office-network-essential')?.buyable).toBe(true);
+    expect(previewItem('office-network-essential')?.hardware).toBe(true);
   });
 
   it('does not put supplier fields in the preview catalogue', () => {
     const raw = JSON.stringify(previewBuyCatalogue());
-    expect(raw).not.toMatch(/stockCode|dealerex|rrpex|dicker|wasabi|microsoft_direct|margin/i);
+    expect(raw).not.toMatch(/stockCode|dealerex|rrpex|costExGst|supplierStockCode|marginHeadroom/i);
   });
 });
 

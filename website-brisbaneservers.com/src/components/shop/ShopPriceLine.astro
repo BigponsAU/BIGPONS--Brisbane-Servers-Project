@@ -3,22 +3,28 @@ import { getDisplayPrice } from '../../data/shop/prices';
 import { isShopBuyPreview } from '../../lib/shop/flags';
 import { formatAudIncGst } from '../../lib/shop/money';
 import { previewItem } from '../../lib/shop/preview-catalogue';
-import { PREVIEW_PRICE_NOTE, PREVIEW_UNIT_INC_GST_CENTS } from '../../lib/shop/preview-total';
+import { proposedBundlePrice, PROPOSED_PRICE_NOTE } from '../../lib/shop/preview-prices';
 
 interface Props {
   id: string;
 }
 
 const offer = previewItem(Astro.props.id);
-const showPlaceholder = isShopBuyPreview() && offer?.buyable === true;
+const proposed = proposedBundlePrice(Astro.props.id);
+const showProposed = isShopBuyPreview() && proposed?.proposedPriceIncGst != null;
 const label = getDisplayPrice(Astro.props.id);
 ---
 
-{showPlaceholder ? (
-  <p class="section-description">
-    Placeholder {formatAudIncGst(PREVIEW_UNIT_INC_GST_CENTS)} each. {PREVIEW_PRICE_NOTE}
-    Delivery is included once in the basket total.
-  </p>
+{showProposed && proposed?.proposedPriceIncGst != null && proposed.priceBeforeCardFeeIncGst != null ? (
+  <div class="section-description">
+    <p>
+      Proposed price {formatAudIncGst(Math.round(proposed.proposedPriceIncGst * 100))}. {PROPOSED_PRICE_NOTE}
+    </p>
+    <p>
+      Before card-fee inclusion: {formatAudIncGst(Math.round(proposed.priceBeforeCardFeeIncGst * 100))}.
+      After card-fee inclusion: {formatAudIncGst(Math.round(proposed.proposedPriceIncGst * 100))}.
+    </p>
+  </div>
 ) : (
-  <p class="section-description">{label}</p>
+  <p class="section-description">{offer ? 'Quote on request. Proposed prices are not approved.' : label}</p>
 )}

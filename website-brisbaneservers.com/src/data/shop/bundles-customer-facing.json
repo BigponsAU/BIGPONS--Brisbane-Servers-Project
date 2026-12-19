@@ -1,0 +1,216 @@
+{
+  "status": "PROPOSAL_NOT_APPROVED_DO_NOT_PUBLISH",
+  "generatedAtBrisbane": "2026-12-19",
+  "note": "Customer-facing draft bundles with proposed inc-GST prices for Matthew's review. Zero dealer costs or margins included.",
+  "bundleCount": 5,
+  "bundles": [
+    {
+      "id": "office-network-essential",
+      "slug": "office-network-essential",
+      "placeholder": false,
+      "name": "Small-office network pack (Essential, installed)",
+      "tagline": "16-port PoE+ switch, two Wi-Fi 7 access points, battery backup, and Brisbane metro installation.",
+      "audience": "Small offices (up to 15 staff) replacing consumer routers with reliable business Wi-Fi and power protection.",
+      "includes": [
+        {
+          "productId": "tplink-tl-sg1218mpe",
+          "qty": 1
+        },
+        {
+          "productId": "ubiquiti-u7-pro",
+          "qty": 2
+        },
+        {
+          "productId": "eaton-5s1200au",
+          "qty": 1
+        }
+      ],
+      "services": [
+        {
+          "serviceId": "network-install-essential",
+          "name": "Essential network install and configure (Brisbane metro)",
+          "optional": false
+        }
+      ],
+      "notIncluded": [
+        "Structured wall cabling or conduit runs.",
+        "ISP modem/NBN connection fees.",
+        "After-hours or weekend installation."
+      ],
+      "deliveryMode": "drop_ship",
+      "deliveryText": "Hardware is ordered from authorised Australian distribution once payment clears. Dispatch and installation date are confirmed on your order.",
+      "warrantyText": "Each hardware item carries its full manufacturer warranty plus Australian Consumer Law guarantees.",
+      "proposedPriceIncGstAud": 1909,
+      "priceApproved": false,
+      "priceNote": "PROPOSAL ONLY — NOT APPROVED BY MATTHEW. Do not publish until approved."
+    },
+    {
+      "id": "office-network-better",
+      "slug": "office-network-better",
+      "placeholder": false,
+      "name": "Managed office network pack (Better, installed)",
+      "tagline": "UniFi Cloud Gateway, 24-port Pro PoE switch, three Wi-Fi 7 APs, 1U rack UPS, 1-year threat protection, and full installation.",
+      "audience": "Growing offices (15 to 40 staff) needing segmented VLANs, VPN, rack power protection, and centralised UniFi management.",
+      "includes": [
+        {
+          "productId": "ubiquiti-udm-pro",
+          "qty": 1
+        },
+        {
+          "productId": "ubiquiti-usw-pro-24-poe",
+          "qty": 1
+        },
+        {
+          "productId": "ubiquiti-u7-pro",
+          "qty": 3
+        },
+        {
+          "productId": "eaton-5p650iraug2",
+          "qty": 1
+        },
+        {
+          "productId": "ubiquiti-cybersecure-1y",
+          "qty": 1
+        }
+      ],
+      "services": [
+        {
+          "serviceId": "network-install-standard",
+          "name": "Managed office network install and configure (Brisbane metro)",
+          "optional": false
+        }
+      ],
+      "notIncluded": [
+        "Structured wall cabling or rack supply.",
+        "ISP connection fees.",
+        "Ongoing monthly MSP management (available separately)."
+      ],
+      "deliveryMode": "drop_ship",
+      "deliveryText": "Hardware is ordered from authorised Australian distribution once payment clears. Dispatch and installation date are confirmed on your order.",
+      "warrantyText": "Each hardware item carries its full manufacturer warranty plus Australian Consumer Law guarantees.",
+      "proposedPriceIncGstAud": 4809,
+      "priceApproved": false,
+      "priceNote": "PROPOSAL ONLY — NOT APPROVED BY MATTHEW. Do not publish until approved."
+    },
+    {
+      "id": "office-network-best",
+      "slug": "office-network-best",
+      "placeholder": false,
+      "name": "High-density office network pack (Best, installed)",
+      "tagline": "UniFi Cloud Gateway, 48-port PoE switch, four Wi-Fi 7 APs, 1U rack UPS, 1-year threat protection, and full installation.",
+      "audience": "Multi-room offices, clinics, or studios (30 to 60+ staff) needing high port density and wide Wi-Fi 7 coverage.",
+      "includes": [
+        {
+          "productId": "ubiquiti-udm-pro",
+          "qty": 1
+        },
+        {
+          "productId": "ubiquiti-usw-48-poe",
+          "qty": 1
+        },
+        {
+          "productId": "ubiquiti-u7-pro",
+          "qty": 4
+        },
+        {
+          "productId": "eaton-5p650iraug2",
+          "qty": 1
+        },
+        {
+          "productId": "ubiquiti-cybersecure-1y",
+          "qty": 1
+        }
+      ],
+      "services": [
+        {
+          "serviceId": "network-install-pro",
+          "name": "Pro multi-room network install and configure (Brisbane metro)",
+          "optional": false
+        }
+      ],
+      "notIncluded": [
+        "Structured wall cabling or cabinet supply.",
+        "Multi-site WAN links.",
+        "After-hours cutover unless quoted."
+      ],
+      "deliveryMode": "drop_ship",
+      "deliveryText": "Hardware is ordered from authorised Australian distribution once payment clears. Dispatch and installation date are confirmed on your order.",
+      "warrantyText": "Each hardware item carries its full manufacturer warranty plus Australian Consumer Law guarantees.",
+      "proposedPriceIncGstAud": 5289,
+      "priceApproved": false,
+      "priceNote": "PROPOSAL ONLY — NOT APPROVED BY MATTHEW. Do not publish until approved."
+    },
+    {
+      "id": "business-nas-backup-pack",
+      "slug": "business-nas-backup-pack",
+      "placeholder": false,
+      "name": "Office NAS and offsite backup pack (Installed)",
+      "tagline": "4-bay QNAP NAS with 8TB (2x4TB) IronWolf drives in RAID 1, Eaton UPS, 1TB Wasabi offsite backup vault (12 months), and setup.",
+      "audience": "Small businesses and practices (5 to 30 staff) wanting a fast local file server plus ransomware-resilient offsite cloud backup.",
+      "includes": [
+        {
+          "productId": "qnap-ts-464-8tb-bundle",
+          "qty": 1
+        },
+        {
+          "productId": "eaton-5s1200au",
+          "qty": 1
+        },
+        {
+          "productId": "wasabi-cloud-vault-1tb",
+          "qty": 1
+        }
+      ],
+      "services": [
+        {
+          "serviceId": "nas-backup-setup",
+          "name": "NAS install, RAID 1 configuration, and offsite cloud backup setup",
+          "optional": false
+        }
+      ],
+      "notIncluded": [
+        "Migration of legacy servers beyond 2TB.",
+        "Additional drives beyond the included 2x4TB.",
+        "Ongoing monthly monitoring (available separately)."
+      ],
+      "deliveryMode": "drop_ship",
+      "deliveryText": "Hardware is ordered from authorised Australian distribution once payment clears. Dispatch and installation date are confirmed on your order.",
+      "warrantyText": "Each hardware item carries its full manufacturer warranty plus Australian Consumer Law guarantees.",
+      "proposedPriceIncGstAud": 2759,
+      "priceApproved": false,
+      "priceNote": "PROPOSAL ONLY — NOT APPROVED BY MATTHEW. Do not publish until approved."
+    },
+    {
+      "id": "team-laptop-rollout-3pack",
+      "slug": "team-laptop-rollout-3pack",
+      "placeholder": false,
+      "name": "3-seat team laptop rollout (ThinkPad T14 Gen 6, imaged and ready)",
+      "tagline": "Three Lenovo ThinkPad T14 Gen 6 (Core Ultra 5, 32GB RAM, 512GB SSD, 3-year Premier Support), pre-imaged and ready for work.",
+      "audience": "Teams refreshing or onboarding 3 staff who want standardised business notebooks ready out of the box.",
+      "includes": [
+        {
+          "productId": "lenovo-thinkpad-t14-g6-u5",
+          "qty": 3
+        }
+      ],
+      "services": [
+        {
+          "serviceId": "laptop-imaging-3pack",
+          "name": "3-seat business laptop imaging, updates, and handover",
+          "optional": false
+        }
+      ],
+      "notIncluded": [
+        "Per-user third-party software licences.",
+        "Data migration from legacy personal devices.",
+        "Docking stations or monitors (quoted on request)."
+      ],
+      "deliveryMode": "drop_ship",
+      "deliveryText": "Hardware is ordered from authorised Australian distribution once payment clears. Dispatch and installation date are confirmed on your order.",
+      "warrantyText": "Each hardware item carries its full manufacturer warranty plus Australian Consumer Law guarantees.",
+      "proposedPriceIncGstAud": 9569,
+      "priceApproved": false,
+      "priceNote": "PROPOSAL ONLY — NOT APPROVED BY MATTHEW. Do not publish until approved."
+    }
+  ]
+}

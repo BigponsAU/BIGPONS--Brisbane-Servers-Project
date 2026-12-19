@@ -1,0 +1,122 @@
+{
+  "rulesStatus": "PROPOSED_NOT_APPROVED",
+  "tax": {
+    "gstRate": 0.1
+  },
+  "paymentFees": {
+    "cardPercentOfIncGst": 0.0165,
+    "cardFixedAud": 0.3
+  },
+  "rounding": {
+    "endingDigit": 9,
+    "step": 10
+  },
+  "supplierStatus": {
+    "sellableStatuses": ["A"],
+    "reviewStatuses": ["T", "N"]
+  },
+  "stock": {
+    "unlimitedStockValue": 999999999,
+    "lowStockWarningUnits": 3
+  },
+  "bundles": {
+    "hardwareMarkup": 0.06,
+    "minGrossProfitAud": 300,
+    "minNetProfitAud": 0,
+    "deductInternalLabourInGrossProfit": true,
+    "labourRatePerHourExGst": 71,
+    "adAllowanceExGst": 40,
+    "holdLastPublishedPrice": true,
+    "allowAutomaticPriceDecrease": false,
+    "includeCardFeeInPrice": true,
+    "freightAllowanceExGstByBundle": {
+      "office-network-essential": 55,
+      "office-network-better": 80,
+      "office-network-best": 95,
+      "business-nas-backup-pack": 55,
+      "team-laptop-rollout-3pack": 75
+    },
+    "defaultFreightAllowanceExGst": 95,
+    "definitions": {
+      "office-network-essential": {
+        "components": [
+          { "productId": "tplink-tl-sg1218mpe", "qty": 1 },
+          { "productId": "ubiquiti-u7-pro", "qty": 2 },
+          { "productId": "eaton-5s1200au", "qty": 1 }
+        ],
+        "services": [
+          { "serviceId": "network-install-essential", "feeExGst": 490, "labourHours": 3 }
+        ]
+      },
+      "office-network-better": {
+        "components": [
+          { "productId": "ubiquiti-udm-pro", "qty": 1 },
+          { "productId": "ubiquiti-usw-pro-24-poe", "qty": 1 },
+          { "productId": "ubiquiti-u7-pro", "qty": 3 },
+          { "productId": "eaton-5p650iraug2", "qty": 1 },
+          { "productId": "ubiquiti-cybersecure-1y", "qty": 1 }
+        ],
+        "services": [
+          { "serviceId": "network-install-standard", "feeExGst": 690, "labourHours": 4 }
+        ]
+      },
+      "office-network-best": {
+        "components": [
+          { "productId": "ubiquiti-udm-pro", "qty": 1 },
+          { "productId": "ubiquiti-usw-48-poe", "qty": 1 },
+          { "productId": "ubiquiti-u7-pro", "qty": 4 },
+          { "productId": "eaton-5p650iraug2", "qty": 1 },
+          { "productId": "ubiquiti-cybersecure-1y", "qty": 1 }
+        ],
+        "services": [
+          { "serviceId": "network-install-pro", "feeExGst": 990, "labourHours": 6 }
+        ]
+      },
+      "business-nas-backup-pack": {
+        "components": [
+          { "productId": "qnap-ts-464-8tb-bundle", "qty": 1 },
+          { "productId": "eaton-5s1200au", "qty": 1 },
+          { "productId": "wasabi-cloud-vault-1tb", "qty": 1 }
+        ],
+        "services": [
+          { "serviceId": "nas-backup-setup", "feeExGst": 390, "labourHours": 3 }
+        ]
+      },
+      "team-laptop-rollout-3pack": {
+        "components": [
+          { "productId": "lenovo-thinkpad-t14-g6-u5", "qty": 3 }
+        ],
+        "services": [
+          { "serviceId": "laptop-imaging-3pack", "feeExGst": 747, "labourHours": 4.5 }
+        ]
+      }
+    }
+  },
+  "singleItems": {
+    "minNetAfterCardAndFreightAud": 75,
+    "maxPremiumOverLowestStreet": 0.05,
+    "defaultFreightAllowanceExGst": 25,
+    "freightAllowanceExGstByCategory": {
+      "networking": 20,
+      "storage": 25,
+      "business-notebooks": 25,
+      "software-and-licensing": 0
+    },
+    "targetMarkupBands": [
+      { "costExBelow": 500, "markup": 0.18 },
+      { "costExBelow": 1500, "markup": 0.12 },
+      { "costExBelow": 3000, "markup": 0.09 },
+      { "costExBelow": null, "markup": 0.06 }
+    ],
+    "alwaysQuoteOnlyCategories": ["software-and-licensing"],
+    "alwaysQuoteOnlyProductIds": ["wasabi-cloud-vault-1tb"]
+  },
+  "reviewFlags": {
+    "priceChangePercent": 5,
+    "costChangePercent": 5
+  },
+  "refresh": {
+    "feedChunkSize": 250,
+    "scheduledRefreshEnabled": false
+  }
+}

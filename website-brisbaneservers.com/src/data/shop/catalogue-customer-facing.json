@@ -1,0 +1,623 @@
+{
+  "status": "DRAFT_NOT_PUBLISHED_PRICES_NOT_APPROVED",
+  "generatedAtBrisbane": "2026-12-19",
+  "note": "Customer-facing draft catalogue. Zero dealer costs, zero supplier stock codes, zero margins. Every price remains null until Matthew approves.",
+  "categories": [
+    "networking",
+    "storage",
+    "business-notebooks",
+    "software-and-licensing"
+  ],
+  "productCount": 20,
+  "products": [
+    {
+      "id": "ubiquiti-usw-pro-24-poe",
+      "slug": "ubiquiti-usw-pro-24-poe",
+      "placeholder": false,
+      "brand": "Ubiquiti",
+      "mpn": "USW-Pro-24-PoE",
+      "name": "Ubiquiti UniFi Pro 24 PoE managed switch",
+      "category": "networking",
+      "subcategory": "switches",
+      "specSummary": [
+        "24 Gigabit Ethernet ports (16 PoE+ and 8 PoE++), 400W total PoE budget.",
+        "Two 10G SFP+ uplinks for fast backbone or NAS links.",
+        "1U rack-mount managed Layer 3 switch with UniFi Network control.",
+        "Supplied by BIGPONS with Australian warranty."
+      ],
+      "warrantyText": "1-year manufacturer warranty (Australian Consumer Law guarantees also apply).",
+      "deliveryMode": "drop_ship",
+      "freight": "included_metro",
+      "priceStatus": "quote_on_request_until_approved",
+      "priceIncGstCents": null,
+      "images": [
+        {
+          "src": "/images/shop/ubiquiti-usw-pro-24-poe-1.png",
+          "alt": "Ubiquiti UniFi Pro 24 PoE managed switch — view 1",
+          "rightsConfirmed": false
+        },
+        {
+          "src": "/images/shop/ubiquiti-usw-pro-24-poe-2.png",
+          "alt": "Ubiquiti UniFi Pro 24 PoE managed switch — view 2",
+          "rightsConfirmed": false
+        },
+        {
+          "src": "/images/shop/ubiquiti-usw-pro-24-poe-3.png",
+          "alt": "Ubiquiti UniFi Pro 24 PoE managed switch — view 3",
+          "rightsConfirmed": false
+        }
+      ]
+    },
+    {
+      "id": "ubiquiti-usw-48-poe",
+      "slug": "ubiquiti-usw-48-poe",
+      "placeholder": false,
+      "brand": "Ubiquiti",
+      "mpn": "USW-48-PoE",
+      "name": "Ubiquiti UniFi 48 PoE managed switch",
+      "category": "networking",
+      "subcategory": "switches",
+      "specSummary": [
+        "48 Gigabit Ethernet ports (32 PoE+) with 195W total PoE budget.",
+        "Four 1G SFP uplink ports in a quiet fanless 1U rack-mount chassis.",
+        "Managed through UniFi Network for VLANs, guest Wi-Fi, and port monitoring.",
+        "Supplied by BIGPONS for multi-desk offices."
+      ],
+      "warrantyText": "1-year manufacturer warranty (Australian Consumer Law guarantees also apply).",
+      "deliveryMode": "drop_ship",
+      "freight": "included_metro",
+      "priceStatus": "quote_on_request_until_approved",
+      "priceIncGstCents": null,
+      "images": [
+        {
+          "src": "/images/shop/ubiquiti-usw-48-poe-1.png",
+          "alt": "Ubiquiti UniFi 48 PoE managed switch — view 1",
+          "rightsConfirmed": false
+        },
+        {
+          "src": "/images/shop/ubiquiti-usw-48-poe-2.png",
+          "alt": "Ubiquiti UniFi 48 PoE managed switch — view 2",
+          "rightsConfirmed": false
+        },
+        {
+          "src": "/images/shop/ubiquiti-usw-48-poe-3.png",
+          "alt": "Ubiquiti UniFi 48 PoE managed switch — view 3",
+          "rightsConfirmed": false
+        }
+      ]
+    },
+    {
+      "id": "ubiquiti-udm-pro",
+      "slug": "ubiquiti-udm-pro",
+      "placeholder": false,
+      "brand": "Ubiquiti",
+      "mpn": "UDM-Pro",
+      "name": "Ubiquiti UniFi Dream Machine Pro cloud gateway",
+      "category": "networking",
+      "subcategory": "gateways",
+      "specSummary": [
+        "All-in-one 1U rack-mount security gateway and UniFi Network controller.",
+        "Dual-WAN failover with 10G SFP+ WAN/LAN and 8-port Gigabit switch.",
+        "Built-in firewall, VPN, and intrusion prevention for up to 100+ UniFi devices.",
+        "Supplied by BIGPONS."
+      ],
+      "warrantyText": "1-year manufacturer warranty (Australian Consumer Law guarantees also apply).",
+      "deliveryMode": "drop_ship",
+      "freight": "included_metro",
+      "priceStatus": "quote_on_request_until_approved",
+      "priceIncGstCents": null,
+      "images": [
+        {
+          "src": "/images/shop/ubiquiti-udm-pro-1.png",
+          "alt": "Ubiquiti UniFi Dream Machine Pro cloud gateway — view 1",
+          "rightsConfirmed": false
+        },
+        {
+          "src": "/images/shop/ubiquiti-udm-pro-2.png",
+          "alt": "Ubiquiti UniFi Dream Machine Pro cloud gateway — view 2",
+          "rightsConfirmed": false
+        }
+      ]
+    },
+    {
+      "id": "ubiquiti-u7-pro",
+      "slug": "ubiquiti-u7-pro",
+      "placeholder": false,
+      "brand": "Ubiquiti",
+      "mpn": "U7-Pro",
+      "name": "Ubiquiti UniFi U7 Pro Wi-Fi 7 access point",
+      "category": "networking",
+      "subcategory": "access-points",
+      "specSummary": [
+        "Ceiling or wall-mount Wi-Fi 7 (6 GHz) access point with 2.5GbE PoE+ uplink.",
+        "Designed for high-density offices supporting 300+ concurrent client devices.",
+        "Seamless roaming and centralised management through UniFi Network.",
+        "Supplied by BIGPONS."
+      ],
+      "warrantyText": "1-year manufacturer warranty (Australian Consumer Law guarantees also apply).",
+      "deliveryMode": "drop_ship",
+      "freight": "included_metro",
+      "priceStatus": "quote_on_request_until_approved",
+      "priceIncGstCents": null,
+      "images": [
+        {
+          "src": "/images/shop/ubiquiti-u7-pro-1.png",
+          "alt": "Ubiquiti UniFi U7 Pro Wi-Fi 7 access point — view 1",
+          "rightsConfirmed": false
+        },
+        {
+          "src": "/images/shop/ubiquiti-u7-pro-2.png",
+          "alt": "Ubiquiti UniFi U7 Pro Wi-Fi 7 access point — view 2",
+          "rightsConfirmed": false
+        },
+        {
+          "src": "/images/shop/ubiquiti-u7-pro-3.png",
+          "alt": "Ubiquiti UniFi U7 Pro Wi-Fi 7 access point — view 3",
+          "rightsConfirmed": false
+        }
+      ]
+    },
+    {
+      "id": "tplink-sg3452p",
+      "slug": "tplink-sg3452p",
+      "placeholder": false,
+      "brand": "TP-Link",
+      "mpn": "SG3452P",
+      "name": "TP-Link Omada SG3452P 52-port PoE+ managed switch",
+      "category": "networking",
+      "subcategory": "switches",
+      "specSummary": [
+        "48 Gigabit PoE+ ports (384W total PoE budget) plus four Gigabit SFP slots.",
+        "L2+ managed rack-mount switch with Omada SDN cloud or standalone management.",
+        "Built for offices running IP phones, cameras, and wireless access points.",
+        "Backed by TP-Link's 5-year business warranty."
+      ],
+      "warrantyText": "5-year manufacturer warranty (Australian Consumer Law guarantees also apply).",
+      "deliveryMode": "drop_ship",
+      "freight": "included_metro",
+      "priceStatus": "quote_on_request_until_approved",
+      "priceIncGstCents": null,
+      "images": [
+        {
+          "src": "/images/shop/tplink-sg3452p-1.jpg",
+          "alt": "TP-Link Omada SG3452P 52-port PoE+ managed switch — view 1",
+          "rightsConfirmed": false
+        },
+        {
+          "src": "/images/shop/tplink-sg3452p-2.jpg",
+          "alt": "TP-Link Omada SG3452P 52-port PoE+ managed switch — view 2",
+          "rightsConfirmed": false
+        },
+        {
+          "src": "/images/shop/tplink-sg3452p-3.jpg",
+          "alt": "TP-Link Omada SG3452P 52-port PoE+ managed switch — view 3",
+          "rightsConfirmed": false
+        }
+      ]
+    },
+    {
+      "id": "tplink-tl-sg1218mpe",
+      "slug": "tplink-tl-sg1218mpe",
+      "placeholder": false,
+      "brand": "TP-Link",
+      "mpn": "TL-SG1218MPE",
+      "name": "TP-Link TL-SG1218MPE 16-port PoE+ smart switch",
+      "category": "networking",
+      "subcategory": "switches",
+      "specSummary": [
+        "16 Gigabit PoE+ ports (250W total PoE budget) plus two combo SFP uplinks.",
+        "Easy Smart browser-managed metal rack-mount switch for small offices.",
+        "Ideal for powering access points and VoIP phones on a compact budget.",
+        "Backed by TP-Link's 5-year business warranty."
+      ],
+      "warrantyText": "5-year manufacturer warranty (Australian Consumer Law guarantees also apply).",
+      "deliveryMode": "drop_ship",
+      "freight": "included_metro",
+      "priceStatus": "quote_on_request_until_approved",
+      "priceIncGstCents": null,
+      "images": [
+        {
+          "src": "/images/shop/tplink-tl-sg1218mpe-1.jpg",
+          "alt": "TP-Link TL-SG1218MPE 16-port PoE+ smart switch — view 1",
+          "rightsConfirmed": false
+        },
+        {
+          "src": "/images/shop/tplink-tl-sg1218mpe-2.jpg",
+          "alt": "TP-Link TL-SG1218MPE 16-port PoE+ smart switch — view 2",
+          "rightsConfirmed": false
+        },
+        {
+          "src": "/images/shop/tplink-tl-sg1218mpe-3.jpg",
+          "alt": "TP-Link TL-SG1218MPE 16-port PoE+ smart switch — view 3",
+          "rightsConfirmed": false
+        }
+      ]
+    },
+    {
+      "id": "eaton-5s1200au",
+      "slug": "eaton-5s1200au",
+      "placeholder": false,
+      "brand": "Eaton",
+      "mpn": "5S1200AU",
+      "name": "Eaton 5S 1200VA / 750W line-interactive tower UPS",
+      "category": "networking",
+      "subcategory": "power-protection",
+      "specSummary": [
+        "1200VA / 750W battery backup with automatic voltage regulation (AVR).",
+        "Compact tower form factor with Australian outlets and LCD status display.",
+        "Protects switches, routers, and office NAS units against brownouts and outages.",
+        "Supplied by BIGPONS with Australian warranty."
+      ],
+      "warrantyText": "2-year manufacturer warranty (Australian Consumer Law guarantees also apply).",
+      "deliveryMode": "drop_ship",
+      "freight": "quoted",
+      "priceStatus": "quote_on_request_until_approved",
+      "priceIncGstCents": null,
+      "images": []
+    },
+    {
+      "id": "eaton-5p650iraug2",
+      "slug": "eaton-5p650iraug2",
+      "placeholder": false,
+      "brand": "Eaton",
+      "mpn": "5P650iRAUG2",
+      "name": "Eaton 5P 650VA / 520W 1U rack-mount UPS",
+      "category": "networking",
+      "subcategory": "power-protection",
+      "specSummary": [
+        "Pure sine wave 650VA / 520W line-interactive 1U rack-mount UPS with LCD.",
+        "Designed for comms cabinets protecting gateways, switches, and critical loads.",
+        "High-efficiency design with ABM battery management to extend battery life.",
+        "Backed by Eaton's 3-year electronics warranty."
+      ],
+      "warrantyText": "3-year manufacturer warranty on electronics, 2-year on batteries (ACL also applies).",
+      "deliveryMode": "drop_ship",
+      "freight": "quoted",
+      "priceStatus": "quote_on_request_until_approved",
+      "priceIncGstCents": null,
+      "images": []
+    },
+    {
+      "id": "qnap-ts-264-4tb-bundle",
+      "slug": "qnap-ts-264-4tb-bundle",
+      "placeholder": false,
+      "brand": "QNAP",
+      "mpn": "TS-264-4TB-IW",
+      "name": "QNAP TS-264 2-bay business NAS with 4TB IronWolf drive",
+      "category": "storage",
+      "subcategory": "nas",
+      "specSummary": [
+        "2-bay desktop business NAS with quad-core Intel Celeron processor and 8GB RAM.",
+        "Includes 1x 4TB Seagate IronWolf NAS hard drive (room for a second drive for RAID 1).",
+        "Dual 2.5GbE network ports and dual M.2 NVMe cache slots for fast team file shares.",
+        "Supplied by BIGPONS; optional onsite setup and offsite backup available."
+      ],
+      "warrantyText": "2-year NAS warranty and 3-year IronWolf drive warranty (ACL also applies).",
+      "deliveryMode": "drop_ship",
+      "freight": "included_metro",
+      "priceStatus": "quote_on_request_until_approved",
+      "priceIncGstCents": null,
+      "images": [
+        {
+          "src": "/images/shop/qnap-ts-264-1.png",
+          "alt": "QNAP TS-264 2-bay business NAS with 4TB IronWolf drive — view 1",
+          "rightsConfirmed": false
+        }
+      ]
+    },
+    {
+      "id": "qnap-ts-464-8tb-bundle",
+      "slug": "qnap-ts-464-8tb-bundle",
+      "placeholder": false,
+      "brand": "QNAP",
+      "mpn": "TS-464-8TB-IW",
+      "name": "QNAP TS-464 4-bay business NAS with 8TB (2x4TB) IronWolf drives",
+      "category": "storage",
+      "subcategory": "nas",
+      "specSummary": [
+        "4-bay desktop business NAS with quad-core Intel Celeron processor and 8GB RAM.",
+        "Pre-paired with 2x 4TB Seagate IronWolf NAS drives for immediate RAID 1 redundancy.",
+        "Dual 2.5GbE ports, dual M.2 NVMe slots, and two open bays for future expansion.",
+        "Ideal central file share and local backup target for 5 to 30 staff."
+      ],
+      "warrantyText": "2-year NAS warranty and 3-year IronWolf drive warranty (ACL also applies).",
+      "deliveryMode": "drop_ship",
+      "freight": "included_metro",
+      "priceStatus": "quote_on_request_until_approved",
+      "priceIncGstCents": null,
+      "images": [
+        {
+          "src": "/images/shop/qnap-ts-464-1.png",
+          "alt": "QNAP TS-464 4-bay business NAS with 8TB (2x4TB) IronWolf drives — view 1",
+          "rightsConfirmed": false
+        },
+        {
+          "src": "/images/shop/qnap-ts-464-2.jpg",
+          "alt": "QNAP TS-464 4-bay business NAS with 8TB (2x4TB) IronWolf drives — view 2",
+          "rightsConfirmed": false
+        }
+      ]
+    },
+    {
+      "id": "seagate-ironwolf-4tb",
+      "slug": "seagate-ironwolf-4tb",
+      "placeholder": false,
+      "brand": "Seagate",
+      "mpn": "ST4000VN006",
+      "name": "Seagate IronWolf 4TB 3.5-inch SATA NAS hard drive",
+      "category": "storage",
+      "subcategory": "drives",
+      "specSummary": [
+        "4TB CMR NAS-optimised 3.5-inch SATA hard drive built for 24/7 multi-bay operation.",
+        "AgileArray firmware with rotational vibration sensors for reliable RAID arrays.",
+        "Compatible with QNAP and standard multi-bay office NAS enclosures.",
+        "Supplied by BIGPONS."
+      ],
+      "warrantyText": "3-year manufacturer warranty (Australian Consumer Law guarantees also apply).",
+      "deliveryMode": "drop_ship",
+      "freight": "included_metro",
+      "priceStatus": "quote_on_request_until_approved",
+      "priceIncGstCents": null,
+      "images": [
+        {
+          "src": "/images/shop/seagate-ironwolf-4tb-1.png",
+          "alt": "Seagate IronWolf 4TB 3.5-inch SATA NAS hard drive — view 1",
+          "rightsConfirmed": false
+        }
+      ]
+    },
+    {
+      "id": "seagate-ironwolf-8tb",
+      "slug": "seagate-ironwolf-8tb",
+      "placeholder": false,
+      "brand": "Seagate",
+      "mpn": "ST8000VN004",
+      "name": "Seagate IronWolf 8TB 3.5-inch SATA NAS hard drive",
+      "category": "storage",
+      "subcategory": "drives",
+      "specSummary": [
+        "8TB CMR NAS-optimised 3.5-inch SATA hard drive for higher-capacity office arrays.",
+        "Engineered for 24/7 workloads with rotational vibration sensors and health monitoring.",
+        "Ideal for expanding existing 4-bay or 6-bay business NAS storage.",
+        "Supplied by BIGPONS."
+      ],
+      "warrantyText": "3-year manufacturer warranty (Australian Consumer Law guarantees also apply).",
+      "deliveryMode": "drop_ship",
+      "freight": "included_metro",
+      "priceStatus": "quote_on_request_until_approved",
+      "priceIncGstCents": null,
+      "images": [
+        {
+          "src": "/images/shop/seagate-ironwolf-8tb-1.png",
+          "alt": "Seagate IronWolf 8TB 3.5-inch SATA NAS hard drive — view 1",
+          "rightsConfirmed": false
+        }
+      ]
+    },
+    {
+      "id": "lenovo-thinkpad-t14-g6-u7",
+      "slug": "lenovo-thinkpad-t14-g6-u7",
+      "placeholder": false,
+      "brand": "Lenovo",
+      "mpn": "21QG004LAU",
+      "name": "Lenovo ThinkPad T14 Gen 6 14-inch business notebook (Core Ultra 7, 32GB)",
+      "category": "business-notebooks",
+      "subcategory": "14-inch",
+      "specSummary": [
+        "14-inch WUXGA business notebook with Intel Core Ultra 7 258V, 32GB RAM, and 512GB SSD.",
+        "Windows 11 Pro Copilot+ PC built for executives, engineers, and power users.",
+        "Includes 3-year Lenovo Premier Support for rapid business hardware cover.",
+        "Available individually by quote or in imaged team rollout packs."
+      ],
+      "warrantyText": "3-year Lenovo Premier Support warranty (ACL guarantees also apply).",
+      "deliveryMode": "drop_ship",
+      "freight": "included_metro",
+      "priceStatus": "quote_on_request_until_approved",
+      "priceIncGstCents": null,
+      "images": []
+    },
+    {
+      "id": "lenovo-thinkpad-t14-g6-u5",
+      "slug": "lenovo-thinkpad-t14-g6-u5",
+      "placeholder": false,
+      "brand": "Lenovo",
+      "mpn": "21QG004KAU",
+      "name": "Lenovo ThinkPad T14 Gen 6 14-inch business notebook (Core Ultra 5, 32GB)",
+      "category": "business-notebooks",
+      "subcategory": "14-inch",
+      "specSummary": [
+        "14-inch WUXGA business notebook with Intel Core Ultra 5 228V, 32GB RAM, and 512GB SSD.",
+        "Windows 11 Pro Copilot+ PC sized for multi-year staff standardisation.",
+        "Includes 3-year Lenovo Premier Support for peace of mind across the fleet.",
+        "Supplied by BIGPONS; optional pre-delivery imaging and handover available."
+      ],
+      "warrantyText": "3-year Lenovo Premier Support warranty (ACL guarantees also apply).",
+      "deliveryMode": "drop_ship",
+      "freight": "included_metro",
+      "priceStatus": "quote_on_request_until_approved",
+      "priceIncGstCents": null,
+      "images": []
+    },
+    {
+      "id": "hp-elitebook-8-g1i-16",
+      "slug": "hp-elitebook-8-g1i-16",
+      "placeholder": false,
+      "brand": "HP",
+      "mpn": "BQ4G2PT",
+      "name": "HP EliteBook 8 G1i 16-inch AI business notebook (Core Ultra 5, 5G)",
+      "category": "business-notebooks",
+      "subcategory": "16-inch",
+      "specSummary": [
+        "16-inch business notebook with Intel Core Ultra 5 225U, 16GB RAM, and 512GB SSD.",
+        "Built-in 5G mobile broadband, IR camera, and long-life battery for field and hybrid teams.",
+        "Windows 11 Pro with HP enterprise security features and 3-year warranty.",
+        "Supplied by BIGPONS."
+      ],
+      "warrantyText": "3-year manufacturer warranty (Australian Consumer Law guarantees also apply).",
+      "deliveryMode": "drop_ship",
+      "freight": "included_metro",
+      "priceStatus": "quote_on_request_until_approved",
+      "priceIncGstCents": null,
+      "images": [
+        {
+          "src": "/images/shop/hp-elitebook-8-g1i-16-1.png",
+          "alt": "HP EliteBook 8 G1i 16-inch AI business notebook (Core Ultra 5, 5G) — view 1",
+          "rightsConfirmed": false
+        },
+        {
+          "src": "/images/shop/hp-elitebook-8-g1i-16-2.png",
+          "alt": "HP EliteBook 8 G1i 16-inch AI business notebook (Core Ultra 5, 5G) — view 2",
+          "rightsConfirmed": false
+        },
+        {
+          "src": "/images/shop/hp-elitebook-8-g1i-16-3.png",
+          "alt": "HP EliteBook 8 G1i 16-inch AI business notebook (Core Ultra 5, 5G) — view 3",
+          "rightsConfirmed": false
+        }
+      ]
+    },
+    {
+      "id": "hp-probook-4-g2is-14",
+      "slug": "hp-probook-4-g2is-14",
+      "placeholder": false,
+      "brand": "HP",
+      "mpn": "EC7K3PT",
+      "name": "HP ProBook 4 G2iS 14-inch OLED business notebook (Core 5, 16GB)",
+      "category": "business-notebooks",
+      "subcategory": "14-inch",
+      "specSummary": [
+        "14-inch OLED business notebook with Intel Core 5 315, 16GB RAM, and 512GB SSD.",
+        "Windows 11 Pro value-tier business machine for admin, reception, and everyday office roles.",
+        "Lightweight chassis with Wi-Fi and Bluetooth ready for hybrid work.",
+        "Supplied by BIGPONS."
+      ],
+      "warrantyText": "1-year manufacturer warranty (Australian Consumer Law guarantees also apply).",
+      "deliveryMode": "drop_ship",
+      "freight": "included_metro",
+      "priceStatus": "quote_on_request_until_approved",
+      "priceIncGstCents": null,
+      "images": [
+        {
+          "src": "/images/shop/hp-probook-4-g2is-14-1.png",
+          "alt": "HP ProBook 4 G2iS 14-inch OLED business notebook (Core 5, 16GB) — view 1",
+          "rightsConfirmed": false
+        },
+        {
+          "src": "/images/shop/hp-probook-4-g2is-14-2.png",
+          "alt": "HP ProBook 4 G2iS 14-inch OLED business notebook (Core 5, 16GB) — view 2",
+          "rightsConfirmed": false
+        },
+        {
+          "src": "/images/shop/hp-probook-4-g2is-14-3.png",
+          "alt": "HP ProBook 4 G2iS 14-inch OLED business notebook (Core 5, 16GB) — view 3",
+          "rightsConfirmed": false
+        }
+      ]
+    },
+    {
+      "id": "ubiquiti-cybersecure-1y",
+      "slug": "ubiquiti-cybersecure-1y",
+      "placeholder": false,
+      "brand": "Ubiquiti",
+      "mpn": "UI-CYBERSECURE-1Y-D",
+      "name": "Ubiquiti CyberSecure 1-year threat protection subscription",
+      "category": "software-and-licensing",
+      "subcategory": "network-security",
+      "specSummary": [
+        "1-year Proofpoint-powered intrusion prevention signature subscription for UniFi gateways.",
+        "Adds regularly updated enterprise threat rules directly inside UniFi Network.",
+        "Digital licence delivery tied to your UniFi gateway deployment.",
+        "Quoted standalone or bundled with our UniFi office network packs."
+      ],
+      "warrantyText": "Digital subscription governed by Ubiquiti licence terms (12-month term).",
+      "deliveryMode": "drop_ship",
+      "freight": "included_metro",
+      "priceStatus": "quote_on_request_until_approved",
+      "priceIncGstCents": null,
+      "images": []
+    },
+    {
+      "id": "veeam-data-cloud-m365-1y",
+      "slug": "veeam-data-cloud-m365-1y",
+      "placeholder": false,
+      "brand": "Veeam",
+      "mpn": "VDC-M365-EXP-1Y",
+      "name": "Veeam Data Cloud for Microsoft 365 Express (1-year, per user)",
+      "category": "software-and-licensing",
+      "subcategory": "backup-software",
+      "specSummary": [
+        "Cloud-hosted backup for Microsoft 365 Exchange, SharePoint, OneDrive, and Teams.",
+        "1-year subscription per user (minimum 10 users per order).",
+        "Protects business mailboxes and documents against accidental deletion and ransomware.",
+        "Supplied and quoted by BIGPONS."
+      ],
+      "warrantyText": "Digital subscription governed by Veeam licence terms (12-month term).",
+      "deliveryMode": "drop_ship",
+      "freight": "included_metro",
+      "priceStatus": "quote_on_request_until_approved",
+      "priceIncGstCents": null,
+      "images": [
+        {
+          "src": "/images/shop/veeam-brand-banner.png",
+          "alt": "Veeam Data Cloud for Microsoft 365 Express (1-year, per user) — view 1",
+          "rightsConfirmed": false
+        }
+      ]
+    },
+    {
+      "id": "adobe-acrobat-sign-biz-1y",
+      "slug": "adobe-acrobat-sign-biz-1y",
+      "placeholder": false,
+      "brand": "Adobe",
+      "mpn": "65322592CA01A12",
+      "name": "Adobe Acrobat Sign Solutions Business (1-year commercial licence)",
+      "category": "software-and-licensing",
+      "subcategory": "document-workflow",
+      "specSummary": [
+        "Commercial 1-year e-signature and document workflow subscription for Australian businesses.",
+        "Legally binding digital signatures, audit trails, and reusable contract templates.",
+        "Digital licence fulfilment via authorised distribution.",
+        "Quoted for single or multi-seat business teams."
+      ],
+      "warrantyText": "Digital subscription governed by Adobe commercial licence terms (12-month term).",
+      "deliveryMode": "drop_ship",
+      "freight": "included_metro",
+      "priceStatus": "quote_on_request_until_approved",
+      "priceIncGstCents": null,
+      "images": []
+    },
+    {
+      "id": "wasabi-cloud-vault-1tb",
+      "slug": "wasabi-cloud-vault-1tb",
+      "placeholder": false,
+      "brand": "Wasabi",
+      "mpn": "WASABI-VAULT-1TB-12M",
+      "name": "Wasabi offsite cloud backup vault (1TB managed capacity, 12 months)",
+      "category": "software-and-licensing",
+      "subcategory": "cloud-storage",
+      "specSummary": [
+        "1TB of S3-compatible offsite hot cloud storage for NAS and server backups over 12 months.",
+        "Predictable flat-rate annual capacity with no egress or API request surprises.",
+        "Configured with immutable backup buckets to guard against ransomware encryption.",
+        "Delivered by BIGPONS as an authorised Wasabi partner."
+      ],
+      "warrantyText": "12-month managed storage term; service availability per Wasabi SLA.",
+      "deliveryMode": "drop_ship",
+      "freight": "included_metro",
+      "priceStatus": "quote_on_request_until_approved",
+      "priceIncGstCents": null,
+      "images": [
+        {
+          "src": "/images/shop/wasabi-brand-primary.png",
+          "alt": "Wasabi offsite cloud backup vault (1TB managed capacity, 12 months) — view 1",
+          "rightsConfirmed": true
+        },
+        {
+          "src": "/images/shop/wasabi-brand-stacked.png",
+          "alt": "Wasabi offsite cloud backup vault (1TB managed capacity, 12 months) — view 2",
+          "rightsConfirmed": true
+        }
+      ]
+    }
+  ]
+}

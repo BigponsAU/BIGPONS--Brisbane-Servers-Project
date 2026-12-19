@@ -1,39 +1,29 @@
+import bundlesFile from './bundles-customer-facing.json';
 import type { ServiceAddOn } from './types';
 
-/** Clearly fake add-on services. Names start with "Example". */
-export const services: ServiceAddOn[] = [
-  {
-    id: 'example-setup',
-    name: 'Example Setup',
-    scope: [
-      'Unbox the example items named on the quote.',
-      'Connect them on site in Brisbane metro.',
-      'Confirm each item powers on.',
-    ],
-    exclusions: [
-      'Cabling in walls.',
-      'After-hours work.',
-      'Items that are not on the quote.',
-    ],
-    assumptions: [
-      'Fixed price for a defined scope.',
-      'The site has power and a free bench.',
-    ],
-  },
-  {
-    id: 'example-handover',
-    name: 'Example Handover',
-    scope: [
-      'A short walkthrough for the people named on the quote.',
-      'A written list of what was left on site.',
-    ],
-    exclusions: [
-      'Training beyond that walkthrough.',
-      'Ongoing support after the handover day.',
-    ],
-    assumptions: [
-      'Fixed price for a defined scope.',
-      'The walkthrough is on the same day as setup.',
-    ],
-  },
-];
+interface BundlesFile {
+  bundles: Array<{
+    services: Array<{ serviceId: string; name: string; optional: boolean }>;
+    notIncluded: string[];
+  }>;
+}
+
+const source = bundlesFile as BundlesFile;
+const seen = new Set<string>();
+
+/** Service names taken from the customer-facing bundle file. Fees stay in pricing rules. */
+export const services: ServiceAddOn[] = source.bundles.flatMap((bundle) =>
+  bundle.services.flatMap((service) => {
+    if (seen.has(service.serviceId)) return [];
+    seen.add(service.serviceId);
+    return [
+      {
+        id: service.serviceId,
+        name: service.name,
+        scope: [service.name],
+        exclusions: bundle.notIncluded,
+        assumptions: ['Fixed scope, confirmed on the quote.', 'Installation stays on request until an installer is in place.'],
+      },
+    ];
+  }),
+);

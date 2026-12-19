@@ -22,7 +22,7 @@ function validBody(overrides: Record<string, unknown> = {}) {
     postcode: '4000',
     notes: 'Please quote the example switch.',
     consent: true,
-    items: [{ id: 'example-switch', qty: 1, addOnIds: [] }],
+    items: [{ id: 'ubiquiti-u7-pro', qty: 1, addOnIds: [] }],
     sourcePath: '/shop/quote',
     company: '',
     ...overrides,
@@ -47,7 +47,7 @@ describe('quote validation', () => {
     const parsed = validateQuoteRequest(validBody());
     expect(parsed.ok).toBe(true);
     if (parsed.ok && !parsed.spam) {
-      expect(parsed.value.items[0]?.id).toBe('example-switch');
+      expect(parsed.value.items[0]?.id).toBe('ubiquiti-u7-pro');
     }
   });
 
@@ -59,7 +59,7 @@ describe('quote validation', () => {
 
   it('rejects an unknown add-on id', () => {
     const parsed = validateQuoteRequest(
-      validBody({ items: [{ id: 'example-office-starter', qty: 1, addOnIds: ['not-a-service'] }] }),
+      validBody({ items: [{ id: 'office-network-essential', qty: 1, addOnIds: ['not-a-service'] }] }),
     );
     expect(parsed.ok).toBe(false);
     if (!parsed.ok) expect(parsed.code).toBe('UNKNOWN_ADD_ON');
@@ -81,13 +81,13 @@ describe('quote email', () => {
     const combined = `${emails.notify.subject}\n${emails.notify.text}\n${emails.customer.subject}\n${emails.customer.text}`;
     expect(emails.notify.subject.startsWith('Shop quote:')).toBe(true);
     expect(emails.notify.to).toBe(siteMailboxes.connect);
-    expect(emails.customer.text).toContain('Example Metro Switch');
+    expect(emails.customer.text).toContain('Ubiquiti UniFi U7 Pro Wi-Fi 7 access point');
     expect(emails.customer.text).toContain('No payment has been taken.');
     expect(emails.customer.text).toContain('within 2 business days');
     expect(emails.customer.text).toContain('0490 478 864');
     expect(emails.customer.text).not.toContain('No payment is taken here');
     expect(combined).not.toMatch(/\$\d/);
-    expect(combined).not.toContain(products[0]?.supplier.stockCode ?? 'EXAMPLE-STOCK');
+    expect(combined).not.toContain(products[0]?.supplier?.stockCode ?? 'NO-STOCK-CODE');
     expect(combined).not.toMatch(/dealerex|rrpex|stockCode/i);
   });
 

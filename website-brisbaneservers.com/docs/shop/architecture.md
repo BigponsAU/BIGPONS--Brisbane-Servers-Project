@@ -26,7 +26,7 @@ Nothing in this shop places an order with a supplier. A person does that in the 
 
 ## Data
 
-Catalogue rows are checked in under `src/data/shop/`. The public view never includes supplier cost, stock codes, or trade price. `PRICES_APPROVED` in `prices.ts` is false, so every public price is "Quote on request".
+Catalogue rows are checked in under `src/data/shop/`. The public view never includes supplier cost, stock codes, or trade price. `PRICES_APPROVED` in `prices.ts` is false, so every public price is "Quote on request". Proposed bundle prices, including card-fee inclusion, live in `src/lib/shop/preview-prices.ts` and stay labelled as not approved. Ranking order comes from the customer-facing ranked catalogue. A feed refresh can be loaded with `scripts/refresh-shop-catalogue.ts`. Scheduled refresh stays off, including on production.
 
 Policy sentences that the build treats as publication blockers live in `src/data/shop/policies.ts`. Each block has `tbd`. If `PUBLIC_SHOP_LIVE=1` and any block is still `tbd: true`, the build fails. As of 4 December 2026 every block is `tbd: false`.
 

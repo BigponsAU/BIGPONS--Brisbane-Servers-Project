@@ -1,0 +1,379 @@
+{
+  "status": "PROPOSAL_NOT_APPROVED_DO_NOT_PUBLISH",
+  "generatedAtBrisbane": "2026-12-19T13:50:19+10:00",
+  "supplierDataDate": "2026-12-17",
+  "note": "Proposed prices only. Nothing here is approved by Matthew or published. Prices include GST.",
+  "bundles": [
+    {
+      "bundleId": "office-network-essential",
+      "name": "Small-office network pack (Essential, installed)",
+      "availability": "available",
+      "availabilityText": "Available",
+      "saleMode": "buy_now_and_quote",
+      "proposedPriceIncGstAud": 1909,
+      "priceApproved": false,
+      "priceStatus": "proposed_not_approved",
+      "includes": [
+        {
+          "productId": "tplink-tl-sg1218mpe",
+          "qty": 1
+        },
+        {
+          "productId": "ubiquiti-u7-pro",
+          "qty": 2
+        },
+        {
+          "productId": "eaton-5s1200au",
+          "qty": 1
+        }
+      ],
+      "optionalRecurringAddOnIds": [
+        "support-plan-per-user-monthly"
+      ],
+      "reviewRequired": false
+    },
+    {
+      "bundleId": "office-network-better",
+      "name": "Managed office network pack (Better, installed)",
+      "availability": "available",
+      "availabilityText": "Available",
+      "saleMode": "buy_now_and_quote",
+      "proposedPriceIncGstAud": 4809,
+      "priceApproved": false,
+      "priceStatus": "proposed_not_approved",
+      "includes": [
+        {
+          "productId": "ubiquiti-udm-pro",
+          "qty": 1
+        },
+        {
+          "productId": "ubiquiti-usw-pro-24-poe",
+          "qty": 1
+        },
+        {
+          "productId": "ubiquiti-u7-pro",
+          "qty": 3
+        },
+        {
+          "productId": "eaton-5p650iraug2",
+          "qty": 1
+        },
+        {
+          "productId": "ubiquiti-cybersecure-1y",
+          "qty": 1
+        }
+      ],
+      "optionalRecurringAddOnIds": [
+        "support-plan-per-user-monthly",
+        "managed-backup-vault-1tb-annual"
+      ],
+      "reviewRequired": false
+    },
+    {
+      "bundleId": "office-network-best",
+      "name": "High-density office network pack (Best, installed)",
+      "availability": "available",
+      "availabilityText": "Available",
+      "saleMode": "buy_now_and_quote",
+      "proposedPriceIncGstAud": 5289,
+      "priceApproved": false,
+      "priceStatus": "proposed_not_approved",
+      "includes": [
+        {
+          "productId": "ubiquiti-udm-pro",
+          "qty": 1
+        },
+        {
+          "productId": "ubiquiti-usw-48-poe",
+          "qty": 1
+        },
+        {
+          "productId": "ubiquiti-u7-pro",
+          "qty": 4
+        },
+        {
+          "productId": "eaton-5p650iraug2",
+          "qty": 1
+        },
+        {
+          "productId": "ubiquiti-cybersecure-1y",
+          "qty": 1
+        }
+      ],
+      "optionalRecurringAddOnIds": [
+        "support-plan-per-user-monthly",
+        "managed-backup-vault-1tb-annual"
+      ],
+      "reviewRequired": false
+    },
+    {
+      "bundleId": "business-nas-backup-pack",
+      "name": "Office NAS and offsite backup pack (Installed)",
+      "availability": "available",
+      "availabilityText": "Available",
+      "saleMode": "buy_now_and_quote",
+      "proposedPriceIncGstAud": 2759,
+      "priceApproved": false,
+      "priceStatus": "proposed_not_approved",
+      "includes": [
+        {
+          "productId": "qnap-ts-464-8tb-bundle",
+          "qty": 1
+        },
+        {
+          "productId": "eaton-5s1200au",
+          "qty": 1
+        },
+        {
+          "productId": "wasabi-cloud-vault-1tb",
+          "qty": 1
+        }
+      ],
+      "optionalRecurringAddOnIds": [
+        "managed-backup-vault-1tb-annual",
+        "support-plan-per-user-monthly"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "bundleId": "team-laptop-rollout-3pack",
+      "name": "3-seat team laptop rollout (ThinkPad T14 Gen 6, imaged and ready)",
+      "availability": "available",
+      "availabilityText": "Available",
+      "saleMode": "buy_now_and_quote",
+      "proposedPriceIncGstAud": 9569,
+      "priceApproved": false,
+      "priceStatus": "proposed_not_approved",
+      "includes": [
+        {
+          "productId": "lenovo-thinkpad-t14-g6-u5",
+          "qty": 3
+        }
+      ],
+      "optionalRecurringAddOnIds": [
+        "support-plan-per-user-monthly"
+      ],
+      "reviewRequired": false
+    }
+  ],
+  "products": [
+    {
+      "productId": "ubiquiti-usw-pro-24-poe",
+      "name": "Ubiquiti UniFi Pro 24 PoE managed switch",
+      "category": "networking",
+      "availability": "available",
+      "saleMode": "quote_only",
+      "proposedPriceIncGstAud": null,
+      "priceStatus": "quote_on_request",
+      "priceApproved": false
+    },
+    {
+      "productId": "ubiquiti-usw-48-poe",
+      "name": "Ubiquiti UniFi 48 PoE managed switch",
+      "category": "networking",
+      "availability": "available",
+      "saleMode": "quote_only",
+      "proposedPriceIncGstAud": null,
+      "priceStatus": "quote_on_request",
+      "priceApproved": false
+    },
+    {
+      "productId": "ubiquiti-udm-pro",
+      "name": "Ubiquiti UniFi Dream Machine Pro cloud gateway",
+      "category": "networking",
+      "availability": "available",
+      "saleMode": "quote_only",
+      "proposedPriceIncGstAud": null,
+      "priceStatus": "quote_on_request",
+      "priceApproved": false
+    },
+    {
+      "productId": "ubiquiti-u7-pro",
+      "name": "Ubiquiti UniFi U7 Pro Wi-Fi 7 access point",
+      "category": "networking",
+      "availability": "available",
+      "saleMode": "quote_only",
+      "proposedPriceIncGstAud": null,
+      "priceStatus": "quote_on_request",
+      "priceApproved": false
+    },
+    {
+      "productId": "tplink-sg3452p",
+      "name": "TP-Link Omada SG3452P 52-port PoE+ managed switch",
+      "category": "networking",
+      "availability": "available",
+      "saleMode": "quote_only",
+      "proposedPriceIncGstAud": null,
+      "priceStatus": "quote_on_request",
+      "priceApproved": false
+    },
+    {
+      "productId": "tplink-tl-sg1218mpe",
+      "name": "TP-Link TL-SG1218MPE 16-port PoE+ smart switch",
+      "category": "networking",
+      "availability": "available",
+      "saleMode": "quote_only",
+      "proposedPriceIncGstAud": null,
+      "priceStatus": "quote_on_request",
+      "priceApproved": false
+    },
+    {
+      "productId": "eaton-5s1200au",
+      "name": "Eaton 5S 1200VA / 750W line-interactive tower UPS",
+      "category": "networking",
+      "availability": "available",
+      "saleMode": "quote_only",
+      "proposedPriceIncGstAud": null,
+      "priceStatus": "quote_on_request",
+      "priceApproved": false
+    },
+    {
+      "productId": "eaton-5p650iraug2",
+      "name": "Eaton 5P 650VA / 520W 1U rack-mount UPS",
+      "category": "networking",
+      "availability": "available",
+      "saleMode": "quote_only",
+      "proposedPriceIncGstAud": null,
+      "priceStatus": "quote_on_request",
+      "priceApproved": false
+    },
+    {
+      "productId": "qnap-ts-264-4tb-bundle",
+      "name": "QNAP TS-264 2-bay business NAS with 4TB IronWolf drive",
+      "category": "storage",
+      "availability": "available",
+      "saleMode": "quote_only",
+      "proposedPriceIncGstAud": null,
+      "priceStatus": "quote_on_request",
+      "priceApproved": false
+    },
+    {
+      "productId": "qnap-ts-464-8tb-bundle",
+      "name": "QNAP TS-464 4-bay business NAS with 8TB (2x4TB) IronWolf drives",
+      "category": "storage",
+      "availability": "available",
+      "saleMode": "quote_only",
+      "proposedPriceIncGstAud": null,
+      "priceStatus": "quote_on_request",
+      "priceApproved": false
+    },
+    {
+      "productId": "seagate-ironwolf-4tb",
+      "name": "Seagate IronWolf 4TB 3.5-inch SATA NAS hard drive",
+      "category": "storage",
+      "availability": "available",
+      "saleMode": "quote_only",
+      "proposedPriceIncGstAud": null,
+      "priceStatus": "quote_on_request",
+      "priceApproved": false
+    },
+    {
+      "productId": "seagate-ironwolf-8tb",
+      "name": "Seagate IronWolf 8TB 3.5-inch SATA NAS hard drive",
+      "category": "storage",
+      "availability": "available",
+      "saleMode": "quote_only",
+      "proposedPriceIncGstAud": null,
+      "priceStatus": "quote_on_request",
+      "priceApproved": false
+    },
+    {
+      "productId": "lenovo-thinkpad-t14-g6-u7",
+      "name": "Lenovo ThinkPad T14 Gen 6 14-inch business notebook (Core Ultra 7, 32GB)",
+      "category": "business-notebooks",
+      "availability": "available",
+      "saleMode": "quote_only",
+      "proposedPriceIncGstAud": null,
+      "priceStatus": "quote_on_request",
+      "priceApproved": false
+    },
+    {
+      "productId": "lenovo-thinkpad-t14-g6-u5",
+      "name": "Lenovo ThinkPad T14 Gen 6 14-inch business notebook (Core Ultra 5, 32GB)",
+      "category": "business-notebooks",
+      "availability": "available",
+      "saleMode": "quote_only",
+      "proposedPriceIncGstAud": null,
+      "priceStatus": "quote_on_request",
+      "priceApproved": false
+    },
+    {
+      "productId": "hp-elitebook-8-g1i-16",
+      "name": "HP EliteBook 8 G1i 16-inch AI business notebook (Core Ultra 5, 5G)",
+      "category": "business-notebooks",
+      "availability": "available",
+      "saleMode": "quote_only",
+      "proposedPriceIncGstAud": null,
+      "priceStatus": "quote_on_request",
+      "priceApproved": false
+    },
+    {
+      "productId": "hp-probook-4-g2is-14",
+      "name": "HP ProBook 4 G2iS 14-inch OLED business notebook (Core 5, 16GB)",
+      "category": "business-notebooks",
+      "availability": "available",
+      "saleMode": "quote_only",
+      "proposedPriceIncGstAud": null,
+      "priceStatus": "quote_on_request",
+      "priceApproved": false
+    },
+    {
+      "productId": "ubiquiti-cybersecure-1y",
+      "name": "Ubiquiti CyberSecure 1-year threat protection subscription",
+      "category": "software-and-licensing",
+      "availability": "available",
+      "saleMode": "quote_only",
+      "proposedPriceIncGstAud": null,
+      "priceStatus": "quote_on_request",
+      "priceApproved": false
+    },
+    {
+      "productId": "veeam-data-cloud-m365-1y",
+      "name": "Veeam Data Cloud for Microsoft 365 Express (1-year, per user)",
+      "category": "software-and-licensing",
+      "availability": "available",
+      "saleMode": "quote_only",
+      "proposedPriceIncGstAud": null,
+      "priceStatus": "quote_on_request",
+      "priceApproved": false
+    },
+    {
+      "productId": "adobe-acrobat-sign-biz-1y",
+      "name": "Adobe Acrobat Sign Solutions Business (1-year commercial licence)",
+      "category": "software-and-licensing",
+      "availability": "available",
+      "saleMode": "quote_only",
+      "proposedPriceIncGstAud": null,
+      "priceStatus": "quote_on_request",
+      "priceApproved": false
+    },
+    {
+      "productId": "wasabi-cloud-vault-1tb",
+      "name": "Wasabi offsite cloud backup vault (1TB managed capacity, 12 months)",
+      "category": "software-and-licensing",
+      "availability": "available",
+      "saleMode": "quote_only",
+      "proposedPriceIncGstAud": null,
+      "priceStatus": "quote_on_request",
+      "priceApproved": false
+    }
+  ],
+  "optionalRecurringAddOns": [
+    {
+      "addOnId": "managed-backup-vault-1tb-annual",
+      "name": "Managed 1 TB offsite backup vault (12 months, billed in advance)",
+      "billing": "annual_in_advance",
+      "priceIncGst": null,
+      "priceStatus": "draft_unapproved_not_shown",
+      "optional": true
+    },
+    {
+      "addOnId": "support-plan-per-user-monthly",
+      "name": "Monthly IT support plan (per user, 5-user minimum)",
+      "billing": "monthly",
+      "priceIncGst": null,
+      "priceStatus": "draft_unapproved_not_shown",
+      "optional": true
+    }
+  ]
+}

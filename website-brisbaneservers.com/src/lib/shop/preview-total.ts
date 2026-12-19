@@ -1,15 +1,9 @@
 import { gstIncludedCents } from './money';
+import { proposedBundlePrice, PROPOSED_PRICE_NOTE } from './preview-prices';
 
-/**
- * Preview token only. One dollar inc GST per line, and one dollar inc GST
- * for delivery. These are not catalogue prices. PRICES_APPROVED stays false,
- * and prices.ts stays null.
- */
-export const PREVIEW_UNIT_INC_GST_CENTS = 100;
-export const PREVIEW_DELIVERY_INC_GST_CENTS = 100;
+export const PREVIEW_DELIVERY_INC_GST_CENTS = 0;
 
-export const PREVIEW_PRICE_NOTE =
-  'Preview placeholder, not an approved price. Example only, not for sale.';
+export const PREVIEW_PRICE_NOTE = PROPOSED_PRICE_NOTE;
 
 export interface PreviewPricedLine {
   id: string;
@@ -28,20 +22,21 @@ export interface PreviewTotal {
   note: string;
 }
 
-/** One placeholder total. The figure is not an approved price. */
+/** Preview totals use proposed bundle prices. These figures are not approved. */
 export function previewTotalForLines(lines: { id: string; name: string; qty: number }[]): PreviewTotal {
   const priced = lines.map((line) => {
-    const qty = line.qty;
+    const proposed = proposedBundlePrice(line.id);
+    const unit = proposed?.proposedPriceIncGst != null ? Math.round(proposed.proposedPriceIncGst * 100) : 0;
     return {
       id: line.id,
       name: line.name,
-      qty,
-      unitIncGstCents: PREVIEW_UNIT_INC_GST_CENTS,
-      lineIncGstCents: PREVIEW_UNIT_INC_GST_CENTS * qty,
+      qty: line.qty,
+      unitIncGstCents: unit,
+      lineIncGstCents: unit * line.qty,
     };
   });
   const goodsIncGstCents = priced.reduce((sum, line) => sum + line.lineIncGstCents, 0);
-  const deliveryIncGstCents = priced.length > 0 ? PREVIEW_DELIVERY_INC_GST_CENTS : 0;
+  const deliveryIncGstCents = 0;
   const totalIncGstCents = goodsIncGstCents + deliveryIncGstCents;
   return {
     lines: priced,

@@ -1,3 +1,7 @@
+import { bundles } from './bundles';
+import { products } from './products';
+import { services } from './services';
+
 export const PRICES_APPROVED = false;
 
 export interface PriceEntry {
@@ -6,16 +10,14 @@ export interface PriceEntry {
   validDays: 7;
 }
 
+function emptyPrice(): PriceEntry {
+  return { priceIncGstCents: null, approvedOn: null, validDays: 7 };
+}
+
 /** Every figure stays null until a price is approved. */
-export const prices: Record<string, PriceEntry> = {
-  'example-switch': { priceIncGstCents: null, approvedOn: null, validDays: 7 },
-  'example-disk': { priceIncGstCents: null, approvedOn: null, validDays: 7 },
-  'example-notebook': { priceIncGstCents: null, approvedOn: null, validDays: 7 },
-  'example-mailbox': { priceIncGstCents: null, approvedOn: null, validDays: 7 },
-  'example-office-starter': { priceIncGstCents: null, approvedOn: null, validDays: 7 },
-  'example-setup': { priceIncGstCents: null, approvedOn: null, validDays: 7 },
-  'example-handover': { priceIncGstCents: null, approvedOn: null, validDays: 7 },
-};
+export const prices: Record<string, PriceEntry> = Object.fromEntries(
+  [...products, ...bundles, ...services].map((item) => [item.id, emptyPrice()]),
+);
 
 /**
  * Public price text. A number is shown only after approval, a non-null figure,

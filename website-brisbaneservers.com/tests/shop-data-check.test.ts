@@ -69,7 +69,7 @@ describe('live placeholder pages', () => {
   it('flags a live page that names a placeholder', () => {
     const issues = checkLivePlaceholderRefs(
       [{ path: 'src/pages/shop/example.astro', source: 'export const live = true;\nexample-switch' }],
-      products,
+      [{ ...products[0]!, id: 'example-switch', slug: 'example-switch', placeholder: true }],
       bundles,
     );
     expect(issues.some((issue) => issue.code === 'LIVE_PLACEHOLDER')).toBe(true);
@@ -117,7 +117,7 @@ describe('checked-in shop catalogue', () => {
 
   it('keeps supplier fields off the public catalogue', () => {
     const serialized = JSON.stringify(listPublicItems());
-    expect(serialized).not.toMatch(/stockCode|dealerex|rrpex|dicker|wasabi|microsoft_direct/i);
+    expect(serialized).not.toMatch(/stockCode|dealerex|rrpex|costExGst|supplierStockCode|microsoft_direct/i);
   });
 
   it('lists only the shop home and category pages for the sitemap', () => {

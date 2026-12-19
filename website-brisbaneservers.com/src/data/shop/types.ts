@@ -28,7 +28,8 @@ export interface Product {
   specSummary: string[];
   warrantyText: string;
   deliveryMode: DeliveryMode;
-  supplier: ProductSupplier;
+  /** Optional. Customer-facing catalogue rows omit supplier stock codes. */
+  supplier?: ProductSupplier;
   freight: 'included_metro' | 'quoted';
   images?: ProductImage[];
 }

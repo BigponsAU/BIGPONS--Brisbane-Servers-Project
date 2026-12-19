@@ -7,6 +7,7 @@ import { preOrderItemBanner } from './policies';
 import { products } from './products';
 import { services } from './services';
 import type { Bundle, DeliveryMode, Product, ServiceAddOn } from './types';
+import { isHiddenFromShop } from '../../lib/shop/preview-prices';
 
 export type ShopItemKind = 'product' | 'bundle';
 
@@ -138,7 +139,7 @@ function bundleView(bundle: Bundle): PublicShopItem {
 }
 
 export function listPublicItems(): PublicShopItem[] {
-  return [...products.map(productView), ...bundles.map(bundleView)];
+  return [...products.map(productView), ...bundles.map(bundleView)].filter((item) => !isHiddenFromShop(item.id));
 }
 
 export function getPublicItemBySlug(slug: string): PublicShopItem | undefined {
@@ -154,7 +155,9 @@ export function listPublicAddOns(): PublicAddOn[] {
 }
 
 export function productsInCategory(slug: string): PublicShopItem[] {
-  return products.filter((product) => product.category === slug).map(productView);
+  return products
+    .filter((product) => product.category === slug && !isHiddenFromShop(product.id))
+    .map(productView);
 }
 
 /** Sitemap entries: the shop home and category pages only. */

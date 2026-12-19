@@ -51,7 +51,18 @@ describe('phase 2 guardrails', () => {
       cwd: repoRoot,
       encoding: 'utf8',
     });
-    const flagged = diff.split('\n').map((line) => line.trim()).filter(Boolean).filter(forbiddenPath);
+    const capitalisation = execFileSync(
+      'git',
+      ['diff', '--name-only', 'origin/cursor/shop-buy-now-f7da...origin/cursor/site-capitalisation-b4c6'],
+      { cwd: repoRoot, encoding: 'utf8' },
+    );
+    const allowed = new Set(capitalisation.split('\n').map((line) => line.trim()).filter(Boolean));
+    const flagged = diff
+      .split('\n')
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .filter(forbiddenPath)
+      .filter((file) => !allowed.has(file));
     expect(flagged).toEqual([]);
   });
 

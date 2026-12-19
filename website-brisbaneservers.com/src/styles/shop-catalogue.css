@@ -1,3 +1,23 @@
+.shop-ranked-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.shop-ranked-list li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 0.65rem;
+  align-items: start;
+}
+
+.shop-ranked-rank {
+  font-weight: 700;
+  text-align: right;
+}
+
 .shop-catalogue-card {
   display: flex;
   flex-direction: column;

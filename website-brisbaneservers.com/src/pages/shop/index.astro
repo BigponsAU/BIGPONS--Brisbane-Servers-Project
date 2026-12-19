@@ -13,12 +13,13 @@ import ShopSection from '../../components/shop/ShopSection.astro';
 import ShopShell from '../../components/shop/ShopShell.astro';
 import { sitePath } from '../../lib/site-path';
 import { categories } from '../../data/shop/categories';
-import { bundles } from '../../data/shop/bundles';
+import { listPublicItems } from '../../data/shop/catalogue';
 import { isShopBuyPreview } from '../../lib/shop/flags';
 import { previewItem } from '../../lib/shop/preview-catalogue';
 
 const currentPath = '/shop';
 const preview = isShopBuyPreview();
+const bundles = listPublicItems().filter((item) => item.kind === 'bundle');
 ---
 
 <ShopShell
@@ -44,14 +45,14 @@ const preview = isShopBuyPreview();
       id="shop-categories"
       eyebrow="Catalogue"
       title="Categories"
-      byline="These rows are examples. They are not for sale. Request a quote and we confirm one total price including GST and delivery."
+      byline="Preview catalogue. Prices are proposed and not approved. Nothing here is for sale."
     >
       <CardGrid columns={2}>
         {categories.map((category) => (
           <div class="shop-card-hover">
             <Card
               title={category.name}
-              description={`EXAMPLE - not for sale. ${category.sentence}`}
+              description={category.sentence}
               href={`/shop/category/${category.slug}`}
               actionLabel="View details"
             />
@@ -64,7 +65,7 @@ const preview = isShopBuyPreview();
       variant="primary-light"
       eyebrow="Bundles"
       title="Fixed-price bundles"
-      byline="A bundle is one quote for a set of example items and a defined scope of work."
+      byline="A bundle is one proposed price for the named items and a defined scope of work. Prices are not approved."
     >
       <CardGrid columns={2}>
         {bundles.map((bundle) => (
@@ -72,7 +73,7 @@ const preview = isShopBuyPreview();
             <div class="shop-catalogue-card">
               <Card
                 title={bundle.name}
-                description={`EXAMPLE - not for sale. ${bundle.tagline}`}
+                description={bundle.summary}
                 href={`/shop/${bundle.slug}`}
                 actionLabel="View details"
               />

@@ -109,3 +109,10 @@ website-brisbaneservers.com/tmp-worker-bundle/
 
 # Local visual archive
 _visual-archive/
+
+# Supplier feeds and private pricing dumps (never publish)
+website-brisbaneservers.com/private-feeds/
+**/*datafeed*.csv
+**/*datafeed*.zip
+**/*PRIVATE*
+

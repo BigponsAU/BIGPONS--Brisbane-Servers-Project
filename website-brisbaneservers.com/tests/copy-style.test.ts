@@ -47,7 +47,9 @@ describe('formatHeadingCopy', () => {
   });
 
   it('keeps catalogue product names and is idempotent', () => {
-    expect(formatHeadingCopy('Example Metro Switch')).toBe('Example Metro Switch');
+    expect(formatHeadingCopy('Ubiquiti UniFi U7 Pro Wi-Fi 7 access point')).toBe(
+      'Ubiquiti UniFi U7 Pro Wi-Fi 7 access point',
+    );
     expect(formatHeadingCopy('Fixed-Price Bundles')).toBe('Fixed-price bundles');
     expect(formatHeadingCopy('How Ordering Works')).toBe('How ordering works');
     expect(formatHeadingCopy('AI Boost')).toBe('AI Boost');
@@ -56,7 +58,7 @@ describe('formatHeadingCopy', () => {
       'Access to truth in technology',
       'Hardware and software, quoted',
       'Professional services: decisions grounded in sector context',
-      'Example Office Starter',
+      'Small-office network pack (Essential, installed)',
       'Brisbane 2032 and the network the city must build',
     ];
     for (const sample of samples) {

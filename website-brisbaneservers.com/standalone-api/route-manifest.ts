@@ -4,6 +4,7 @@ export const standaloneApiRoutes: RouteDefinition[] = [
   { path: '/api/health', loadModule: () => import('../src/pages/_api/health') },
   { path: '/api/contact/inquiry', loadModule: () => import('../src/pages/_api/contact/inquiry') },
   { path: '/api/shop/quote-request', loadModule: () => import('../src/pages/_api/shop/quote-request') },
+  { path: '/api/shop/catalogue-refresh', loadModule: () => import('../src/pages/_api/shop/catalogue-refresh') },
   { path: '/api/shop/orders', loadModule: () => import('../src/pages/_api/shop/orders') },
   { path: '/api/shop/orders/:ref', loadModule: () => import('../src/pages/_api/shop/orders/[ref]') },
   { path: '/api/shop/order-lookup', loadModule: () => import('../src/pages/_api/shop/order-lookup') },

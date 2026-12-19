@@ -74,7 +74,7 @@ describe('price flags', () => {
     expect(QUOTE_ENABLED).toBe(false);
     expect(CHECKOUT_ENABLED).toBe(false);
     expect(ORDER_TRACKING_ENABLED).toBe(false);
-    const live = priceOrder([{ id: 'example-mailbox', qty: 1 }]);
+    const live = priceOrder([{ id: 'ubiquiti-cybersecure-1y', qty: 1 }]);
     expect(live.ok).toBe(false);
     if (!live.ok) expect(live.code).toBe('PRICES_NOT_APPROVED');
     expect(getPriceCatalog().pricesApproved).toBe(false);

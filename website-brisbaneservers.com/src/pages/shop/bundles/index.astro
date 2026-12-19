@@ -47,14 +47,14 @@ const preview = isShopBuyPreview();
       id="shop-bundle-list"
       eyebrow="Bundles"
       title="Bundles"
-      byline="These rows are examples. They are not for sale."
+      byline="Proposed bundle prices for review. They are not approved and nothing is for sale."
     >
       <CardGrid columns={2}>
         {bundles.map((bundle) => (
           <div class="shop-catalogue-card">
             <Card
               title={bundle.name}
-              description={`EXAMPLE - not for sale. ${bundle.summary}`}
+              description={bundle.summary}
               href={`/shop/${bundle.slug}`}
               actionLabel="View details"
             />

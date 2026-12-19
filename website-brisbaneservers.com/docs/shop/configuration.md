@@ -20,7 +20,9 @@ After a secret change, redeploy the worker. After a `PUBLIC_` change, rebuild Pa
 
 `QUOTE_ENABLED`, `CHECKOUT_ENABLED`, and `ORDER_TRACKING_ENABLED` in `src/data/shop/shop-config.ts` are also constants. They stay false. Use the `PUBLIC_` variables above.
 
-`PUBLIC_SHOP_BUY_PREVIEW` is not checkout. Placeholder figures live in `src/lib/shop/preview-total.ts`. They are not written into `prices.ts`. `PRICES_APPROVED` stays false. A Pages build with `CF_PAGES=1` and `CF_PAGES_BRANCH` other than `main` or `master` shows the same review. `PUBLIC_SHOP_LIVE=1` keeps the review off. The review does not call Stripe or PayID, does not send email, and does not place a supplier order.
+`PUBLIC_SHOP_BUY_PREVIEW` is not checkout. Preview bundle figures come from the proposed pricing engine and stay labelled as not approved. They are not written into `prices.ts`. `PRICES_APPROVED` stays false. A Pages build with `CF_PAGES=1` and `CF_PAGES_BRANCH` other than `main` or `master` shows the same review. `PUBLIC_SHOP_LIVE=1` keeps the review off. The review does not call Stripe or PayID, does not send email, and does not place a supplier order.
+
+`SHOP_CATALOGUE_REFRESH_ENABLED` stays unset. The refresh route is closed unless that name is `1`, and it stays closed on `main`. Scheduled refresh is not enabled.
 
 ## Payments
 
