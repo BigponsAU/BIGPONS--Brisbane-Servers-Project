@@ -27,7 +27,10 @@ export function formatEyebrowCopy(text: string): string {
  */
 export function formatHeadingCopy(text: string): string {
   if (!text?.trim()) return text;
-  return text.replace(/[A-Za-z0-9]+(?:['’][A-Za-z]+)?/g, (word) => {
+  // Astro 7 can pass attribute text with a literal "&amp;" instead of "&".
+  // Decode it before title case so the "a" in "amp" is not capitalized.
+  const source = text.replace(/&amp;/g, '&');
+  return source.replace(/[A-Za-z0-9]+(?:['’][A-Za-z]+)?/g, (word) => {
     if (/^[A-Z0-9]{2,}$/.test(word)) return word;
     return word.charAt(0).toUpperCase() + word.slice(1);
   });
