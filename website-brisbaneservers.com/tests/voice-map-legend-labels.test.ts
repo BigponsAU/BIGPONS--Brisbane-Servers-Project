@@ -14,7 +14,7 @@ describe('voice map industryLabel', () => {
     ).toBe('Retail');
   });
 
-  it('title-cases unknown slugs', () => {
-    expect(industryLabel('custom-vertical')).toBe('Custom Vertical');
+  it('sentence-cases unknown slugs', () => {
+    expect(industryLabel('custom-vertical')).toBe('Custom vertical');
   });
 });

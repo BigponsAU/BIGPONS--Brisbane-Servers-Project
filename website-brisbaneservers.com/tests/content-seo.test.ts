@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { caseStudies } from '../src/data/case-studies';
 import { industries } from '../src/data/industries';
 import { topicGuidePageTitle, topicGuideSeo } from '../src/lib/content-seo';
+import { formatHeadingCopy } from '../src/lib/copy-style';
 import {
   buildStaticSitemapEntries,
   getCaseStudyPaths,
@@ -20,7 +21,8 @@ describe('content-seo helpers', () => {
     expect(seo.breadcrumbs).toHaveLength(4);
     expect(seo.structuredData.some((node) => node['@type'] === 'TechArticle')).toBe(true);
     expect(seo.structuredData.some((node) => node['@type'] === 'BreadcrumbList')).toBe(true);
-    expect(topicGuidePageTitle(topic, industry)).toContain(topic.name);
+    expect(topicGuidePageTitle(topic, industry)).toContain(formatHeadingCopy(topic.name));
+    expect(seo.breadcrumbs.map((item) => item.label)).toContain(formatHeadingCopy(industry.name));
   });
 });
 

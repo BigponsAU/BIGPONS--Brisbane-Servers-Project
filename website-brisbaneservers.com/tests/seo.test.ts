@@ -22,7 +22,7 @@ describe('formatPageTitle', () => {
 
   it('normalizes home legacy title', () => {
     expect(formatPageTitle('Brisbane Servers - Elite Technology Solutions')).toBe(
-      'Elite Technology Solutions | Brisbane Servers',
+      'Elite technology solutions | Brisbane Servers',
     );
   });
 });

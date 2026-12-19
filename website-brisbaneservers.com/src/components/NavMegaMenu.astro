@@ -1,5 +1,6 @@
 ---
 import { sitePath } from '../lib/site-path';
+import { formatHeadingCopy } from '../lib/copy-style';
 import { navHrefIsActive, type NavGroup } from '../data/navigation';
 
 interface Props {
@@ -22,7 +23,7 @@ const { groups, menuId, toggleId, currentPath } = Astro.props;
     {
       groups.map((group) => (
         <div class="nav-mega__column">
-          <p class="nav-mega__heading">{group.title}</p>
+          <p class="nav-mega__heading">{formatHeadingCopy(group.title)}</p>
           <ul class="nav-mega__list">
             {group.items.map((child) => (
               <li>
@@ -31,7 +32,7 @@ const { groups, menuId, toggleId, currentPath } = Astro.props;
                   class:list={['nav-mega__link', navHrefIsActive(child.href, currentPath, child.match) && 'active']}
                   role="menuitem"
                 >
-                  {child.label}
+                  {formatHeadingCopy(child.label)}
                 </a>
               </li>
             ))}

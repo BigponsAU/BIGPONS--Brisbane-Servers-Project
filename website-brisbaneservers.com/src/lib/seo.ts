@@ -1,6 +1,7 @@
 /**
  * SEO helpers — titles, canonical URLs, and JSON-LD graph nodes.
  */
+import { formatHeadingCopy } from './copy-style';
 
 export const SEO_BRAND = 'Brisbane Servers';
 export const SEO_TITLE_SUFFIX = ` | ${SEO_BRAND}`;
@@ -11,33 +12,31 @@ export type BreadcrumbItem = {
   href?: string;
 };
 
-/** Normalize page titles to `{Page} | Brisbane Servers`. */
+function titledPage(pagePart: string): string {
+  const cased = formatHeadingCopy(pagePart.trim());
+  if (!cased || cased === SEO_BRAND) return SEO_BRAND;
+  return `${cased}${SEO_TITLE_SUFFIX}`;
+}
+
+/** Normalize page titles to sentence case `{Page} | Brisbane Servers`. */
 export function formatPageTitle(pageTitle: string): string {
   const trimmed = pageTitle.trim();
-  if (!trimmed) return SEO_BRAND;
-
-  if (trimmed.endsWith(SEO_TITLE_SUFFIX)) {
-    return trimmed;
-  }
+  if (!trimmed || trimmed === SEO_BRAND) return SEO_BRAND;
 
   const legacySuffix = ` - ${SEO_BRAND}`;
-  if (trimmed.endsWith(legacySuffix)) {
-    return `${trimmed.slice(0, -legacySuffix.length)}${SEO_TITLE_SUFFIX}`;
+  if (trimmed.endsWith(SEO_TITLE_SUFFIX)) {
+    return titledPage(trimmed.slice(0, -SEO_TITLE_SUFFIX.length));
   }
 
-  if (trimmed === `${SEO_BRAND} - Elite Technology Solutions`) {
-    return `Elite Technology Solutions${SEO_TITLE_SUFFIX}`;
+  if (trimmed.endsWith(legacySuffix)) {
+    return titledPage(trimmed.slice(0, -legacySuffix.length));
   }
 
   if (trimmed.startsWith(`${SEO_BRAND} - `)) {
-    return `${trimmed.slice(`${SEO_BRAND} - `.length)}${SEO_TITLE_SUFFIX}`;
+    return titledPage(trimmed.slice(`${SEO_BRAND} - `.length));
   }
 
-  if (trimmed === SEO_BRAND) {
-    return SEO_BRAND;
-  }
-
-  return `${trimmed}${SEO_TITLE_SUFFIX}`;
+  return titledPage(trimmed);
 }
 
 /** Build an absolute canonical URL, respecting Astro `base` when pathname omits it. */
@@ -91,7 +90,7 @@ export function buildBreadcrumbListJsonLd(
       const entry: Record<string, unknown> = {
         '@type': 'ListItem',
         position: index + 1,
-        name: item.label,
+        name: formatHeadingCopy(item.label),
       };
       if (item.href) {
         entry.item = buildCanonicalUrl(item.href, siteOrigin, baseUrl);

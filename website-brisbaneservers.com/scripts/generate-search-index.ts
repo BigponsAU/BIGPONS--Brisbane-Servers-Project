@@ -8,6 +8,7 @@ import { fileURLToPath } from 'url';
 import { caseStudies } from '../src/data/case-studies';
 import { industries } from '../src/data/industries';
 import { isIndexableResource } from '../src/lib/content-registry';
+import { formatHeadingCopy } from '../src/lib/copy-style';
 import type { Resource } from '../src/lib/resource-types';
 import { isPublicResource } from '../src/lib/resource-types';
 import { normalizeTopicSlug } from '../src/lib/resource-slug';
@@ -49,7 +50,7 @@ export function buildSearchIndexItems(resources: Resource[]): SearchIndexItem[] 
     const topicSlugs = industry.topics.map((t) => t.slug);
     items.push({
       id: `${industry.slug}-index`,
-      title: `${industry.name} Resources`,
+      title: formatHeadingCopy(`${industry.name} resources`),
       description: industry.description,
       url: `resources/${industry.slug}/index.html`,
       industry: industry.slug,
@@ -60,7 +61,7 @@ export function buildSearchIndexItems(resources: Resource[]): SearchIndexItem[] 
     for (const topic of industry.topics) {
       items.push({
         id: `${industry.slug}-${topic.slug}`,
-        title: topic.name,
+        title: formatHeadingCopy(topic.name),
         description: topic.description,
         url: `resources/${industry.slug}/${topic.slug}/index.html`,
         industry: industry.slug,
@@ -73,7 +74,7 @@ export function buildSearchIndexItems(resources: Resource[]): SearchIndexItem[] 
   for (const study of caseStudies) {
     items.push({
       id: `case-${study.slug}`,
-      title: study.pageTitle,
+      title: formatHeadingCopy(study.pageTitle),
       description: study.metaDescription,
       url: `case-studies/${study.slug}/index.html`,
       keywords: [study.pageTitle, study.industryFilter, study.slug]
@@ -86,7 +87,7 @@ export function buildSearchIndexItems(resources: Resource[]): SearchIndexItem[] 
     const topicSlug = normalizeTopicSlug(resource.topic);
     items.push({
       id: resource.id,
-      title: resource.title,
+      title: formatHeadingCopy(resource.title),
       description: resource.description,
       url: `resources/item/${resource.id}/index.html`,
       industry: resource.industry,

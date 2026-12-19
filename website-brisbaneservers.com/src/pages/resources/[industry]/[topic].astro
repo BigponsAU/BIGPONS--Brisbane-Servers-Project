@@ -9,6 +9,7 @@ import Breadcrumbs from '~/components/Breadcrumbs.astro';
 import { getIndustryBySlug, getTopicBySlug, industries } from '~/data/industries';
 import { getTopicGuide, isSubstantiveApiResource } from '~/data/topic-guides';
 import { topicHeroTitle, topicHeroSubtitle, topicOpportunityCards } from '~/data/resource-hub-copy';
+import { formatHeadingCopy } from '~/lib/copy-style';
 import { valueProposition } from '~/data/value-proposition';
 import { resolvePublicApiUrl } from '~/lib/api-config';
 import { topicGuidePageTitle, topicGuideSeo } from '~/lib/content-seo';
@@ -134,7 +135,7 @@ const { structuredData, breadcrumbs: breadcrumbItems } = topicGuideSeo(
       <div class="container container--guide-wide">
         <nav class="guide-page-tail__nav" aria-label="Guide navigation">
           <a href={industryHubHref} class="guide-page-tail__nav-link guide-page-tail__nav-link--back">
-            ← {industry.name} hub
+            ← {formatHeadingCopy(industry.name)} hub
           </a>
           <span class="guide-page-tail__nav-sep" aria-hidden="true">·</span>
           <a href={sitePath('/resources')} class="guide-page-tail__nav-link">
@@ -170,14 +171,14 @@ const { structuredData, breadcrumbs: breadcrumbItems } = topicGuideSeo(
                 <div class="form-grid">
                   <label>
                     <span>Title (optional)</span>
-                    <input type="text" name="title" placeholder={`Your angle on ${topic.name}`} />
+                    <input type="text" name="title" placeholder={formatHeadingCopy(`Your angle on ${topic.name}`)} />
                   </label>
                   <label class="full-width">
                     <span>Your experience or insights</span>
                     <textarea
                       name="content"
                       rows="5"
-                      placeholder={`Practical details on ${topic.name} in ${industry.name} — constraints, costs, outcomes.`}
+                      placeholder={formatHeadingCopy(`Practical details on ${topic.name} in ${industry.name} — constraints, costs, outcomes.`)}
                       required></textarea>
                   </label>
                 </div>

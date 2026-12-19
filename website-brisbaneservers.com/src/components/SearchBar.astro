@@ -3,6 +3,7 @@ import { industries } from '../data/industries';
 import { valueProposition } from '../data/value-proposition';
 import { getPublicApiBaseUrl } from '../lib/api-config';
 import MarketingCapabilityRow from './marketing/MarketingCapabilityRow.astro';
+import { formatHeadingCopy } from '../lib/copy-style';
 import { sitePath } from '../lib/site-path';
 
 const { searchLabel, searchPlaceholder } = valueProposition.resources;
@@ -73,7 +74,7 @@ const inputId = 'site-search-input';
         href={sitePath(`/resources/${industry.slug}/`)}
         class="search-browse-chip"
       >
-        <span>{industry.name}</span>
+        <span>{formatHeadingCopy(industry.name)}</span>
         <svg class="search-browse-chip__arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M5 12h14"></path>
           <path d="M13 6l6 6-6 6"></path>

@@ -207,7 +207,7 @@ const { structuredData, breadcrumbs: breadcrumbItems } = resourcesHubSeo(
               industry={industry.slug}
             >
               <a href={`/resources/${industry.slug}`} class="btn btn-secondary" style="margin-top: var(--space-lg);">
-                Explore {industry.name}
+                Explore {formatHeadingCopy(industry.name)}
               </a>
               
               {industry.topics.length > 0 && (

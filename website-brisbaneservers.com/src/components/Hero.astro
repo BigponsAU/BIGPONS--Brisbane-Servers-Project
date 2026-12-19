@@ -1,5 +1,6 @@
 ---
 import { sitePath } from '../lib/site-path';
+import { formatHeadingCopy } from '../lib/copy-style';
 import SierpinskiSatellite from './SierpinskiSatellite.astro';
 
 /**
@@ -41,6 +42,11 @@ const {
   scrollLabel = 'Continue to contact',
 } = Astro.props;
 
+const heroTitle = formatHeadingCopy(title || 'Welcome');
+const heroEyebrow = eyebrow ? formatHeadingCopy(eyebrow) : undefined;
+const heroCtaText = ctaText ? formatHeadingCopy(ctaText) : undefined;
+const heroSecondaryCtaText = secondaryCtaText ? formatHeadingCopy(secondaryCtaText) : undefined;
+const heroScrollLabel = formatHeadingCopy(scrollLabel);
 const scrollHref = scrollTargetId.startsWith('#') ? scrollTargetId : `#${scrollTargetId}`;
 const resolvedCtaHref = ctaHref && !ctaHref.startsWith('#') ? sitePath(ctaHref) : ctaHref;
 const resolvedSecondaryCtaHref =
@@ -56,13 +62,13 @@ const resolvedSecondaryCtaHref =
   <div class="hero-inner">
     <div class="hero-text-wrapper">
       <div class="hero-text-content">
-        {eyebrow && (
+        {heroEyebrow && (
           <p class="hero-eyebrow">
-            {eyebrow}
+            {heroEyebrow}
           </p>
         )}
         <h1 class="hero-title">
-          {title || 'Welcome'}
+          {heroTitle}
         </h1>
         {subtitle && (
           <p class="hero-subtitle">
@@ -71,14 +77,14 @@ const resolvedSecondaryCtaHref =
         )}
         {(ctaText && ctaHref) || (secondaryCtaText && secondaryCtaHref) ? (
           <div class="hero-cta">
-            {ctaText && resolvedCtaHref && (
+            {heroCtaText && resolvedCtaHref && (
               <a href={resolvedCtaHref} class="btn btn-primary">
-                {ctaText}
+                {heroCtaText}
               </a>
             )}
-            {secondaryCtaText && resolvedSecondaryCtaHref && (
+            {heroSecondaryCtaText && resolvedSecondaryCtaHref && (
               <a href={resolvedSecondaryCtaHref} class="btn btn-secondary">
-                {secondaryCtaText}
+                {heroSecondaryCtaText}
               </a>
             )}
           </div>
@@ -94,9 +100,9 @@ const resolvedSecondaryCtaHref =
         <a
           href={scrollHref}
           class="hero-scroll-cta"
-          aria-label={`${scrollLabel} — jump to section below`}
+          aria-label={`${heroScrollLabel} — jump to section below`}
         >
-          <span class="hero-scroll-cta__text">{scrollLabel}</span>
+          <span class="hero-scroll-cta__text">{heroScrollLabel}</span>
           <svg class="hero-scroll-cta__chevron" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
             <path
               fill="currentColor"

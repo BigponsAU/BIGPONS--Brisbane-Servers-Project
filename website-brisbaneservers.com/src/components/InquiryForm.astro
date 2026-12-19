@@ -1,4 +1,5 @@
 ---
+import { formatHeadingCopy } from '../lib/copy-style';
 import SemanticText from './SemanticText.astro';
 import InquiryAside from './InquiryAside.astro';
 import FeatureGlyph from './marketing/FeatureGlyph.astro';
@@ -30,6 +31,17 @@ const {
 const { inquiry } = valueProposition;
 const hasCustomAside = Astro.slots.has('aside-start') || Astro.slots.has('aside-end');
 const hasFlanks = showAside || hasCustomAside;
+const industryOptions = [
+  'Professional Services',
+  'Retail & E-commerce',
+  'Healthcare',
+  'Hospitality',
+  'Construction & Trades',
+  'Finance & Accounting',
+  'Manufacturing',
+  'Other',
+].map((name) => formatHeadingCopy(name));
+const industryValue = defaultIndustry ? formatHeadingCopy(defaultIndustry) : '';
 ---
 
 <section class:list={['inquiry-section', hasFlanks && 'inquiry-section--flanked']} id={id}>
@@ -104,7 +116,7 @@ const hasFlanks = showAside || hasCustomAside;
                     type="text"
                     id="industry"
                     name="industry"
-                    value={defaultIndustry}
+                    value={industryValue}
                     readonly
                     class="form-input--readonly"
                     aria-readonly="true"
@@ -112,14 +124,9 @@ const hasFlanks = showAside || hasCustomAside;
                 ) : (
                   <select id="industry" name="industry" aria-describedby="industry-hint">
                     <option value="">{inquiry.industryPlaceholder}</option>
-                    <option value="Professional Services">Professional Services</option>
-                    <option value="Retail & E-commerce">Retail & E-commerce</option>
-                    <option value="Healthcare">Healthcare</option>
-                    <option value="Hospitality">Hospitality</option>
-                    <option value="Construction & Trades">Construction & Trades</option>
-                    <option value="Finance & Accounting">Finance & Accounting</option>
-                    <option value="Manufacturing">Manufacturing</option>
-                    <option value="Other">Other</option>
+                    {industryOptions.map((name) => (
+                      <option value={name}>{name}</option>
+                    ))}
                   </select>
                 )}
                 <span id="industry-hint" class="sr-only">Industry that best describes your business</span>

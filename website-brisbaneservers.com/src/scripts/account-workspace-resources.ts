@@ -2629,7 +2629,7 @@ document.getElementById('upload-resource-form')?.addEventListener('submit', asyn
       }
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Upload & Process Resource';
+        submitBtn.textContent = 'Upload & process resource';
       }
       showNotification('Please select a file to upload.', 'warning');
       return;
@@ -2645,7 +2645,7 @@ document.getElementById('upload-resource-form')?.addEventListener('submit', asyn
       }
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Upload & Process Resource';
+        submitBtn.textContent = 'Upload & process resource';
       }
       showNotification('File size exceeds 12MB limit.', 'error');
       return;
@@ -2756,7 +2756,7 @@ document.getElementById('upload-resource-form')?.addEventListener('submit', asyn
   } finally {
     if (submitBtn) {
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Upload & Process Resource';
+      submitBtn.textContent = 'Upload & process resource';
     }
   }
 });
@@ -2784,7 +2784,7 @@ document.getElementById('create-from-content-form')?.addEventListener('submit', 
     if (!content || !industry || !topic) {
       if (statusDiv) { statusDiv.textContent = 'Content, industry, and topic are required.'; statusDiv.className = 'status-message error'; }
       showNotification('Content, industry, and topic are required.', 'error');
-      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Process & Create Resource'; }
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Process & create resource'; }
       return;
     }
     const response = await workspaceFetch(`${getVoiceApiUrl()}/resources/process`, {
@@ -2837,7 +2837,7 @@ document.getElementById('create-from-content-form')?.addEventListener('submit', 
     if (statusDiv) { statusDiv.textContent = errorMsg; statusDiv.className = 'status-message error'; }
     showNotification('Create from content failed: ' + errorMsg, 'error');
   } finally {
-    if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Process & Create Resource'; }
+    if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Process & create resource'; }
   }
 });
 

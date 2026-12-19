@@ -1,5 +1,6 @@
 ---
 import { navDropdownToggleIsActive, navHrefIsActive, type NavItem } from '../data/navigation';
+import { formatHeadingCopy } from '../lib/copy-style';
 import { sitePath } from '../lib/site-path';
 import { inquiryNavHref } from '../lib/inquiry-nav';
 
@@ -39,14 +40,14 @@ const featureItems = navItems.filter((item) => item.groups?.length || item.child
       return (
         <details class:list={['mobile-menu__feature', item.href === '/shop' && 'mobile-menu__feature--shop', active && 'mobile-menu__feature--active']} open={active || undefined}>
           <summary class:list={['mobile-menu__feature-title', item.href === '/shop' && 'nav-shop-cta', active && 'is-active']}>
-            <span>{item.label}</span>
+            <span>{formatHeadingCopy(item.label)}</span>
             <span class="mobile-menu__feature-chevron" aria-hidden="true" />
           </summary>
           <div class="mobile-menu__feature-body">
             {item.groups
               ? item.groups.map((group) => (
                   <div class="mobile-menu__block">
-                    <h3 class="mobile-menu__block-label">{group.title}</h3>
+                    <h3 class="mobile-menu__block-label">{formatHeadingCopy(group.title)}</h3>
                     <ul class="mobile-menu__block-list">
                       {group.items.map((child) => (
                         <li>
@@ -55,7 +56,7 @@ const featureItems = navItems.filter((item) => item.groups?.length || item.child
                             class:list={['mobile-menu__block-link', isActive(child.href, child.match) && 'is-active']}
                             role="menuitem"
                           >
-                            {child.label}
+                            {formatHeadingCopy(child.label)}
                           </a>
                         </li>
                       ))}
@@ -72,7 +73,7 @@ const featureItems = navItems.filter((item) => item.groups?.length || item.child
                             class:list={['mobile-menu__block-link', isActive(child.href, child.match) && 'is-active']}
                             role="menuitem"
                           >
-                            {child.label}
+                            {formatHeadingCopy(child.label)}
                           </a>
                         </li>
                       ))}
@@ -94,7 +95,7 @@ const featureItems = navItems.filter((item) => item.groups?.length || item.child
             class:list={['mobile-menu__strip-link', isActive(item.href, item.match) && 'is-active']}
             role="menuitem"
           >
-            {item.label}
+            {formatHeadingCopy(item.label)}
           </a>
         ))}
       </div>
@@ -110,7 +111,7 @@ const featureItems = navItems.filter((item) => item.groups?.length || item.child
           data-account-link="true"
           role="menuitem"
         >
-          {accountItem.label}
+          {formatHeadingCopy(accountItem.label)}
         </a>
         <a
           href={inquireHref}
