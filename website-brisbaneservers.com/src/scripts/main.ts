@@ -1034,7 +1034,7 @@ class SemanticSearch {
 
         this.searchResults.innerHTML = `
             <div class="search-result-item search-result-hint" role="presentation">
-                Explore industry hubs, topic guides, case studies, and published resources
+                Explore industry hubs, topic guides, illustrative scenarios, and published resources
             </div>
             ${hubItems}
         `;

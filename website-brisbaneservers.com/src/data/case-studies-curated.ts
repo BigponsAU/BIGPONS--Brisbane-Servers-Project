@@ -42,14 +42,14 @@ export type CaseStudy = {
 export const curatedCaseStudies: CaseStudy[] = [
   {
     slug: 'retail-inventory-ecommerce',
-    pageTitle: 'Retail: inventory and e-commerce integration — case study',
+    pageTitle: 'Retail: inventory and e-commerce integration — illustrative scenario',
     metaDescription:
-      'Grant-assisted inventory and e-commerce integration for a Brisbane retail SME — time saved, accuracy improved, and a platform sized for growth.',
+      'Illustrative scenario, not a client engagement: how a quoted inventory and e-commerce setup might be phased. No measured results or prices.',
     pageId: 'case-study-retail',
     cardTitle: 'Retail: inventory and e-commerce integration',
     navLabel: 'Retail inventory and e-commerce',
     cardDescription:
-      'Brisbane retail SME transitioning from manual tracking to automated inventory with e-commerce integration, delivered through a grant-assisted rollout.',
+      'Illustrative scenario of a retail business moving from manual tracking to inventory software with an online store. Not a client engagement.',
     icon: 'retail',
     industryFilter: 'retail',
     relatedResourcesHref: '/resources/retail',
@@ -92,31 +92,31 @@ The solution was designed to scale with the business while remaining cost-effect
       {
         title: 'Time savings',
         description:
-          'Reduced inventory management time from 8 hours per week to 1 hour per week. Owner can focus on growing the business instead of data entry.',
+          'The scenario illustrates less time on manual stock updates. No measured hours are published.',
         icon: 'time',
       },
       {
         title: 'Accuracy improvement',
         description:
-          'Stock level accuracy increased from 75% to 98%. Eliminated overselling and missed sales opportunities.',
+          'The scenario illustrates fewer mismatches between the shop and the online store. No accuracy percentage is published.',
         icon: 'verified',
       },
       {
         title: 'Cost efficiency',
         description:
-          'Grant assistance covered 60% of implementation costs. Monthly operational savings exceed system costs.',
+          'A grant might apply in a real engagement. Confirm eligibility with your adviser. This page does not state a funding percentage or a price.',
         icon: 'grants',
       },
       {
         title: 'Scalability',
         description:
-          'System designed to handle 3x current inventory levels without additional infrastructure costs.',
+          'The scenario is sized so stock volume can grow. No capacity multiple or infrastructure price is published.',
         icon: 'results',
       },
     ],
     technologies:
       'Cloud-based inventory management platform, RESTful API integration, barcode scanning hardware, automated reporting system, grant application assistance.',
-    lessons: `This project demonstrated that small businesses can successfully implement enterprise-grade solutions when properly planned and grant-assisted. The key was understanding the business's immediate needs while building a foundation for future growth. Phased implementation allowed the business to adapt gradually without disrupting operations.`,
+    lessons: `This is an illustration, not a client result. A real quote would still be phased so trade can continue, and any grant would be confirmed with an adviser before it is treated as funding.`,
     inquiryTitle: 'Interested in similar outcomes?',
     inquirySubtitle:
       'We assess your context, map grant pathways where relevant, and propose a sequenced plan you can afford to operate.',
@@ -124,14 +124,14 @@ The solution was designed to scale with the business while remaining cost-effect
   },
   {
     slug: 'gallery-semantic-search',
-    pageTitle: 'Gallery: semantic search and categorisation — case study',
+    pageTitle: 'Gallery: semantic search and categorisation — illustrative scenario',
     metaDescription:
-      'Australian art gallery: semantic product categorisation and NLP-powered collection search so visitors explore by style, theme, and technique — not folder names.',
+      'Illustrative scenario, not a client engagement: how a gallery catalogue might be tagged and searched. No measured visitor results.',
     pageId: 'case-study-gallery',
     cardTitle: 'Gallery: semantic search and NLP categorisation',
     navLabel: 'Gallery semantic search',
     cardDescription:
-      'Australian gallery implementing semantic categorisation with NLP-assisted search, helping visitors explore collections by style, theme, and technique.',
+      'Illustrative scenario of a gallery replacing folder names with tags and search. Not a client engagement.',
     icon: 'craft',
     industryFilter: 'retail',
     relatedResourcesHref: '/resources/retail/customer-systems',
@@ -173,7 +173,7 @@ Rollout stayed incremental — the in-room experience unchanged while the online
       {
         title: 'Faster discovery',
         description:
-          'Average time-to-relevant artwork on the site dropped sharply; fewer "nothing matched" search sessions.',
+          'The scenario illustrates search that follows how people describe art. No measured search times are published.',
         icon: 'semantic-search',
       },
       {
@@ -191,7 +191,7 @@ Rollout stayed incremental — the in-room experience unchanged while the online
       {
         title: 'Visitor engagement',
         description:
-          'More pages per session and longer on-site time on collection and artwork routes after semantic browse launched.',
+          'The scenario illustrates browsing by style and theme. No measured session times are published.',
         icon: 'results',
       },
     ],
@@ -205,24 +205,24 @@ Rollout stayed incremental — the in-room experience unchanged while the online
   },
   {
     slug: 'healthcare-patient-management',
-    pageTitle: 'Healthcare: patient management system — case study',
+    pageTitle: 'Healthcare: patient management system — illustrative scenario',
     metaDescription:
-      'APP-aligned patient management for a Brisbane practice — secure records, automated appointments, and phased rollout without compromising care.',
+      'Illustrative scenario, not a client engagement. Designed with the Australian Privacy Principles in mind. Not a compliance guarantee, and no measured results.',
     pageId: 'case-study-healthcare',
     cardTitle: 'Healthcare: patient management system',
     navLabel: 'Healthcare patient management',
     cardDescription:
-      'Brisbane medical practice implementing APP-aligned patient management with automated appointments and secure records through a phased rollout.',
+      'Illustrative scenario of a practice moving records and bookings into one system. Not a client engagement and not a compliance guarantee.',
     icon: 'healthcare',
     industryFilter: 'healthcare',
     relatedResourcesHref: '/resources/healthcare',
     heroTitle: 'Healthcare: patient management system',
     heroSubtitle:
-      'Compliant digital records, appointment automation, and reporting — implemented in phases so clinical staff could validate each step against Australian Privacy Principles.',
+      'Records, appointment reminders, and reporting — an illustration of a phased rollout, designed with the Australian Privacy Principles in mind. Not a compliance guarantee.',
     metaFields: [
       { label: 'Industry', value: 'Healthcare & Medical Practices' },
       { label: 'Location', value: 'Brisbane, QLD' },
-      { label: 'Compliance', value: 'APP aligned' },
+      { label: 'Privacy', value: 'Designed with the APPs in mind' },
       { label: 'Delivery', value: 'Phased rollout' },
     ],
     challenge: `A Brisbane-based medical practice was using a combination of paper records and basic software that no longer met their needs. The practice faced several critical challenges:
@@ -240,7 +240,7 @@ The practice needed a comprehensive solution that prioritized patient privacy, s
 Phase 1: Secure patient records
 - Migrated all patient records to secure, encrypted cloud storage
 - Implemented role-based access controls
-- Ensured APP compliance with audit trails and consent management
+- Designed with the Australian Privacy Principles in mind, with access controls, audit trails and consent records
 
 Phase 2: Automated appointment system
 - Integrated appointment scheduling with patient records
@@ -252,23 +252,24 @@ Phase 3: Practice management tools
 - Billing integration
 - Clinical note templates
 
-Throughout implementation, we ensured all systems met Australian Privacy Principles and healthcare industry standards.`,
+The illustration does not guarantee Privacy Act or APP compliance. A real health engagement would need its own privacy review.`,
     results: [
       {
         title: 'Reduced no-shows',
         description:
-          'Automated reminders reduced no-show rates from 25% to 8%, improving practice efficiency and patient care.',
+          'The scenario illustrates appointment reminders. No before-and-after rate is published.',
         icon: 'appointments',
       },
       {
         title: 'Compliance assurance',
         description:
-          'Full APP alignment with automated audit trails, secure data storage, and consent management systems.',
+          'Designed with the Australian Privacy Principles in mind, including access controls, audit trails and consent records. This is not a guarantee of compliance.',
         icon: 'privacy',
       },
       {
         title: 'Time efficiency',
-        description: 'Administrative time reduced by 40%, allowing staff to focus on patient care.',
+        description:
+          'The scenario illustrates less administrative rework. No percentage saving is published.',
         icon: 'time',
       },
       {
@@ -279,23 +280,23 @@ Throughout implementation, we ensured all systems met Australian Privacy Princip
       },
     ],
     technologies:
-      'Encrypted cloud infrastructure, secure database systems, automated SMS/email services, secure API integrations, Australian Privacy Principles compliance framework, role-based access control.',
+      'Encrypted storage, access controls, reminder messages, and audit records. Privacy is designed with the APPs in mind; compliance is not guaranteed by this page.',
     lessons: `Healthcare technology implementations require careful attention to compliance and patient privacy. Phased implementation was crucial to ensure staff training and system validation at each stage. The key success factor was maintaining patient trust while modernising operations.`,
     inquiryTitle: 'Need healthcare technology direction?',
     inquirySubtitle:
-      'We design compliant implementations that respect patient privacy, staff workflows, and Australian regulatory context.',
+      'A real health quote would be scoped with privacy in mind. This page is an illustration, not a compliance guarantee.',
     inquiryIndustry: 'Healthcare & Medical Practices',
   },
   {
     slug: 'professional-services-database',
-    pageTitle: 'Professional services: spreadsheet to database — case study',
+    pageTitle: 'Professional services: spreadsheet to database — illustrative scenario',
     metaDescription:
-      'Australian professional services SME: from spreadsheet chaos to a governed database, semantic search, and automated reporting — less rework, clearer truth.',
+      'Illustrative scenario, not a client engagement: how a firm might move off spreadsheets. No measured time savings or prices.',
     pageId: 'case-study-professional-services',
     cardTitle: 'Professional services: spreadsheet to database',
     navLabel: 'Spreadsheet to database',
     cardDescription:
-      'Professional services firm moving beyond spreadsheets to a governed database with semantic search and automated reporting for accuracy and scalability.',
+      'Illustrative scenario of a firm moving client records out of spreadsheets. Not a client engagement.',
     icon: 'data-systems',
     industryFilter: 'professional-services',
     relatedResourcesHref: '/resources/professional-services',
@@ -340,7 +341,7 @@ Training and change management ran alongside each phase so adoption matched tech
       {
         title: 'Search efficiency',
         description:
-          'Staff locate prior client work in minutes instead of hours — semantic search across approved content.',
+          'The scenario illustrates search across approved client work. No measured search times are published.',
         icon: 'semantic-search',
       },
       {
