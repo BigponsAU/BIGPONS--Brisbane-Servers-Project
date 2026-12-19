@@ -49,6 +49,7 @@ const RESERVED_SLUGS = new Set([
   'terms',
   'checkout',
   'order',
+  'basket',
 ]);
 
 function categoryName(slug: string): string | null {

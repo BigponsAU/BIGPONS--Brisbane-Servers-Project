@@ -1,0 +1,7 @@
+---
+import { previewBuyCatalogue } from '../../lib/shop/preview-catalogue';
+
+const payload = JSON.stringify(previewBuyCatalogue()).replace(/</g, '\\u003c');
+---
+
+<script id="shop-consumer-catalogue" type="application/json" set:html={payload} />

@@ -8,6 +8,8 @@ import ShopItemBody from '../../components/shop/ShopItemBody.astro';
 import ShopSection from '../../components/shop/ShopSection.astro';
 import ShopShell from '../../components/shop/ShopShell.astro';
 import { getPublicItemBySlug, listPublicItems } from '../../data/shop/catalogue';
+import { isShopBuyPreview } from '../../lib/shop/flags';
+import { previewItem } from '../../lib/shop/preview-catalogue';
 
 export function getStaticPaths() {
   return listPublicItems().map((item) => ({
@@ -22,6 +24,9 @@ if (!item) {
 }
 
 const currentPath = `/shop/${item.slug}`;
+const preview = isShopBuyPreview();
+const showBuy = preview && previewItem(item.id)?.buyable === true;
+const quoteHref = `/shop/quote?add=${encodeURIComponent(item.id)}`;
 const crumbs = [
   { label: 'Home', href: '/' },
   { label: 'Shop', href: '/shop' },
@@ -43,8 +48,10 @@ const crumbs = [
     eyebrow={item.placeholder ? 'EXAMPLE - not for sale' : 'Shop'}
     title={item.name}
     subtitle={item.summary}
-    ctaText="Request a quote"
-    ctaHref={`/shop/quote?add=${encodeURIComponent(item.id)}`}
+    ctaText={showBuy ? 'Buy now' : 'Request a quote'}
+    ctaHref={showBuy ? `/shop/basket?add=${encodeURIComponent(item.id)}` : quoteHref}
+    secondaryCtaText={showBuy ? 'Request a quote' : undefined}
+    secondaryCtaHref={showBuy ? quoteHref : undefined}
     scrollTargetId="#shop-item-details"
     scrollLabel="Item details"
   />

@@ -24,6 +24,22 @@ export function isShopAdminEnabled(): boolean {
   return getRuntimeEnv('PUBLIC_SHOP_ADMIN_ENABLED') === '1';
 }
 
+const PRODUCTION_BRANCHES = new Set(['main', 'master']);
+
+/**
+ * Basket and card review for a Pages preview. Does not turn on checkout,
+ * Stripe, PayID, email, or a supplier order. Off for the production branch,
+ * and off when the live shop flag is set.
+ */
+export function isShopBuyPreview(): boolean {
+  if (getRuntimeEnv('PUBLIC_SHOP_BUY_PREVIEW') === '0') return false;
+  if (getRuntimeEnv('PUBLIC_SHOP_LIVE') === '1') return false;
+  const branch = (getRuntimeEnv('CF_PAGES_BRANCH') || '').toLowerCase();
+  if (PRODUCTION_BRANCHES.has(branch)) return false;
+  if (getRuntimeEnv('PUBLIC_SHOP_BUY_PREVIEW') === '1') return true;
+  return getRuntimeEnv('CF_PAGES') === '1' && branch.length > 0;
+}
+
 /** Review notes such as TBD (Matthew) render only for a review build. */
 export function showShopReviewMarkers(): boolean {
   return getRuntimeEnv('PUBLIC_SHOP_SHOW_REVIEW_MARKERS') === '1';

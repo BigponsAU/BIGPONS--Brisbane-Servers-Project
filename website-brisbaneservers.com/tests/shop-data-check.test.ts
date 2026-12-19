@@ -105,6 +105,7 @@ describe('forbidden shop copy', () => {
       const issues = checkForbiddenCopy([{ path: 'src/data/shop/sample.ts', source }]);
       expect(issues.some((issue) => issue.code === 'FORBIDDEN_COPY')).toBe(true);
     }
+    expect(checkForbiddenCopy([{ path: 'src/components/shop/sample.astro', source: 'Buy now' }])).toEqual([]);
   });
 });
 

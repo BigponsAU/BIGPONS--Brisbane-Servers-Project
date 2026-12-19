@@ -1,0 +1,52 @@
+---
+import { sitePath } from '../../lib/site-path';
+import { PREVIEW_PRICE_NOTE } from '../../lib/shop/preview-total';
+import ShopConsumerData from './ShopConsumerData.astro';
+import '../../styles/shop-catalogue.css';
+---
+
+<div id="shop-consumer" data-shop-consumer="basket">
+  <div class="inquiry-form">
+    <h2 class="inquiry-form-title">Basket</h2>
+    <p class="inquiry-form-subtitle">
+      One total including GST and delivery. {PREVIEW_PRICE_NOTE} No payment is taken here.
+    </p>
+    <p id="shop-consumer-status" class="sr-only" aria-live="polite"></p>
+    <p id="shop-consumer-empty" class="text-content" hidden>
+      Your basket is empty. <a href={sitePath('/shop')}>Browse the shop</a>.
+    </p>
+    <div id="shop-consumer-lines"></div>
+    <dl id="shop-consumer-totals" class="shop-consumer-totals">
+      <div>
+        <dt>Items</dt>
+        <dd id="shop-consumer-goods">—</dd>
+      </div>
+      <div>
+        <dt>Delivery</dt>
+        <dd id="shop-consumer-delivery">—</dd>
+      </div>
+      <div>
+        <dt>GST in the total</dt>
+        <dd id="shop-consumer-gst">—</dd>
+      </div>
+      <div class="shop-consumer-total">
+        <dt>Total</dt>
+        <dd id="shop-consumer-total">—</dd>
+      </div>
+    </dl>
+    <p id="shop-consumer-note" class="form-disclaimer"></p>
+    <p class="text-content">
+      BIGPONS orders from the supplier only after your payment has cleared.
+    </p>
+    <p class="shop-purchase-actions">
+      <a class="btn btn-primary" id="shop-consumer-checkout" href={sitePath('/shop/checkout')}>Continue to checkout</a>
+      <a class="btn btn-secondary" href={sitePath('/shop/quote')}>Request a quote</a>
+    </p>
+  </div>
+  <ShopConsumerData />
+</div>
+
+<script>
+  import { initShopConsumerPage } from '../../scripts/shop-basket-page';
+  initShopConsumerPage();
+</script>

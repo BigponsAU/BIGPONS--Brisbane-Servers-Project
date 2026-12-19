@@ -14,10 +14,13 @@ After a secret change, redeploy the worker. After a `PUBLIC_` change, rebuild Pa
 | `PUBLIC_SHOP_ADMIN_ENABLED` | Shows the back-office pages. The API still requires `SHOP_ADMIN_TOKEN` |
 | `PUBLIC_SHOP_LIVE` | Build check only. Fails the build if any block in `policies.ts` still has `tbd: true` |
 | `PUBLIC_SHOP_SHOW_REVIEW_MARKERS` | Shows the text of any policy block that is still `tbd`. Approved blocks show either way |
+| `PUBLIC_SHOP_BUY_PREVIEW` | Shows the basket and a card review that does not take payment. `1` turns it on outside the production branch. A Cloudflare Pages preview branch turns it on by itself. `0` forces it off. The production branch stays off even if this is `1`. It does not enable checkout, Stripe, PayID, or email |
 
 `PRICES_APPROVED` is not an environment variable. It is a constant in `src/data/shop/prices.ts`. Leave it false until Matthew puts real approved prices in that file himself. While it is false, a row with a price fails the build.
 
 `QUOTE_ENABLED`, `CHECKOUT_ENABLED`, and `ORDER_TRACKING_ENABLED` in `src/data/shop/shop-config.ts` are also constants. They stay false. Use the `PUBLIC_` variables above.
+
+`PUBLIC_SHOP_BUY_PREVIEW` is not checkout. Placeholder figures live in `src/lib/shop/preview-total.ts`. They are not written into `prices.ts`. `PRICES_APPROVED` stays false. A Pages build with `CF_PAGES=1` and `CF_PAGES_BRANCH` other than `main` or `master` shows the same review. `PUBLIC_SHOP_LIVE=1` keeps the review off. The review does not call Stripe or PayID, does not send email, and does not place a supplier order.
 
 ## Payments
 

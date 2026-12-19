@@ -6,12 +6,16 @@ import Hero from '../../../components/Hero.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import Card from '../../../components/Card.astro';
 import CardGrid from '../../../components/CardGrid.astro';
+import ShopPurchaseActions from '../../../components/shop/ShopPurchaseActions.astro';
 import ShopSection from '../../../components/shop/ShopSection.astro';
 import ShopShell from '../../../components/shop/ShopShell.astro';
 import { listPublicItems } from '../../../data/shop/catalogue';
+import { isShopBuyPreview } from '../../../lib/shop/flags';
+import { previewItem } from '../../../lib/shop/preview-catalogue';
 
 const bundles = listPublicItems().filter((item) => item.kind === 'bundle');
 const currentPath = '/shop/bundles';
+const preview = isShopBuyPreview();
 ---
 
 <ShopShell
@@ -24,8 +28,10 @@ const currentPath = '/shop/bundles';
     eyebrow="Shop"
     title="Fixed-price bundles"
     subtitle="Each bundle is one quote for the items and the work named on the page."
-    ctaText="Request a quote"
-    ctaHref="/shop/quote"
+    ctaText={preview ? 'Buy now' : 'Request a quote'}
+    ctaHref={preview ? '/shop/basket' : '/shop/quote'}
+    secondaryCtaText={preview ? 'Request a quote' : undefined}
+    secondaryCtaHref={preview ? '/shop/quote' : undefined}
     scrollTargetId="#shop-bundle-list"
     scrollLabel="Browse bundles"
   />
@@ -45,12 +51,22 @@ const currentPath = '/shop/bundles';
     >
       <CardGrid columns={2}>
         {bundles.map((bundle) => (
-          <Card
-            title={bundle.name}
-            description={`EXAMPLE - not for sale. ${bundle.summary}`}
-            href={`/shop/${bundle.slug}`}
-            actionLabel="View details"
-          />
+          <div class="shop-catalogue-card">
+            <Card
+              title={bundle.name}
+              description={`EXAMPLE - not for sale. ${bundle.summary}`}
+              href={`/shop/${bundle.slug}`}
+              actionLabel="View details"
+            />
+            {preview && previewItem(bundle.id)?.buyable && (
+              <ShopPurchaseActions
+                hideWhenClosed
+                buyable
+                itemId={bundle.id}
+                quoteHref={`/shop/quote?add=${encodeURIComponent(bundle.id)}`}
+              />
+            )}
+          </div>
         ))}
       </CardGrid>
     </ShopSection>

@@ -1,0 +1,127 @@
+---
+import { consumerGuarantees } from '../../data/shop/policies';
+import { sitePath } from '../../lib/site-path';
+import { PREVIEW_PRICE_NOTE } from '../../lib/shop/preview-total';
+import ShopConsumerData from './ShopConsumerData.astro';
+import '../../styles/shop-catalogue.css';
+
+const states = [
+  ['ACT', 'Australian Capital Territory'],
+  ['NSW', 'New South Wales'],
+  ['NT', 'Northern Territory'],
+  ['QLD', 'Queensland'],
+  ['SA', 'South Australia'],
+  ['TAS', 'Tasmania'],
+  ['VIC', 'Victoria'],
+  ['WA', 'Western Australia'],
+] as const;
+---
+
+<div id="shop-consumer" data-shop-consumer="checkout">
+  <div class="inquiry-form">
+    <h2 class="inquiry-form-title">Checkout</h2>
+    <p class="inquiry-form-subtitle">
+      One total including GST and delivery. {PREVIEW_PRICE_NOTE} No payment is taken on this preview.
+    </p>
+    <p id="shop-consumer-status" class="sr-only" aria-live="polite"></p>
+    <div id="shop-consumer-summary"></div>
+    <p class="text-content">
+      BIGPONS orders from the supplier only after your payment has cleared. A card confirmation on its own is not cleared funds.
+    </p>
+
+    <div id="shop-consumer-result" hidden tabindex="-1">
+      <h2 class="inquiry-form-title">Preview complete</h2>
+      <p id="shop-consumer-result-body" class="text-content"></p>
+      <p>
+        <a class="btn btn-secondary" href={sitePath('/shop')}>Back to the shop</a>
+      </p>
+    </div>
+
+    <form id="shop-consumer-form" action={sitePath('/shop/checkout')} method="get" aria-label="Checkout" autocomplete="on" novalidate>
+      <div class="form-group">
+        <label for="shop-consumer-name">Name <span class="required-indicator" aria-label="required">*</span></label>
+        <input type="text" id="shop-consumer-name" name="name" autocomplete="name" required aria-required="true" aria-describedby="shop-consumer-name-error" />
+        <span id="shop-consumer-name-error" class="form-error" role="alert" aria-live="polite"></span>
+      </div>
+      <div class="form-group">
+        <label for="shop-consumer-email">Email <span class="required-indicator" aria-label="required">*</span></label>
+        <input type="email" id="shop-consumer-email" name="email" autocomplete="email" required aria-required="true" aria-describedby="shop-consumer-email-error" />
+        <span id="shop-consumer-email-error" class="form-error" role="alert" aria-live="polite"></span>
+      </div>
+      <div class="form-group">
+        <label for="shop-consumer-phone">Phone <span class="required-indicator" aria-label="required">*</span></label>
+        <input type="tel" id="shop-consumer-phone" name="phone" autocomplete="tel" inputmode="tel" required aria-required="true" aria-describedby="shop-consumer-phone-error" />
+        <span id="shop-consumer-phone-error" class="form-error" role="alert" aria-live="polite"></span>
+      </div>
+      <div class="form-group">
+        <label for="shop-consumer-line1">Delivery address <span class="required-indicator" aria-label="required">*</span></label>
+        <input type="text" id="shop-consumer-line1" name="line1" autocomplete="address-line1" required aria-required="true" aria-describedby="shop-consumer-address-error" />
+      </div>
+      <div class="form-group">
+        <label for="shop-consumer-suburb">Suburb <span class="required-indicator" aria-label="required">*</span></label>
+        <input type="text" id="shop-consumer-suburb" name="suburb" autocomplete="address-level2" required aria-required="true" />
+      </div>
+      <div class="form-group">
+        <label for="shop-consumer-state">State <span class="required-indicator" aria-label="required">*</span></label>
+        <select id="shop-consumer-state" name="state" autocomplete="address-level1" required aria-required="true">
+          <option value="">Choose a state</option>
+          {states.map(([value, label]) => (
+            <option value={value}>{label}</option>
+          ))}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="shop-consumer-postcode">Postcode <span class="required-indicator" aria-label="required">*</span></label>
+        <input type="text" id="shop-consumer-postcode" name="postcode" inputmode="numeric" autocomplete="postal-code" required aria-required="true" />
+        <span id="shop-consumer-address-error" class="form-error" role="alert" aria-live="polite"></span>
+      </div>
+
+      <fieldset>
+        <legend>Payment</legend>
+        <p>
+          <label for="shop-consumer-card">
+            <input type="radio" id="shop-consumer-card" name="paymentRail" value="stripe_card" />
+            Card
+          </label>
+        </p>
+        <p>
+          <label for="shop-consumer-payid">
+            <input type="radio" id="shop-consumer-payid" name="paymentRail" value="payid" />
+            PayID
+          </label>
+        </p>
+        <p id="shop-consumer-rail-detail" class="form-disclaimer"></p>
+      </fieldset>
+
+      <p class="text-content">{consumerGuarantees.text}</p>
+      <p class="text-content">
+        <a href={sitePath('/shop/terms')}>Shop terms</a>,
+        <a href={sitePath('/shop/policies/returns-and-warranty')}>returns and warranty</a>,
+        <a href={sitePath('/privacy-policy')}>privacy policy</a>.
+      </p>
+      <p>
+        <label for="shop-consumer-consent">
+          <input type="checkbox" id="shop-consumer-consent" name="consent" value="yes" required aria-required="true" aria-describedby="shop-consumer-consent-error" />
+          I have read the shop terms.
+        </label>
+        <span id="shop-consumer-consent-error" class="form-error" role="alert" aria-live="polite"></span>
+      </p>
+
+      <div class="sr-only" aria-hidden="true">
+        <label for="shop-consumer-company">Company website</label>
+        <input type="text" id="shop-consumer-company" name="company" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <p class="shop-purchase-actions">
+        <a class="btn btn-secondary" href={sitePath('/shop/basket')}>Back to basket</a>
+      </p>
+      <button type="submit" class="btn btn-primary btn-block">Finish preview</button>
+    </form>
+  </div>
+  <ShopConsumerData />
+</div>
+
+<script>
+  import { initShopConsumerPage } from '../../scripts/shop-basket-page';
+  initShopConsumerPage();
+</script>

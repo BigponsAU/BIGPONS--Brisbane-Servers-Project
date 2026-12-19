@@ -5,13 +5,15 @@ import MarketingPageBands from '../../components/MarketingPageBands.astro';
 import Hero from '../../components/Hero.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CheckoutForm from '../../components/shop/CheckoutForm.astro';
+import ShopConsumerCheckout from '../../components/shop/ShopConsumerCheckout.astro';
 import ShopSection from '../../components/shop/ShopSection.astro';
 import ShopShell from '../../components/shop/ShopShell.astro';
 import { sitePath } from '../../lib/site-path';
-import { isShopCheckoutEnabled } from '../../lib/shop/flags';
+import { isShopBuyPreview, isShopCheckoutEnabled } from '../../lib/shop/flags';
 
 const currentPath = '/shop/checkout';
 const checkoutEnabled = isShopCheckoutEnabled();
+const preview = isShopBuyPreview();
 ---
 
 <ShopShell
@@ -36,9 +38,11 @@ const checkoutEnabled = isShopCheckoutEnabled();
     ]}
   />
   <MarketingPageBands>
-    <ShopSection id="shop-checkout" eyebrow="Payment" title="Your order" byline={checkoutEnabled ? 'One total price including GST and delivery.' : 'Checkout is not open.'}>
+    <ShopSection id="shop-checkout" eyebrow="Payment" title="Your order" byline={checkoutEnabled ? 'One total price including GST and delivery.' : preview ? 'Preview only. No payment is taken.' : 'Checkout is not open.'}>
       {checkoutEnabled ? (
         <CheckoutForm />
+      ) : preview ? (
+        <ShopConsumerCheckout />
       ) : (
         <p class="text-content">
           Checkout is not open. <a href={sitePath('/shop/quote')}>Request a quote</a>.

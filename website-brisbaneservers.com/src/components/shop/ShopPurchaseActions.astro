@@ -1,0 +1,36 @@
+---
+import { sitePath } from '../../lib/site-path';
+import { isShopBuyPreview } from '../../lib/shop/flags';
+import { PREVIEW_PRICE_NOTE } from '../../lib/shop/preview-total';
+import '../../styles/shop-catalogue.css';
+
+interface Props {
+  itemId?: string;
+  buyable?: boolean;
+  quoteHref: string;
+  /** Card rows stay as they are while the preview is off. */
+  hideWhenClosed?: boolean;
+}
+
+const { itemId, buyable = false, quoteHref, hideWhenClosed = false } = Astro.props;
+const preview = isShopBuyPreview();
+const showBuy = preview && buyable;
+const basketHref = itemId
+  ? sitePath(`/shop/basket?add=${encodeURIComponent(itemId)}`)
+  : sitePath('/shop/basket');
+const resolvedQuote = /^(?:https?:|mailto:|tel:)/i.test(quoteHref) ? quoteHref : sitePath(quoteHref);
+const visible = !hideWhenClosed || preview;
+---
+
+{visible && (
+  <div class="shop-purchase">
+    <p class="shop-purchase-actions">
+      {showBuy && <a class="btn btn-primary" href={basketHref}>Buy now</a>}
+      <a class={showBuy ? 'btn btn-secondary' : 'btn btn-primary'} href={resolvedQuote}>Request a quote</a>
+    </p>
+    {showBuy && <p class="form-disclaimer">{PREVIEW_PRICE_NOTE}</p>}
+    {preview && !buyable && (
+      <p class="text-content">Delivery for this item is quoted, so Buy now is not offered.</p>
+    )}
+  </div>
+)}

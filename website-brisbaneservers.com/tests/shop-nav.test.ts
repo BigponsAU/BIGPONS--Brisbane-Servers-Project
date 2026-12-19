@@ -1,8 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { navHrefIsActive, navigation } from '../src/data/navigation';
+import { isShopBuyPreview } from '../src/lib/shop/flags';
 
 describe('shop navigation', () => {
   const shop = navigation.find((item) => item.label === 'Shop');
+  const basket = isShopBuyPreview()
+    ? [{ label: 'Basket', href: '/shop/basket' }]
+    : [];
 
   it('lists the catalogue, bundles, and the quote form', () => {
     expect(shop?.href).toBe('/shop');
@@ -13,6 +17,7 @@ describe('shop navigation', () => {
       'Business Notebooks',
       'Software and Licensing',
       'Bundles',
+      ...basket.map((item) => item.label),
       'Request a quote',
     ]);
     expect(shop?.children?.map((child) => child.href)).toEqual([
@@ -22,6 +27,7 @@ describe('shop navigation', () => {
       '/shop/category/business-notebooks',
       '/shop/category/software-and-licensing',
       '/shop/bundles',
+      ...basket.map((item) => item.href),
       '/shop/quote',
     ]);
   });

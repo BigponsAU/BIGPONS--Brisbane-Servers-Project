@@ -6,10 +6,13 @@ import Hero from '../../../components/Hero.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import Card from '../../../components/Card.astro';
 import CardGrid from '../../../components/CardGrid.astro';
+import ShopPurchaseActions from '../../../components/shop/ShopPurchaseActions.astro';
 import ShopSection from '../../../components/shop/ShopSection.astro';
 import ShopShell from '../../../components/shop/ShopShell.astro';
 import { categories } from '../../../data/shop/categories';
 import { productsInCategory } from '../../../data/shop/catalogue';
+import { isShopBuyPreview } from '../../../lib/shop/flags';
+import { previewItem } from '../../../lib/shop/preview-catalogue';
 
 export function getStaticPaths() {
   return categories.map((category) => ({
@@ -24,6 +27,7 @@ if (!category) {
 }
 const items = productsInCategory(category.slug);
 const currentPath = `/shop/category/${category.slug}`;
+const preview = isShopBuyPreview();
 ---
 
 <ShopShell
@@ -36,8 +40,10 @@ const currentPath = `/shop/category/${category.slug}`;
     eyebrow="Shop"
     title={category.name}
     subtitle={category.sentence}
-    ctaText="Request a quote"
-    ctaHref="/shop/quote"
+    ctaText={preview ? 'Buy now' : 'Request a quote'}
+    ctaHref={preview ? '/shop/basket' : '/shop/quote'}
+    secondaryCtaText={preview ? 'Request a quote' : undefined}
+    secondaryCtaHref={preview ? '/shop/quote' : undefined}
     scrollTargetId="#shop-category-items"
     scrollLabel="Browse items"
   />
@@ -60,12 +66,22 @@ const currentPath = `/shop/category/${category.slug}`;
       ) : (
         <CardGrid columns={2}>
           {items.map((item) => (
-            <Card
-              title={item.name}
-              description={`EXAMPLE - not for sale. ${item.summary}`}
-              href={`/shop/${item.slug}`}
-              actionLabel="View details"
-            />
+            <div class="shop-catalogue-card">
+              <Card
+                title={item.name}
+                description={`EXAMPLE - not for sale. ${item.summary}`}
+                href={`/shop/${item.slug}`}
+                actionLabel="View details"
+              />
+              {preview && previewItem(item.id)?.buyable && (
+                <ShopPurchaseActions
+                  hideWhenClosed
+                  buyable
+                  itemId={item.id}
+                  quoteHref={`/shop/quote?add=${encodeURIComponent(item.id)}`}
+                />
+              )}
+            </div>
           ))}
         </CardGrid>
       )}

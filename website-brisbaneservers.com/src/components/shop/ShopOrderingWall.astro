@@ -31,6 +31,12 @@ const steps: { n: string; glyph: FeatureGlyphName; title: string; text: string }
   },
 ];
 
+interface Props {
+  showBasket?: boolean;
+}
+
+const { showBasket = false } = Astro.props;
+
 const policies: { href: string; label: string; glyph: FeatureGlyphName; text: string }[] = [
   {
     href: '/shop/policies/delivery',
@@ -110,6 +116,7 @@ const policies: { href: string; label: string; glyph: FeatureGlyphName; text: st
   </nav>
 
   <p class="shop-wall__cta">
-    <a class="btn btn-primary" href={sitePath('/shop/quote')}>Request a quote</a>
+    {showBasket && <a class="btn btn-primary" href={sitePath('/shop/basket')}>Buy now</a>}
+    <a class={showBasket ? 'btn btn-secondary' : 'btn btn-primary'} href={sitePath('/shop/quote')}>Request a quote</a>
   </p>
 </div>

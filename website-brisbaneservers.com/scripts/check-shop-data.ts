@@ -40,7 +40,7 @@ const FORBIDDEN_PATTERNS: { label: string; pattern: RegExp }[] = [
   { label: 'hourly', pattern: /hourly/i },
   { label: 'surcharge', pattern: /surcharge/i },
   { label: 'dollar amount', pattern: /\$\d/ },
-  { label: 'buy', pattern: /\bbuy\b/i },
+  { label: 'buy', pattern: /\bbuy\b(?!\s+now\b)/i },
 ];
 
 export function checkPrices(
@@ -128,6 +128,7 @@ const RESERVED_SLUGS = new Set([
   'checkout',
   'order',
   'buy',
+  'basket',
 ]);
 
 export function checkDuplicateSlugs(productRows: Product[], bundleRows: Bundle[]): ShopIssue[] {
@@ -231,6 +232,7 @@ export function collectShopIssues(): ShopIssue[] {
     ...readShopSources(join(projectRoot, 'src', 'lib', 'shop')),
     ...readShopSources(join(projectRoot, 'src', 'pages', '_api', 'shop')),
     ...readShopFile(join(projectRoot, 'src', 'scripts', 'shop-basket.ts')),
+    ...readShopFile(join(projectRoot, 'src', 'scripts', 'shop-basket-page.ts')),
   ];
   const shopLive = process.env.PUBLIC_SHOP_LIVE === '1';
   return [

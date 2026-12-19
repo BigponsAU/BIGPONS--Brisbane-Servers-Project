@@ -1,11 +1,24 @@
 ---
 import { getDisplayPrice } from '../../data/shop/prices';
+import { isShopBuyPreview } from '../../lib/shop/flags';
+import { formatAudIncGst } from '../../lib/shop/money';
+import { previewItem } from '../../lib/shop/preview-catalogue';
+import { PREVIEW_PRICE_NOTE, PREVIEW_UNIT_INC_GST_CENTS } from '../../lib/shop/preview-total';
 
 interface Props {
   id: string;
 }
 
+const offer = previewItem(Astro.props.id);
+const showPlaceholder = isShopBuyPreview() && offer?.buyable === true;
 const label = getDisplayPrice(Astro.props.id);
 ---
 
-<p class="section-description">{label}</p>
+{showPlaceholder ? (
+  <p class="section-description">
+    Placeholder {formatAudIncGst(PREVIEW_UNIT_INC_GST_CENTS)} each. {PREVIEW_PRICE_NOTE}
+    Delivery is included once in the basket total.
+  </p>
+) : (
+  <p class="section-description">{label}</p>
+)}

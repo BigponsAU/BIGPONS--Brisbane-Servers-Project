@@ -2,9 +2,11 @@
 import { sitePath } from '../../lib/site-path';
 import { consumerGuarantees } from '../../data/shop/policies';
 import type { PublicShopItem } from '../../data/shop/catalogue';
+import { previewItem } from '../../lib/shop/preview-catalogue';
 import ShopExampleNote from './ShopExampleNote.astro';
 import ShopPolicyLinks from './ShopPolicyLinks.astro';
 import ShopPriceLine from './ShopPriceLine.astro';
+import ShopPurchaseActions from './ShopPurchaseActions.astro';
 import ShopTrustStrip from './ShopTrustStrip.astro';
 
 interface Props {
@@ -13,6 +15,7 @@ interface Props {
 
 const { item } = Astro.props;
 const quoteHref = sitePath(`/shop/quote?add=${encodeURIComponent(item.id)}`);
+const offer = previewItem(item.id);
 ---
 
 <ShopExampleNote placeholder={item.placeholder} />
@@ -69,7 +72,5 @@ const quoteHref = sitePath(`/shop/quote?add=${encodeURIComponent(item.id)}`);
 <ShopTrustStrip />
 <p class="text-content">{consumerGuarantees.text}</p>
 
-<p>
-  <a class="btn btn-primary" href={quoteHref}>Request a quote</a>
-</p>
+<ShopPurchaseActions itemId={item.id} buyable={offer?.buyable === true} quoteHref={quoteHref} />
 <ShopPolicyLinks />

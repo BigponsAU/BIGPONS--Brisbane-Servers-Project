@@ -1,6 +1,7 @@
 import { caseStudies } from './case-studies';
 import { projectPurposeNav } from './brisbane-servers-project-objective';
 import { categories } from './shop/categories';
+import { isShopBuyPreview } from '../lib/shop/flags';
 
 const shopCategoryLabels: Record<string, string> = {
   networking: 'Networking',
@@ -128,6 +129,7 @@ export const navigation: NavItem[] = [
         href: `/shop/category/${category.slug}`,
       })),
       { label: 'Bundles', href: '/shop/bundles' },
+      ...(isShopBuyPreview() ? [{ label: 'Basket', href: '/shop/basket' }] : []),
       { label: 'Request a quote', href: '/shop/quote' },
     ],
   },

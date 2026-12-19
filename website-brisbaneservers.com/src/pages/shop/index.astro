@@ -8,13 +8,17 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Card from '../../components/Card.astro';
 import CardGrid from '../../components/CardGrid.astro';
 import ShopOrderingWall from '../../components/shop/ShopOrderingWall.astro';
+import ShopPurchaseActions from '../../components/shop/ShopPurchaseActions.astro';
 import ShopSection from '../../components/shop/ShopSection.astro';
 import ShopShell from '../../components/shop/ShopShell.astro';
 import { sitePath } from '../../lib/site-path';
 import { categories } from '../../data/shop/categories';
 import { bundles } from '../../data/shop/bundles';
+import { isShopBuyPreview } from '../../lib/shop/flags';
+import { previewItem } from '../../lib/shop/preview-catalogue';
 
 const currentPath = '/shop';
+const preview = isShopBuyPreview();
 ---
 
 <ShopShell
@@ -27,8 +31,10 @@ const currentPath = '/shop';
     eyebrow="Shop"
     title="Hardware and software, quoted"
     subtitle="Request a quote for hardware, software, and fixed-price bundles supplied by BIGPONS."
-    ctaText="Request a quote"
-    ctaHref="/shop/quote"
+    ctaText={preview ? 'Buy now' : 'Request a quote'}
+    ctaHref={preview ? '/shop/basket' : '/shop/quote'}
+    secondaryCtaText={preview ? 'Request a quote' : undefined}
+    secondaryCtaHref={preview ? '/shop/quote' : undefined}
     scrollTargetId="#shop-categories"
     scrollLabel="Browse categories"
   />
@@ -63,12 +69,22 @@ const currentPath = '/shop';
       <CardGrid columns={2}>
         {bundles.map((bundle) => (
           <div class="shop-card-hover">
-            <Card
-              title={bundle.name}
-              description={`EXAMPLE - not for sale. ${bundle.tagline}`}
-              href={`/shop/${bundle.slug}`}
-              actionLabel="View details"
-            />
+            <div class="shop-catalogue-card">
+              <Card
+                title={bundle.name}
+                description={`EXAMPLE - not for sale. ${bundle.tagline}`}
+                href={`/shop/${bundle.slug}`}
+                actionLabel="View details"
+              />
+              {preview && previewItem(bundle.id)?.buyable && (
+                <ShopPurchaseActions
+                  hideWhenClosed
+                  buyable
+                  itemId={bundle.id}
+                  quoteHref={`/shop/quote?add=${encodeURIComponent(bundle.id)}`}
+                />
+              )}
+            </div>
           </div>
         ))}
       </CardGrid>
@@ -82,7 +98,7 @@ const currentPath = '/shop';
       title="How ordering works"
       byline="No payment is taken here."
     >
-      <ShopOrderingWall />
+      <ShopOrderingWall showBasket={preview} />
     </ShopSection>
   </MarketingPageBands>
 </ShopShell>

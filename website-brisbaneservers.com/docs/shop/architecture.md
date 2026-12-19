@@ -16,7 +16,8 @@ Nothing in this shop places an order with a supplier. A person does that in the 
 | `/shop/policies/pre-orders` | Pre-orders |
 | `/shop/policies/payments` | Payments |
 | `/shop/terms` | Goods terms, including the quote privacy notice |
-| `/shop/checkout` | Closed sentence until checkout is on |
+| `/shop/checkout` | Closed sentence until checkout is on. A preview branch can show a card review that takes no payment |
+| `/shop/basket` | Closed until that same preview is on. Then one placeholder total, including GST and delivery |
 | `/shop/order/` and `/shop/order/:ref` | Closed until checkout or order tracking is on. The reference stays in the browser address. Pages serves one shell |
 | `/shop/admin/` and `/shop/admin/:ref` | Closed until the back-office flag is on |
 | `/orders` | Closed until order tracking is on. Lookup is the order reference plus the email, or the signed link from the email |
@@ -34,6 +35,8 @@ Orders are not stored in the catalogue. See [database.md](database.md). Tests an
 ## Flags
 
 Page HTML is baked at build time. The worker reads the same names at request time. Both must be set before a feature is really on. Defaults are off. Names and meanings are in [configuration.md](configuration.md).
+
+The preview basket is separate. It is on for a Cloudflare Pages branch other than `main`, or when `PUBLIC_SHOP_BUY_PREVIEW=1`, and it stays off on the production branch. It does not create an order and it does not change the cash gate.
 
 ## API routes
 
