@@ -103,7 +103,9 @@ describe('preview placeholder prices', () => {
     expect(bundlesPage).toContain('ShopBundleCard');
     expect(shopPage).toContain('ShopBundleCard');
     expect(bundlesPage).toContain('Fixed-price bundles');
+    expect(bundlesPage).toContain('Available bundles');
     expect(bundlesPage).not.toMatch(/eyebrow="Bundles"\s+title="Bundles"/);
+    expect(bundlesPage).not.toMatch(/title="Fixed-price bundles"[\s\S]*title="Fixed-price bundles"[\s\S]*title="Fixed-price bundles"/);
     expect(card).toContain('proposedPriceIncGst');
     expect(card).toContain('formatAudShopPrice');
     expect(card).not.toMatch(/surcharge/i);

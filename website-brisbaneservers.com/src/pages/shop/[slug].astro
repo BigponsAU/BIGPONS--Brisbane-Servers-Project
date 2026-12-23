@@ -58,10 +58,10 @@ const crumbs = [
     eyebrow={item?.placeholder ? 'EXAMPLE - not for sale' : 'Shop'}
     title={pageTitle}
     subtitle={pageSummary}
-    ctaText={showBuy ? 'Buy now' : 'Request a quote'}
-    ctaHref={showBuy ? `/shop/basket?add=${encodeURIComponent(item!.id)}` : quoteHref}
-    secondaryCtaText={showBuy ? 'Request a quote' : undefined}
-    secondaryCtaHref={showBuy ? quoteHref : undefined}
+    ctaText={item?.kind === 'bundle' ? undefined : showBuy ? 'Buy now' : 'Request a quote'}
+    ctaHref={item?.kind === 'bundle' ? undefined : showBuy ? `/shop/basket?add=${encodeURIComponent(item!.id)}` : quoteHref}
+    secondaryCtaText={item?.kind === 'bundle' ? undefined : showBuy ? 'Request a quote' : undefined}
+    secondaryCtaHref={item?.kind === 'bundle' ? undefined : showBuy ? quoteHref : undefined}
     scrollTargetId="#shop-item-details"
     scrollLabel="Item details"
   />
@@ -70,7 +70,7 @@ const crumbs = [
     <ShopSection
       id="shop-item-details"
       eyebrow={item?.kind === 'bundle' ? 'Bundle' : 'Item'}
-      title={item?.kind === 'bundle' ? 'Bundle details' : pageTitle}
+      title={pageTitle}
       byline="Supplied by BIGPONS."
     >
       {item ? (

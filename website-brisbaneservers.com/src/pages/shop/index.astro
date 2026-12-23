@@ -45,7 +45,7 @@ const bundles = listPublicItems().filter((item) => item.kind === 'bundle');
       id="shop-categories"
       eyebrow="Catalogue"
       title="Categories"
-      byline="Preview catalogue. Prices are proposed and not approved. Nothing here is for sale."
+      byline="Quoted items in each category. Single items are quote on request."
     >
       <CardGrid columns={2}>
         {categories.map((category) => (
@@ -65,7 +65,7 @@ const bundles = listPublicItems().filter((item) => item.kind === 'bundle');
       variant="primary-light"
       eyebrow="Bundles"
       title="Fixed-price bundles"
-      byline="A bundle is one proposed price for the named items and a defined scope of work. Prices are not approved."
+      byline="Proposed prices for review. They are not approved and nothing is for sale."
     >
       <div class="shop-bundle-grid">
         {bundles.map((bundle) => (
