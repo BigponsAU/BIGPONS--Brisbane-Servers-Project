@@ -70,7 +70,7 @@ const crumbs = [
     <ShopSection
       id="shop-item-details"
       eyebrow={item?.kind === 'bundle' ? 'Bundle' : 'Item'}
-      title={pageTitle}
+      title={item?.kind === 'bundle' ? 'Bundle details' : pageTitle}
       byline="Supplied by BIGPONS."
     >
       {item ? (
