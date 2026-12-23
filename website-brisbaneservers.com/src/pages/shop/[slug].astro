@@ -1,55 +1,65 @@
 ---
 export const prerender = true;
 
+import '../../styles/shop-catalogue.css';
 import MarketingPageBands from '../../components/MarketingPageBands.astro';
 import Hero from '../../components/Hero.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ShopBundleDetail from '../../components/shop/ShopBundleDetail.astro';
 import ShopItemBody from '../../components/shop/ShopItemBody.astro';
 import ShopSection from '../../components/shop/ShopSection.astro';
 import ShopShell from '../../components/shop/ShopShell.astro';
 import { getPublicItemBySlug, listPublicItems } from '../../data/shop/catalogue';
 import { isShopBuyPreview } from '../../lib/shop/flags';
 import { previewItem } from '../../lib/shop/preview-catalogue';
+import { categoryListingItem, listCategoryListingItems } from '../../lib/shop/category-listings';
 
 export function getStaticPaths() {
-  return listPublicItems().map((item) => ({
-    params: { slug: item.slug },
+  const catalogueSlugs = listPublicItems().map((item) => item.slug);
+  const listingSlugs = listCategoryListingItems().map((item) => item.slug);
+  return [...catalogueSlugs, ...listingSlugs].map((slug) => ({
+    params: { slug },
   }));
 }
 
 const { slug } = Astro.params;
 const item = slug ? getPublicItemBySlug(slug) : undefined;
-if (!item) {
+const listing = !item && slug ? categoryListingItem(slug) : undefined;
+if (!item && !listing) {
   return Astro.redirect('/shop');
 }
 
-const currentPath = `/shop/${item.slug}`;
+const currentPath = item ? `/shop/${item.slug}` : `/shop/${listing!.slug}`;
 const preview = isShopBuyPreview();
-const showBuy = preview && previewItem(item.id)?.buyable === true;
-const quoteHref = `/shop/quote?add=${encodeURIComponent(item.id)}`;
+const showBuy = Boolean(item && preview && previewItem(item.id)?.buyable === true);
+const quoteHref = item ? `/shop/quote?add=${encodeURIComponent(item.id)}` : '/shop/quote';
+const pageTitle = item?.name ?? listing!.title;
+const pageSummary = item?.summary ?? listing!.summary;
 const crumbs = [
   { label: 'Home', href: '/' },
   { label: 'Shop', href: '/shop' },
-  ...(item.categorySlug && item.categoryName
-    ? [{ label: item.categoryName, href: `/shop/category/${item.categorySlug}` }]
-    : [{ label: 'Bundles', href: '/shop/bundles' }]),
-  { label: item.name },
+  ...(item
+    ? item.categorySlug && item.categoryName
+      ? [{ label: item.categoryName, href: `/shop/category/${item.categorySlug}` }]
+      : [{ label: 'Bundles', href: '/shop/bundles' }]
+    : [{ label: listing!.categoryName, href: `/shop/category/${listing!.categorySlug}` }]),
+  { label: pageTitle },
 ];
 ---
 
 <ShopShell
-  title={item.name}
-  description={`${item.name}. ${item.summary}`}
+  title={pageTitle}
+  description={`${pageTitle}. ${pageSummary}`}
   currentPath={currentPath}
   pageId="shop-item"
   noindex={true}
 >
   <Hero
-    eyebrow={item.placeholder ? 'EXAMPLE - not for sale' : 'Shop'}
-    title={item.name}
-    subtitle={item.summary}
+    eyebrow={item?.placeholder ? 'EXAMPLE - not for sale' : 'Shop'}
+    title={pageTitle}
+    subtitle={pageSummary}
     ctaText={showBuy ? 'Buy now' : 'Request a quote'}
-    ctaHref={showBuy ? `/shop/basket?add=${encodeURIComponent(item.id)}` : quoteHref}
+    ctaHref={showBuy ? `/shop/basket?add=${encodeURIComponent(item!.id)}` : quoteHref}
     secondaryCtaText={showBuy ? 'Request a quote' : undefined}
     secondaryCtaHref={showBuy ? quoteHref : undefined}
     scrollTargetId="#shop-item-details"
@@ -57,8 +67,20 @@ const crumbs = [
   />
   <Breadcrumbs items={crumbs} />
   <MarketingPageBands>
-    <ShopSection id="shop-item-details" eyebrow="Item" title={item.name} byline="Supplied by BIGPONS.">
-      <ShopItemBody item={item} />
+    <ShopSection
+      id="shop-item-details"
+      eyebrow={item?.kind === 'bundle' ? 'Bundle' : 'Item'}
+      title={item?.kind === 'bundle' ? 'Bundle details' : pageTitle}
+      byline="Supplied by BIGPONS."
+    >
+      {item ? (
+        item.kind === 'bundle' ? <ShopBundleDetail item={item} /> : <ShopItemBody item={item} />
+      ) : (
+        <>
+          <p class="text-content">{listing!.brand}. Quote on request.</p>
+          <p class="text-content">Single items are quote on request. No payment is taken here.</p>
+        </>
+      )}
     </ShopSection>
   </MarketingPageBands>
 </ShopShell>

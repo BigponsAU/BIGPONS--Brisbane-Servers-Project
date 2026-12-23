@@ -1,0 +1,66 @@
+---
+import FeatureGlyph from '../marketing/FeatureGlyph.astro';
+import { sitePath } from '../../lib/site-path';
+import { formatHeadingCopy } from '../../lib/copy-style';
+import type { PublicShopItem } from '../../data/shop/catalogue';
+import { bundleCardIncludes, bundleGlyph } from '../../lib/shop/bundle-display';
+import { isShopBuyPreview } from '../../lib/shop/flags';
+import { formatAudShopPrice } from '../../lib/shop/money';
+import { previewItem } from '../../lib/shop/preview-catalogue';
+import { proposedBundlePrice } from '../../lib/shop/preview-prices';
+import ShopPurchaseActions from './ShopPurchaseActions.astro';
+
+interface Props {
+  item: PublicShopItem;
+}
+
+const { item } = Astro.props;
+const preview = isShopBuyPreview();
+const proposed = proposedBundlePrice(item.id);
+const showPrice = preview && proposed?.proposedPriceIncGst != null;
+const buyable = preview && previewItem(item.id)?.buyable === true;
+const href = sitePath(`/shop/${item.slug}`);
+const title = formatHeadingCopy(item.name);
+const includes = bundleCardIncludes(item);
+const glyph = bundleGlyph(item.id);
+---
+
+<article class="shop-bundle-card">
+  <div class="shop-bundle-card__mark" aria-hidden="true">
+    <FeatureGlyph name={glyph} size={22} />
+  </div>
+  <h3 class="shop-bundle-card__title">
+    <a href={href}>{title}</a>
+  </h3>
+  <p class="shop-bundle-card__summary">{item.summary}</p>
+  {includes.length > 0 && (
+    <ul class="shop-bundle-card__includes">
+      {includes.map((line) => <li>{line}</li>)}
+    </ul>
+  )}
+  <div class="shop-bundle-card__footer">
+    {showPrice && proposed?.proposedPriceIncGst != null ? (
+      <p class="shop-bundle-card__price">{formatAudShopPrice(Math.round(proposed.proposedPriceIncGst * 100))}</p>
+    ) : (
+      <p class="shop-bundle-card__price shop-bundle-card__price--quote">Quote on request</p>
+    )}
+    {buyable ? (
+      <ShopPurchaseActions
+        hideWhenClosed
+        hideNote
+        buyable
+        itemId={item.id}
+        quoteHref={`/shop/quote?add=${encodeURIComponent(item.id)}`}
+      />
+    ) : (
+      <p class="shop-bundle-card__more">
+        <a href={href}>View details</a>
+      </p>
+    )}
+    {buyable && (
+      <p class="shop-bundle-card__more">
+        <a href={href}>View details</a>
+      </p>
+    )}
+  </div>
+</article>

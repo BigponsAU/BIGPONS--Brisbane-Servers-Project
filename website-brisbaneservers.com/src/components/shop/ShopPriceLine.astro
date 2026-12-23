@@ -15,14 +15,10 @@ const showProposed = isShopBuyPreview() && proposed?.proposedPriceIncGst != null
 const label = getDisplayPrice(Astro.props.id);
 ---
 
-{showProposed && proposed?.proposedPriceIncGst != null && proposed.priceBeforeCardFeeIncGst != null ? (
+{showProposed && proposed?.proposedPriceIncGst != null ? (
   <div class="section-description">
     <p>
       Proposed price {formatAudIncGst(Math.round(proposed.proposedPriceIncGst * 100))}. {PROPOSED_PRICE_NOTE}
-    </p>
-    <p>
-      Before card-fee inclusion: {formatAudIncGst(Math.round(proposed.priceBeforeCardFeeIncGst * 100))}.
-      After card-fee inclusion: {formatAudIncGst(Math.round(proposed.proposedPriceIncGst * 100))}.
     </p>
   </div>
 ) : (

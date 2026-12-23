@@ -98,12 +98,17 @@ describe('preview placeholder prices', () => {
   it('puts the proposed card price on the bundle listing pages', () => {
     const bundlesPage = readFileSync(join(projectRoot, 'src', 'pages', 'shop', 'bundles', 'index.astro'), 'utf8');
     const shopPage = readFileSync(join(projectRoot, 'src', 'pages', 'shop', 'index.astro'), 'utf8');
-    const cardPrice = readFileSync(join(projectRoot, 'src', 'components', 'shop', 'ShopBundleCardPrice.astro'), 'utf8');
-    expect(bundlesPage).toContain('ShopBundleCardPrice');
-    expect(shopPage).toContain('ShopBundleCardPrice');
-    expect(cardPrice).toContain('proposedPriceIncGst');
-    expect(cardPrice).toContain('PROPOSED_PRICE_NOTE');
-    expect(cardPrice).not.toMatch(/surcharge/i);
+    const card = readFileSync(join(projectRoot, 'src', 'components', 'shop', 'ShopBundleCard.astro'), 'utf8');
+    const detail = readFileSync(join(projectRoot, 'src', 'components', 'shop', 'ShopBundleDetail.astro'), 'utf8');
+    expect(bundlesPage).toContain('ShopBundleCard');
+    expect(shopPage).toContain('ShopBundleCard');
+    expect(bundlesPage).toContain('Fixed-price bundles');
+    expect(bundlesPage).not.toMatch(/eyebrow="Bundles"\s+title="Bundles"/);
+    expect(card).toContain('proposedPriceIncGst');
+    expect(card).toContain('formatAudShopPrice');
+    expect(card).not.toMatch(/surcharge/i);
+    expect(detail).toContain('formatAudShopPrice');
+    expect(detail).not.toMatch(/Before card-fee inclusion|After card-fee inclusion|Image to follow/);
   });
 
   it('does not put supplier fields in the preview catalogue', () => {

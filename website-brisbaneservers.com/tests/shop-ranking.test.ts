@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { rankedBundleListings, rankedListingsForCategory } from '../src/lib/shop/ranking/listings';
+import { algorithmListingCards, remainingCatalogueCards } from '../src/lib/shop/category-listings';
 import { rankFeedInChunks } from '../src/lib/shop/ranking/rank-feed';
 import { parseFeedCsv } from '../src/lib/shop/engine/feed';
 
@@ -21,6 +22,42 @@ describe('ranked catalogue listings', () => {
   it('keeps dealer fields out of the customer-facing ranked data', () => {
     const raw = JSON.stringify(rankedListingsForCategory('networking'));
     expect(raw).not.toMatch(/dealerEx|costExGst|supplierStockCode|stockAvailable|marginHeadroom/i);
+  });
+
+  it('keeps the category page listing free of ranking labels', async () => {
+    const { readFileSync } = await import('fs');
+    const { dirname, join } = await import('path');
+    const { fileURLToPath } = await import('url');
+    const source = readFileSync(
+      join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'pages', 'shop', 'category', '[slug].astro'),
+      'utf8',
+    );
+    expect(source).not.toMatch(/Ranked catalogue|Ranked listings|attractiveness|Score \{|shop-ranked-rank|shop-product-list/);
+    expect(source).toMatch(/quote on request/i);
+    expect(source).toContain('algorithmListingCards');
+    expect(source).toContain('CardGrid');
+    expect(source).toContain('View details');
+  });
+
+  it('shows algorithm products as cards in algorithm order and keeps one card for duplicates', () => {
+    const storage = algorithmListingCards('storage');
+    const ranked = rankedListingsForCategory('storage');
+    expect(storage).toHaveLength(ranked.length);
+    expect(storage[0]?.title).toBe('Seagate IronWolf 4TB 3.5-inch SATA NAS hard drive');
+    expect(storage[0]?.href).toBe('/shop/seagate-ironwolf-4tb');
+    expect(storage[3]?.title).toBe('Seagate IronWolf 8TB 3.5-inch SATA NAS hard drive');
+    expect(remainingCatalogueCards('storage').map((card) => card.title).join(' ')).not.toMatch(/IronWolf 4TB|IronWolf 8TB/);
+
+    const networking = algorithmListingCards('networking');
+    const networkingRanked = rankedListingsForCategory('networking');
+    expect(networking[0]?.title).toBe(networkingRanked[0]?.title);
+    expect(networking[29]?.href).toBe('/shop/ubiquiti-u7-pro');
+    expect(remainingCatalogueCards('networking').some((card) => card.href === '/shop/ubiquiti-u7-pro')).toBe(false);
+
+    const software = algorithmListingCards('software-and-licensing');
+    expect(software[44]?.title).toMatch(/Veeam Data Cloud for Microsoft 365 Express/);
+    expect(software[23]?.title).toMatch(/Adobe Acrobat Sign Solutions Business/);
+    expect(software.every((card) => !/\$\d/.test(card.description))).toBe(true);
   });
 });
 

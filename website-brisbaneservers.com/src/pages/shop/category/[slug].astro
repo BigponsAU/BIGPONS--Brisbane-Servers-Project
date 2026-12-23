@@ -10,9 +10,8 @@ import CardGrid from '../../../components/CardGrid.astro';
 import ShopSection from '../../../components/shop/ShopSection.astro';
 import ShopShell from '../../../components/shop/ShopShell.astro';
 import { categories } from '../../../data/shop/categories';
-import { productsInCategory } from '../../../data/shop/catalogue';
 import { isShopBuyPreview } from '../../../lib/shop/flags';
-import { rankedListingsForCategory } from '../../../lib/shop/ranking/listings';
+import { algorithmListingCards, remainingCatalogueCards } from '../../../lib/shop/category-listings';
 
 export function getStaticPaths() {
   return categories.map((category) => ({
@@ -25,8 +24,8 @@ const category = categories.find((item) => item.slug === slug);
 if (!category) {
   return Astro.redirect('/shop');
 }
-const items = productsInCategory(category.slug);
-const ranked = rankedListingsForCategory(category.slug);
+const catalogueCards = remainingCatalogueCards(category.slug);
+const listingCards = algorithmListingCards(category.slug);
 const currentPath = `/shop/category/${category.slug}`;
 const preview = isShopBuyPreview();
 ---
@@ -45,7 +44,7 @@ const preview = isShopBuyPreview();
     ctaHref={preview ? '/shop/basket' : '/shop/quote'}
     secondaryCtaText={preview ? 'Request a quote' : undefined}
     secondaryCtaHref={preview ? '/shop/quote' : undefined}
-    scrollTargetId="#shop-category-items"
+    scrollTargetId={catalogueCards.length > 0 ? '#shop-category-items' : '#shop-category-products'}
     scrollLabel="Browse items"
   />
   <Breadcrumbs
@@ -56,49 +55,49 @@ const preview = isShopBuyPreview();
     ]}
   />
   <MarketingPageBands>
-    <ShopSection
-      id="shop-category-items"
-      eyebrow="Catalogue"
-      title={category.name}
-      byline="Quoted items from the review catalogue. Single items stay quote-only until a price is approved."
-    >
-      {items.length === 0 ? (
-        <p class="text-content">No items in this category yet.</p>
-      ) : (
+    {catalogueCards.length > 0 && (
+      <ShopSection
+        id="shop-category-items"
+        eyebrow="Catalogue"
+        title={category.name}
+        byline="Quoted items in this category. Single items are quote on request."
+      >
         <CardGrid columns={2}>
-          {items.map((item) => (
+          {catalogueCards.map((item) => (
             <div class="shop-catalogue-card">
               <Card
-                title={item.name}
-                description={item.summary}
-                href={`/shop/${item.slug}`}
+                title={item.title}
+                description={item.description}
+                href={item.href}
                 actionLabel="View details"
               />
             </div>
           ))}
         </CardGrid>
-      )}
-    </ShopSection>
+      </ShopSection>
+    )}
     <ShopSection
-      id="shop-category-ranked"
-      eyebrow="Ranked catalogue"
-      title="Ranked listings"
-      byline="Ordered by attractiveness score. Prices stay blank until approved. More than four items are listed in each category."
+      id="shop-category-products"
+      eyebrow="Catalogue"
+      title="Products"
+      byline="Items in this category. Single items are quote on request."
     >
-      {ranked.length === 0 ? (
-        <p class="text-content">No ranked listings in this category yet.</p>
+      {listingCards.length === 0 ? (
+        <p class="text-content">No products in this category yet.</p>
       ) : (
-        <ol class="shop-ranked-list">
-          {ranked.map((item) => (
-            <li>
-              <span class="shop-ranked-rank">{item.rank}</span>
-              <span>
-                <strong>{item.title}</strong>
-                {' '}{item.brand}. Score {item.score}. Quote on request.
-              </span>
-            </li>
+        <CardGrid columns={2}>
+          {listingCards.map((item) => (
+            <div class="shop-catalogue-card">
+              <Card
+                title={item.title}
+                description={item.description}
+                href={item.href}
+                actionLabel="View details"
+                preserveTitle={true}
+              />
+            </div>
           ))}
-        </ol>
+        </CardGrid>
       )}
     </ShopSection>
   </MarketingPageBands>

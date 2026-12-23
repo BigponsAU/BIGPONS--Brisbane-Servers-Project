@@ -8,16 +8,14 @@ import Hero from '../../components/Hero.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Card from '../../components/Card.astro';
 import CardGrid from '../../components/CardGrid.astro';
-import ShopBundleCardPrice from '../../components/shop/ShopBundleCardPrice.astro';
+import ShopBundleCard from '../../components/shop/ShopBundleCard.astro';
 import ShopOrderingWall from '../../components/shop/ShopOrderingWall.astro';
-import ShopPurchaseActions from '../../components/shop/ShopPurchaseActions.astro';
 import ShopSection from '../../components/shop/ShopSection.astro';
 import ShopShell from '../../components/shop/ShopShell.astro';
 import { sitePath } from '../../lib/site-path';
 import { categories } from '../../data/shop/categories';
 import { listPublicItems } from '../../data/shop/catalogue';
 import { isShopBuyPreview } from '../../lib/shop/flags';
-import { previewItem } from '../../lib/shop/preview-catalogue';
 
 const currentPath = '/shop';
 const preview = isShopBuyPreview();
@@ -69,30 +67,13 @@ const bundles = listPublicItems().filter((item) => item.kind === 'bundle');
       title="Fixed-price bundles"
       byline="A bundle is one proposed price for the named items and a defined scope of work. Prices are not approved."
     >
-      <CardGrid columns={2}>
+      <div class="shop-bundle-grid">
         {bundles.map((bundle) => (
           <div class="shop-card-hover">
-            <div class="shop-catalogue-card">
-              <Card
-                title={bundle.name}
-                description={bundle.summary}
-                href={`/shop/${bundle.slug}`}
-                actionLabel="View details"
-              />
-              <ShopBundleCardPrice id={bundle.id} />
-              {preview && previewItem(bundle.id)?.buyable && (
-                <ShopPurchaseActions
-                  hideWhenClosed
-                  hideNote
-                  buyable
-                  itemId={bundle.id}
-                  quoteHref={`/shop/quote?add=${encodeURIComponent(bundle.id)}`}
-                />
-              )}
-            </div>
+            <ShopBundleCard item={bundle} />
           </div>
         ))}
-      </CardGrid>
+      </div>
       <p>
         <a class="btn btn-secondary" href={sitePath('/shop/bundles')}>All bundles</a>
       </p>

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { PRICES_APPROVED } from '../src/data/shop/prices';
 import { CHECKOUT_ENABLED, ORDER_TRACKING_ENABLED, QUOTE_ENABLED } from '../src/data/shop/shop-config';
 import type { Bundle, Product, ServiceAddOn } from '../src/data/shop/types';
-import { gstIncludedCents } from '../src/lib/shop/money';
+import { formatAudShopPrice, gstIncludedCents } from '../src/lib/shop/money';
 import { railAllowed } from '../src/lib/shop/payment-policy';
 import { getPriceCatalog, priceOrder, type PriceCatalog } from '../src/lib/shop/pricing';
 
@@ -67,6 +67,13 @@ function catalog(overrides: Partial<PriceCatalog> = {}): PriceCatalog {
     ...overrides,
   };
 }
+
+describe('shop display prices', () => {
+  it('groups thousands and keeps the inc GST label', () => {
+    expect(formatAudShopPrice(194900)).toBe(`${String.fromCharCode(36)}1,949 inc GST`);
+    expect(formatAudShopPrice(973900)).toBe(`${String.fromCharCode(36)}9,739 inc GST`);
+  });
+});
 
 describe('price flags', () => {
   it('keeps prices, checkout, and tracking off in the checked-in config', () => {

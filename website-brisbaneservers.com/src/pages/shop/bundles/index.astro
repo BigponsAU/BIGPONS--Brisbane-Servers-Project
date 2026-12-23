@@ -5,15 +5,11 @@ import '../../../styles/shop-catalogue.css';
 import MarketingPageBands from '../../../components/MarketingPageBands.astro';
 import Hero from '../../../components/Hero.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
-import Card from '../../../components/Card.astro';
-import CardGrid from '../../../components/CardGrid.astro';
-import ShopBundleCardPrice from '../../../components/shop/ShopBundleCardPrice.astro';
-import ShopPurchaseActions from '../../../components/shop/ShopPurchaseActions.astro';
+import ShopBundleCard from '../../../components/shop/ShopBundleCard.astro';
 import ShopSection from '../../../components/shop/ShopSection.astro';
 import ShopShell from '../../../components/shop/ShopShell.astro';
 import { listPublicItems } from '../../../data/shop/catalogue';
 import { isShopBuyPreview } from '../../../lib/shop/flags';
-import { previewItem } from '../../../lib/shop/preview-catalogue';
 
 const bundles = listPublicItems().filter((item) => item.kind === 'bundle');
 const currentPath = '/shop/bundles';
@@ -22,14 +18,14 @@ const preview = isShopBuyPreview();
 
 <ShopShell
   title="Fixed-price bundles"
-  description="Example bundles quoted as one set of items and a defined scope of work, supplied by BIGPONS."
+  description="Fixed-price bundles supplied by BIGPONS, with the named items and a defined scope of work."
   currentPath={currentPath}
   pageId="shop-bundles"
 >
   <Hero
     eyebrow="Shop"
     title="Fixed-price bundles"
-    subtitle="Each bundle is one quote for the items and the work named on the page."
+    subtitle="Each bundle is one price for the items and the work named on the page."
     ctaText={preview ? 'Buy now' : 'Request a quote'}
     ctaHref={preview ? '/shop/basket' : '/shop/quote'}
     secondaryCtaText={preview ? 'Request a quote' : undefined}
@@ -47,32 +43,13 @@ const preview = isShopBuyPreview();
   <MarketingPageBands>
     <ShopSection
       id="shop-bundle-list"
-      eyebrow="Bundles"
-      title="Bundles"
-      byline="Proposed bundle prices for review. They are not approved and nothing is for sale."
+      eyebrow="Shop"
+      title="Fixed-price bundles"
+      byline="Proposed prices for review. They are not approved and nothing is for sale."
     >
-      <CardGrid columns={2}>
-        {bundles.map((bundle) => (
-          <div class="shop-catalogue-card">
-            <Card
-              title={bundle.name}
-              description={bundle.summary}
-              href={`/shop/${bundle.slug}`}
-              actionLabel="View details"
-            />
-            <ShopBundleCardPrice id={bundle.id} />
-            {preview && previewItem(bundle.id)?.buyable && (
-              <ShopPurchaseActions
-                hideWhenClosed
-                hideNote
-                buyable
-                itemId={bundle.id}
-                quoteHref={`/shop/quote?add=${encodeURIComponent(bundle.id)}`}
-              />
-            )}
-          </div>
-        ))}
-      </CardGrid>
+      <div class="shop-bundle-grid">
+        {bundles.map((bundle) => <ShopBundleCard item={bundle} />)}
+      </div>
     </ShopSection>
   </MarketingPageBands>
 </ShopShell>

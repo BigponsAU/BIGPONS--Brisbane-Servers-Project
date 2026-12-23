@@ -20,6 +20,7 @@ import { formatHeadingCopy } from '../lib/copy-style';
  * @property {'small' | 'medium' | 'large' | 'featured'} [size='medium'] - Card size variant
  * @property {'standard' | 'wide' | 'tall' | 'asymmetric'} [layout='standard'] - Card layout variant
  * @property {boolean} [emphasis=false] - Whether to apply emphasis styling
+ * @property {boolean} [preserveTitle=false] - Keep the title text as supplied
  */
 interface Props {
   title: string;
@@ -34,6 +35,7 @@ interface Props {
   size?: 'small' | 'medium' | 'large' | 'featured';
   layout?: 'standard' | 'wide' | 'tall' | 'asymmetric';
   emphasis?: boolean;
+  preserveTitle?: boolean;
 }
 
 const {
@@ -47,11 +49,12 @@ const {
   semanticLevel = 'medium',
   size = 'medium',
   layout = 'standard',
-  emphasis = false
+  emphasis = false,
+  preserveTitle = false
 } = Astro.props;
 
 const resolvedGlyph = featureGlyph ?? resolveFeatureGlyph(icon);
-const headingTitle = formatHeadingCopy(title || 'Card title');
+const headingTitle = preserveTitle ? (title || 'Card title') : formatHeadingCopy(title || 'Card title');
 const ctaLabel = formatHeadingCopy(actionLabel);
 
 const Tag = href ? 'a' : 'div';
@@ -82,7 +85,7 @@ const resolvedHref =
     </div>
   )}
   <h3 class="card-title">
-    <SemanticText text={headingTitle} semanticLevel={semanticLevel} isParent={true} />
+    <SemanticText text={headingTitle} semanticLevel={semanticLevel} isParent={true} preserveCase={preserveTitle} />
   </h3>
   {description && (
     <p class="card-description" set:html={description} />
