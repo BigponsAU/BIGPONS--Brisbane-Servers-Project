@@ -44,10 +44,10 @@ const SUBCATEGORY_LABEL: Record<string, string> = {
   '13-inch': '13-inch',
   '2-in-1-and-detachable': '2-in-1',
   'productivity-and-os': 'Productivity and OS',
-  'endpoint-and-network-security': 'Security',
-  'network-security': 'Security',
-  'creative-and-document': 'Documents',
-  'document-workflow': 'Documents',
+  'endpoint-and-network-security': 'Endpoint security',
+  'network-security': 'Network security',
+  'creative-and-document': 'Creative documents',
+  'document-workflow': 'Document workflow',
   'backup-and-cloud': 'Backup and cloud',
   'backup-software': 'Backup',
   'cloud-storage': 'Cloud storage',
@@ -59,9 +59,10 @@ function categoryName(slug: string): string {
 
 function partFromTitle(title: string): string {
   const bracket = title.match(/\(([A-Z0-9][A-Z0-9._-]{2,})\)/i);
-  if (bracket?.[1]) return bracket[1];
-  const model = title.match(/\b([A-Z]{1,6}-?[A-Z0-9]{2,}[A-Z0-9-]*)\b/);
-  return model?.[1] ?? '';
+  if (bracket?.[1] && /\d/.test(bracket[1])) return bracket[1];
+  const ignored = new Set(['PORT', 'PORTS', 'WIFI', 'POE', 'SFP', 'USB', 'SSD', 'HDD', 'NAS', 'LAN', 'WAN']);
+  const models = [...title.matchAll(/\b([A-Z]{1,8}-?[A-Z0-9]{2,}[A-Z0-9-]*)\b/g)].map((match) => match[1]!);
+  return models.find((model) => /\d/.test(model) && !ignored.has(model.toUpperCase())) ?? '';
 }
 
 function pushSpec(specs: CatalogueSpec[], label: string, value: string | undefined): void {
@@ -93,7 +94,6 @@ export function parseCatalogueSpecs(title: string, extra: string[] = []): Catalo
   if (/\b2-bay\b|\b2-BAY\b/i.test(text)) pushSpec(specs, 'Bays', '2');
   if (/\b4-bay\b|\b4-BAY\b/i.test(text)) pushSpec(specs, 'Bays', '4');
   if (/\bups\b/i.test(text)) pushSpec(specs, 'Type', 'UPS');
-  for (const line of extra.slice(0, 4)) pushSpec(specs, 'Detail', line);
   return specs;
 }
 
@@ -116,7 +116,7 @@ function conceptsFor(product: {
   add('wifi7', /wi-?fi\s*7|wifi-7|be\d/);
   add('poe', /poe/);
   add('gateway', /gateway|dream machine|router/);
-  add('ups', /\bups\b|power/);
+  add('ups', /\bups\b/);
   add('nas-appliance', /\bnas\b.*bay|bay nas|qnap|asustor|ts-\d/);
   add('nas-drive', /ironwolf|nas hard|nas drive/);
   add('portable-storage', /portable|usb-c ssd|t9|t7/);

@@ -59,7 +59,7 @@ export function pairedProducts(slug: string, limit = 4): CatalogueSuggestion[] {
 
   if (product.concepts.includes('switch') || product.subcategory === 'switches') {
     take((candidate) => candidate.subcategory === 'access-points');
-    take((candidate) => candidate.subcategory === 'power-protection' || candidate.concepts.includes('ups'));
+    take((candidate) => candidate.subcategory === 'power-protection');
     take((candidate) => candidate.subcategory === 'gateways');
   } else if (product.concepts.includes('access-point') || product.subcategory === 'access-points') {
     take((candidate) => candidate.concepts.includes('poe') && candidate.subcategory === 'switches');

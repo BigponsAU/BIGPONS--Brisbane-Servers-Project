@@ -35,6 +35,7 @@ export interface CatalogueSearchHit {
 export interface CatalogueSearchResult {
   query: string;
   hits: CatalogueSearchHit[];
+  total: number;
   bundles: CatalogueSearchBundle[];
   suggestions: string[];
   corrected: boolean;
@@ -144,13 +145,13 @@ function matchingBundles(query: string, concepts: string[], bundles: CatalogueSe
     .map((item) => {
       const hay = normalise(`${item.name} ${item.summary} ${item.included.join(' ')}`);
       let score = 0;
-      if (concepts.includes('nas') || concepts.includes('backup') || concepts.includes('offsite') || /nas|backup/.test(text)) {
-        if (/nas|backup|wasabi/.test(hay)) score += 5;
+      if (concepts.includes('nas') || concepts.includes('offsite') || /\bnas\b|offsite|off-site/.test(text)) {
+        if (/\bnas\b|wasabi|offsite/.test(hay)) score += 5;
       }
       if (concepts.includes('notebook') || /laptop|cad/.test(text)) {
         if (/laptop|thinkpad/.test(hay)) score += 5;
       }
-      if (concepts.includes('switch') || concepts.includes('office') || concepts.includes('access-point') || /office|wifi|network/.test(text)) {
+      if (!concepts.includes('warehouse') && (concepts.includes('switch') || concepts.includes('office') || concepts.includes('access-point') || /office|wifi|network/.test(text))) {
         if (/network|office|wi-fi|switch/.test(hay)) score += 4;
       }
       if (hay.includes(text) && text.length > 3) score += 3;
@@ -180,15 +181,37 @@ export function searchCatalogue(
     .filter((row) => row.score >= 8 || row.semantic >= 10)
     .sort((a, b) => b.score - a.score);
 
-  const hits = scored.slice(0, 36).map(({ product, reason }) => ({ product, reason }));
+  const focused = scored.filter((row) => matchesPrimaryIntent(concepts, row.product, row.lexical));
+  const hits = focused.slice(0, 36).map(({ product, reason }) => ({ product, reason }));
   const suggestions = hits.length >= 3 ? [] : fallbackSuggestions(trimmed, concepts);
   return {
     query: trimmed,
     hits,
+    total: focused.length,
     bundles: trimmed ? matchingBundles(trimmed, concepts, bundles) : [],
     suggestions,
-    corrected: scored.some((row) => row.reason === 'Close spelling match'),
+    corrected: focused.some((row) => row.reason === 'Close spelling match'),
   };
+}
+
+function matchesPrimaryIntent(concepts: string[], product: CatalogueSearchProduct, lexical: number): boolean {
+  if (lexical >= 16) return true;
+  if (concepts.includes('switch') && !concepts.includes('nas') && !concepts.includes('notebook')) {
+    return product.concepts.includes('switch');
+  }
+  if (concepts.includes('access-point') && concepts.includes('wifi6')) {
+    return product.concepts.includes('access-point') && product.concepts.includes('wifi6');
+  }
+  if (concepts.includes('nas') && (concepts.includes('offsite') || concepts.includes('backup'))) {
+    return product.concepts.includes('nas-appliance') || product.concepts.includes('nas-drive') || product.concepts.includes('backup');
+  }
+  if (concepts.includes('notebook') && concepts.includes('high-memory')) {
+    return product.concepts.includes('notebook');
+  }
+  if (concepts.includes('redundant-power') || (concepts.includes('ups') && !concepts.includes('switch'))) {
+    return product.concepts.includes('ups') || product.subcategory === 'power-protection';
+  }
+  return true;
 }
 
 function fallbackSuggestions(query: string, concepts: string[]): string[] {

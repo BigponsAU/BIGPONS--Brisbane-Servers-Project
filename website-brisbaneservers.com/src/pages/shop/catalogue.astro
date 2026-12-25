@@ -39,17 +39,6 @@ const suggested = listCatalogueProducts().filter((product) => product.curated).s
   <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Shop', href: '/shop' }, { label: 'Product catalogue' }]} />
   <MarketingPageBands>
     <ShopSection
-      id="shop-catalogue-browse"
-      eyebrow="Catalogue"
-      title="All products"
-      byline="Filter by category, brand, availability, and specification. Single items are quote on request."
-    >
-      <ShopCatalogueBrowser
-        heading="All products"
-        byline="Single items are quote on request."
-      />
-    </ShopSection>
-    <ShopSection
       variant="primary-light"
       eyebrow="Suggested"
       title="Suggested setups"
@@ -78,6 +67,17 @@ const suggested = listCatalogueProducts().filter((product) => product.curated).s
           </article>
         ))}
       </div>
+    </ShopSection>
+    <ShopSection
+      id="shop-catalogue-browse"
+      eyebrow="Catalogue"
+      title="All products"
+      byline="Filter by category, brand, availability, and specification. Single items are quote on request."
+    >
+      <ShopCatalogueBrowser
+        heading="All products"
+        byline="Single items are quote on request."
+      />
     </ShopSection>
   </MarketingPageBands>
 </ShopShell>

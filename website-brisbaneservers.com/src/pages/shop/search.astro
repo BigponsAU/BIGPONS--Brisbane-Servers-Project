@@ -62,7 +62,7 @@ const suggested = listCatalogueProducts().filter((product) => product.curated).s
         <div data-shop-search-bundles hidden></div>
         <div class="shop-product-grid" data-shop-search-grid></div>
         <div data-shop-search-fallback hidden></div>
-        <section class="shop-suggestions">
+        <section class="shop-suggestions" data-shop-search-suggested>
           <h2 class="section-title">Suggested catalogue items</h2>
           <div class="shop-product-grid">
             {suggested.map((product) => (

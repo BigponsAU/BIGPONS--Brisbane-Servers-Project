@@ -170,15 +170,17 @@ function bindSearch(root: HTMLElement, index: CatalogueIndex): void {
   };
   input?.addEventListener('input', paintSuggest);
 
+  const suggested = root.querySelector<HTMLElement>('[data-shop-search-suggested]');
   if (!query) {
     if (status) status.textContent = 'Search the catalogue by product, brand, part number, or use case.';
     return;
   }
+  if (suggested) suggested.hidden = true;
 
   const result = searchCatalogue(query, index.products, index.bundles);
   if (status) {
-    status.textContent = result.hits.length
-      ? `${result.hits.length} catalogue matches for “${query}”.`
+    status.textContent = result.total
+      ? `${result.total} catalogue match${result.total === 1 ? '' : 'es'} for “${query}”.`
       : `No close catalogue matches for “${query}”.`;
   }
   if (grid) grid.innerHTML = result.hits.map((hit) => cardHtml(hit.product)).join('');
