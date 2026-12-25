@@ -181,8 +181,8 @@ export function searchCatalogue(
     .filter((row) => row.score >= 8 || row.semantic >= 10)
     .sort((a, b) => b.score - a.score);
 
-  const focused = scored.filter((row) => matchesPrimaryIntent(concepts, row.product, row.lexical));
-  const hits = focused.slice(0, 36).map(({ product, reason }) => ({ product, reason }));
+  const focused = scored.filter((row) => matchesPrimaryIntent(trimmed, concepts, row.product));
+  const hits = focused.map(({ product, reason }) => ({ product, reason }));
   const suggestions = hits.length >= 3 ? [] : fallbackSuggestions(trimmed, concepts);
   return {
     query: trimmed,
@@ -194,8 +194,10 @@ export function searchCatalogue(
   };
 }
 
-function matchesPrimaryIntent(concepts: string[], product: CatalogueSearchProduct, lexical: number): boolean {
-  if (lexical >= 16) return true;
+function matchesPrimaryIntent(query: string, concepts: string[], product: CatalogueSearchProduct): boolean {
+  const needle = normalise(query);
+  if (product.partNumber && needle.includes(normalise(product.partNumber))) return true;
+  if (needle.length > 8 && normalise(product.title).includes(needle)) return true;
   if (concepts.includes('switch') && !concepts.includes('nas') && !concepts.includes('notebook')) {
     return product.concepts.includes('switch');
   }

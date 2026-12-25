@@ -219,6 +219,15 @@
   font-weight: 700;
 }
 
+.shop-catalogue [hidden],
+.shop-suggestions[hidden],
+.shop-catalogue-suggest[hidden],
+.shop-catalogue-chips[hidden],
+.shop-catalogue-more [hidden],
+.shop-catalogue-clear [hidden] {
+  display: none !important;
+}
+
 .shop-catalogue {
   display: grid;
   gap: 1rem;

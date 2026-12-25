@@ -97,7 +97,8 @@ const indexPath = sitePath('/catalogue-index.json');
             <legend>Specifications</legend>
             {facets.specs.map((spec) => {
               const [, label, value] = spec.split(':');
-              const pretty = `${label}: ${value}`.replace(/\b\w/g, (char) => char.toUpperCase());
+              const prettyValue = value === 'poe' ? 'PoE' : value === 'ups' ? 'UPS' : value.replace(/wi-fi/g, 'Wi-Fi').replace(/\b\w/g, (char) => char.toUpperCase());
+              const pretty = `${label!.replace(/\b\w/g, (char) => char.toUpperCase())}: ${prettyValue}`;
               return (
                 <label>
                   <input type="checkbox" value={spec} data-shop-filter="spec" data-label={pretty} />
