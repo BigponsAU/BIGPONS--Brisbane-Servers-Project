@@ -122,6 +122,8 @@ export function checkLivePlaceholderRefs(
 const RESERVED_SLUGS = new Set([
   'quote',
   'category',
+  'catalogue',
+  'search',
   'bundles',
   'policies',
   'terms',

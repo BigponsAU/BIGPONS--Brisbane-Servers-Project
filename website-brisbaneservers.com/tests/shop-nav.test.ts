@@ -12,6 +12,7 @@ describe('shop navigation', () => {
     expect(shop?.href).toBe('/shop');
     expect(shop?.children?.map((child) => child.label)).toEqual([
       'Shop home',
+      'All products',
       'Networking',
       'Storage',
       'Business notebooks',
@@ -22,6 +23,7 @@ describe('shop navigation', () => {
     ]);
     expect(shop?.children?.map((child) => child.href)).toEqual([
       '/shop',
+      '/shop/catalogue',
       '/shop/category/networking',
       '/shop/category/storage',
       '/shop/category/business-notebooks',

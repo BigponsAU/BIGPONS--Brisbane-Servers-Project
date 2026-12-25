@@ -219,7 +219,231 @@
   font-weight: 700;
 }
 
+.shop-catalogue {
+  display: grid;
+  gap: 1rem;
+}
+
+.shop-catalogue-search {
+  display: grid;
+  gap: 0.45rem;
+  position: relative;
+}
+
+.shop-catalogue-search__label {
+  font-weight: 600;
+}
+
+.shop-catalogue-search__row {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.shop-catalogue-search input[type='search'] {
+  flex: 1;
+  min-width: 0;
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.7rem;
+  border: 1px solid rgba(var(--primary-color-rgb), 0.28);
+  background: #fff;
+}
+
+.shop-catalogue-suggest {
+  list-style: none;
+  margin: 0;
+  padding: 0.35rem;
+  position: absolute;
+  z-index: 4;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid rgba(var(--primary-color-rgb), 0.2);
+  border-radius: 0.7rem;
+  box-shadow: var(--card-shadow, 0 10px 28px rgba(15, 23, 42, 0.08));
+}
+
+.shop-catalogue-suggest a {
+  display: block;
+  padding: 0.45rem 0.55rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.shop-catalogue-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.shop-catalogue-prompt,
+.shop-catalogue-chip {
+  display: inline-flex;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--primary-color-rgb), 0.22);
+  background: rgba(var(--primary-color-rgb), 0.06);
+  color: inherit;
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+
+.shop-catalogue-layout {
+  display: grid;
+  grid-template-columns: minmax(14rem, 17rem) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.shop-catalogue-filters fieldset {
+  border: 0;
+  margin: 0 0 0.9rem;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.shop-catalogue-filters legend {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.shop-catalogue-filters label {
+  display: flex;
+  gap: 0.45rem;
+  align-items: flex-start;
+}
+
+.shop-catalogue-filters__scroll {
+  max-height: 12rem;
+  overflow: auto;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.shop-catalogue-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.shop-catalogue-count,
+.shop-catalogue-clear,
+.shop-catalogue-more {
+  margin: 0;
+}
+
+.shop-catalogue-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.shop-product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.shop-product-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+  height: 100%;
+  padding: 1rem 1.05rem 1.05rem;
+  border-radius: var(--card-border-radius, 1rem);
+  border: 1px solid rgba(var(--primary-color-rgb), 0.18);
+  background: #fff;
+}
+
+.shop-product-card__meta,
+.shop-product-card__part,
+.shop-product-card__availability {
+  margin: 0;
+  color: var(--text-secondary, inherit);
+  font-size: 0.92rem;
+}
+
+.shop-product-card__title {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.shop-product-card__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.shop-product-card__specs {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.shop-product-card__action {
+  margin: auto 0 0;
+}
+
+.shop-product-detail__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1rem;
+  margin: 0 0 1rem;
+}
+
+.shop-product-detail__facts div {
+  margin: 0;
+}
+
+.shop-product-detail__facts dt {
+  font-weight: 600;
+}
+
+.shop-product-detail__facts dd {
+  margin: 0.15rem 0 0;
+}
+
+.shop-product-detail__price {
+  margin: 0 0 0.5rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.shop-product-detail__specs {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 1rem;
+}
+
+.shop-product-detail__specs th,
+.shop-product-detail__specs td {
+  text-align: left;
+  padding: 0.45rem 0.35rem;
+  border-bottom: 1px solid rgba(var(--primary-color-rgb), 0.14);
+  vertical-align: top;
+}
+
+.shop-suggestions {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
 @media (max-width: 768px) {
+  .shop-catalogue-layout,
+  .shop-product-grid,
+  .shop-product-detail__facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .shop-catalogue-search__row {
+    flex-direction: column;
+  }
   .shop-bundle-grid,
   .shop-bundle-detail__lists {
     grid-template-columns: minmax(0, 1fr);

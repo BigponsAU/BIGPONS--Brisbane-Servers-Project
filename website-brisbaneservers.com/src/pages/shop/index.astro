@@ -42,6 +42,24 @@ const bundles = listPublicItems().filter((item) => item.kind === 'bundle');
   <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Shop' }]} />
   <MarketingPageBands class="shop-home">
     <ShopSection
+      id="shop-catalogue-entry"
+      eyebrow="Catalogue"
+      title="Product catalogue"
+      byline="Search by use case, brand, or part number. Single items are quote on request."
+    >
+      <form class="shop-catalogue-search" action="/shop/search" method="get" role="search">
+        <label class="shop-catalogue-search__label" for="shop-home-query">Search the catalogue</label>
+        <div class="shop-catalogue-search__row">
+          <input id="shop-home-query" name="q" type="search" placeholder="Quiet switch for a 10-person office" />
+          <button class="btn btn-primary" type="submit">Search</button>
+        </div>
+      </form>
+      <p>
+        <a class="btn btn-secondary" href={sitePath('/shop/catalogue')}>Browse all products</a>
+      </p>
+    </ShopSection>
+
+    <ShopSection
       id="shop-categories"
       eyebrow="Catalogue"
       title="Categories"

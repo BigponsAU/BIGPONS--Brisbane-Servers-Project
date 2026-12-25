@@ -117,6 +117,7 @@ export const navigation: NavItem[] = [
     href: '/shop',
     children: [
       { label: 'Shop home', href: '/shop', match: 'exact' },
+      { label: 'All products', href: '/shop/catalogue' },
       ...categories.map((category) => ({
         label: category.name,
         href: `/shop/category/${category.slug}`,

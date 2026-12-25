@@ -7,12 +7,16 @@ import Hero from '../../components/Hero.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ShopBundleDetail from '../../components/shop/ShopBundleDetail.astro';
 import ShopItemBody from '../../components/shop/ShopItemBody.astro';
+import ShopProductDetail from '../../components/shop/ShopProductDetail.astro';
 import ShopSection from '../../components/shop/ShopSection.astro';
 import ShopShell from '../../components/shop/ShopShell.astro';
+import ShopSuggestionGrid from '../../components/shop/ShopSuggestionGrid.astro';
 import { getPublicItemBySlug, listPublicItems } from '../../data/shop/catalogue';
 import { isShopBuyPreview } from '../../lib/shop/flags';
 import { previewItem } from '../../lib/shop/preview-catalogue';
 import { categoryListingItem, listCategoryListingItems } from '../../lib/shop/category-listings';
+import { catalogueProductBySlug } from '../../lib/shop/catalogue-model';
+import { bundleSuggestions, pairedProducts, similarProducts } from '../../lib/shop/catalogue-recommend';
 
 export function getStaticPaths() {
   const catalogueSlugs = listPublicItems().map((item) => item.slug);
@@ -25,6 +29,7 @@ export function getStaticPaths() {
 const { slug } = Astro.params;
 const item = slug ? getPublicItemBySlug(slug) : undefined;
 const listing = !item && slug ? categoryListingItem(slug) : undefined;
+const product = slug ? catalogueProductBySlug(slug) : undefined;
 if (!item && !listing) {
   return Astro.redirect('/shop');
 }
@@ -35,9 +40,13 @@ const showBuy = Boolean(item && preview && previewItem(item.id)?.buyable === tru
 const quoteHref = item ? `/shop/quote?add=${encodeURIComponent(item.id)}` : '/shop/quote';
 const pageTitle = item?.name ?? listing!.title;
 const pageSummary = item?.summary ?? listing!.summary;
+const similar = product ? similarProducts(product.slug) : [];
+const paired = product ? pairedProducts(product.slug) : [];
+const bundleExtras = item?.kind === 'bundle' ? bundleSuggestions(item.id) : { addOns: [], complementary: [] };
 const crumbs = [
   { label: 'Home', href: '/' },
   { label: 'Shop', href: '/shop' },
+  { label: 'Catalogue', href: '/shop/catalogue' },
   ...(item
     ? item.categorySlug && item.categoryName
       ? [{ label: item.categoryName, href: `/shop/category/${item.categorySlug}` }]
@@ -74,7 +83,48 @@ const crumbs = [
       byline="Supplied by BIGPONS."
     >
       {item ? (
-        item.kind === 'bundle' ? <ShopBundleDetail item={item} /> : <ShopItemBody item={item} />
+        item.kind === 'bundle' ? <ShopBundleDetail item={item} /> : (
+          <>
+            {product && (
+              <dl class="shop-product-detail__facts">
+                <div>
+                  <dt>Brand</dt>
+                  <dd>{product.brand}</dd>
+                </div>
+                <div>
+                  <dt>Part number</dt>
+                  <dd>{product.partNumber}</dd>
+                </div>
+                <div>
+                  <dt>Category</dt>
+                  <dd>{product.categoryName}</dd>
+                </div>
+                <div>
+                  <dt>Availability</dt>
+                  <dd>{product.availabilityLabel}. Availability is confirmed on the quote.</dd>
+                </div>
+              </dl>
+            )}
+            <ShopItemBody item={item} />
+            {product && product.specs.length > 0 && (
+              <>
+                <h2 class="section-title">Specifications</h2>
+                <table class="shop-product-detail__specs">
+                  <tbody>
+                    {product.specs.map((spec) => (
+                      <tr>
+                        <th scope="row">{spec.label}</th>
+                        <td>{spec.value}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </>
+            )}
+          </>
+        )
+      ) : product ? (
+        <ShopProductDetail product={product} quoteHref={quoteHref} />
       ) : (
         <>
           <p class="text-content">{listing!.brand}. Quote on request.</p>
@@ -82,5 +132,17 @@ const crumbs = [
         </>
       )}
     </ShopSection>
+    {item?.kind === 'bundle' && (
+      <ShopSection eyebrow="Suggested" title="Bundle add-ons" byline="Optional items quoted with this bundle.">
+        <ShopSuggestionGrid title="Add-ons" items={bundleExtras.addOns} />
+        <ShopSuggestionGrid title="Complementary catalogue items" items={bundleExtras.complementary} />
+      </ShopSection>
+    )}
+    {product && item?.kind !== 'bundle' && (
+      <ShopSection eyebrow="Suggested" title="Suggested items" byline="Similar alternatives and items that complete the setup.">
+        <ShopSuggestionGrid title="Similar alternatives" items={similar} />
+        <ShopSuggestionGrid title="Frequently paired with" items={paired} />
+      </ShopSection>
+    )}
   </MarketingPageBands>
 </ShopShell>

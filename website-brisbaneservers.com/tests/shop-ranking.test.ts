@@ -35,8 +35,8 @@ describe('ranked catalogue listings', () => {
     expect(source).not.toMatch(/Ranked catalogue|Ranked listings|attractiveness|Score \{|shop-ranked-rank|shop-product-list/);
     expect(source).toMatch(/quote on request/i);
     expect(source).toContain('algorithmListingCards');
-    expect(source).toContain('CardGrid');
-    expect(source).toContain('View details');
+    expect(source).toContain('ShopCatalogueBrowser');
+    expect(source).not.toMatch(/Ranked/);
   });
 
   it('shows algorithm products as cards in algorithm order and keeps one card for duplicates', () => {

@@ -1,0 +1,148 @@
+---
+import { sitePath } from '../../lib/site-path';
+import { catalogueFacets, listCatalogueProducts } from '../../lib/shop/catalogue-model';
+import { CATALOGUE_PROMPTS } from '../../lib/shop/catalogue-search';
+import ShopProductCard from './ShopProductCard.astro';
+
+interface Props {
+  categorySlug?: string;
+  heading: string;
+  byline: string;
+}
+
+const { categorySlug, heading, byline } = Astro.props;
+const products = listCatalogueProducts().filter((product) => !categorySlug || product.categorySlug === categorySlug);
+const facets = catalogueFacets(products);
+const pageSize = 24;
+const visible = products.slice(0, pageSize);
+const indexPath = sitePath('/catalogue-index.json');
+---
+
+<div
+  class="shop-catalogue"
+  data-shop-catalogue
+  data-index-path={indexPath}
+  data-category={categorySlug ?? ''}
+  data-page-size={String(pageSize)}
+  data-search-path={sitePath('/shop/search')}
+>
+  <form class="shop-catalogue-search" action={sitePath('/shop/search')} method="get" role="search">
+    <label class="shop-catalogue-search__label" for="shop-catalogue-query">Search the catalogue</label>
+    <div class="shop-catalogue-search__row">
+      <input
+        id="shop-catalogue-query"
+        name="q"
+        type="search"
+        autocomplete="off"
+        placeholder="Try a use case, brand, or part number"
+        data-shop-catalogue-query
+      />
+      <button class="btn btn-primary" type="submit">Search</button>
+    </div>
+    <ul class="shop-catalogue-suggest" data-shop-catalogue-suggest hidden></ul>
+  </form>
+
+  <div class="shop-catalogue-prompts" aria-label="Popular searches">
+    {CATALOGUE_PROMPTS.map((prompt) => (
+      <a class="shop-catalogue-prompt" href={sitePath(`/shop/search?q=${encodeURIComponent(prompt)}`)}>{prompt}</a>
+    ))}
+  </div>
+
+  <div class="shop-catalogue-layout">
+    <aside class="shop-catalogue-filters" aria-label="Catalogue filters">
+      <details class="shop-catalogue-filters__panel" open>
+        <summary>Filters</summary>
+        {!categorySlug && (
+          <fieldset>
+            <legend>Category</legend>
+            {facets.categories.map((category) => (
+              <label>
+                <input type="radio" name="shop-filter-category" value={category.slug} data-shop-filter="category" data-label={category.name} />
+                {category.name}
+              </label>
+            ))}
+          </fieldset>
+        )}
+        <fieldset>
+          <legend>Brand</legend>
+          <div class="shop-catalogue-filters__scroll">
+            {facets.brands.map((brand) => (
+              <label>
+                <input type="checkbox" value={brand} data-shop-filter="brand" data-label={brand} />
+                {brand}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Type</legend>
+          {facets.subcategories.map((subcategory) => (
+            <label>
+              <input type="radio" name="shop-filter-subcategory" value={subcategory.slug} data-shop-filter="subcategory" data-label={subcategory.name} />
+              {subcategory.name}
+            </label>
+          ))}
+        </fieldset>
+        <fieldset>
+          <legend>Availability</legend>
+          {facets.availability.map((item) => (
+            <label>
+              <input type="radio" name="shop-filter-availability" value={item.slug} data-shop-filter="availability" data-label={item.name} />
+              {item.name}
+            </label>
+          ))}
+        </fieldset>
+        {facets.specs.length > 0 && (
+          <fieldset>
+            <legend>Specifications</legend>
+            {facets.specs.map((spec) => {
+              const [, label, value] = spec.split(':');
+              return (
+                <label>
+                  <input type="checkbox" value={spec} data-shop-filter="spec" data-label={`${label}: ${value}`} />
+                  {label}: {value}
+                </label>
+              );
+            })}
+          </fieldset>
+        )}
+      </details>
+    </aside>
+
+    <div class="shop-catalogue-results">
+      <div class="shop-catalogue-toolbar">
+        <p class="shop-catalogue-count" data-shop-catalogue-count>{products.length} products</p>
+        <label>
+          Sort
+          <select data-shop-catalogue-sort>
+            <option value="featured">Featured</option>
+            <option value="name">Name</option>
+            <option value="brand">Brand</option>
+          </select>
+        </label>
+      </div>
+      <div class="shop-catalogue-chips" data-shop-catalogue-chips hidden></div>
+      <p class="shop-catalogue-clear">
+        <button class="btn btn-secondary" type="button" data-shop-catalogue-clear hidden>Clear all</button>
+      </p>
+      <div class="shop-product-grid" data-shop-catalogue-grid>
+        {visible.map((product) => (
+          <ShopProductCard product={product} />
+        ))}
+      </div>
+      <p class="shop-catalogue-more">
+        <button class="btn btn-secondary" type="button" data-shop-catalogue-more hidden={products.length <= pageSize}>
+          Show more products
+        </button>
+      </p>
+      <p class="text-content" data-shop-catalogue-empty hidden>No products match these filters.</p>
+      <noscript>
+        <p class="text-content">{heading}. {byline} Showing the first {visible.length} of {products.length} products.</p>
+      </noscript>
+    </div>
+  </div>
+</div>
+
+<script>
+  import '../../scripts/shop-catalogue.ts';
+</script>

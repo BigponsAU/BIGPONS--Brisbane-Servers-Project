@@ -1,0 +1,30 @@
+---
+import { sitePath } from '../../lib/site-path';
+import { subcategoryLabel, type CatalogueProduct } from '../../lib/shop/catalogue-model';
+
+interface Props {
+  product: CatalogueProduct;
+}
+
+const { product } = Astro.props;
+const specs = product.specs.filter((spec) => spec.label !== 'Detail').slice(0, 3);
+---
+
+<article class="shop-product-card">
+  <p class="shop-product-card__meta">{product.brand} · {subcategoryLabel(product.subcategory) || product.categoryName}</p>
+  <h3 class="shop-product-card__title">
+    <a href={sitePath(product.href)}>{product.title}</a>
+  </h3>
+  {product.partNumber && <p class="shop-product-card__part">Part {product.partNumber}</p>}
+  {specs.length > 0 && (
+    <ul class="shop-product-card__specs">
+      {specs.map((spec) => (
+        <li>{spec.label}: {spec.value}</li>
+      ))}
+    </ul>
+  )}
+  <p class="shop-product-card__availability">{product.availabilityLabel}</p>
+  <p class="shop-product-card__action">
+    <a class="btn btn-secondary" href={sitePath(product.href)}>View details</a>
+  </p>
+</article>

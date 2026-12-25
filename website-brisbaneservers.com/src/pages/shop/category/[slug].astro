@@ -5,13 +5,12 @@ import '../../../styles/shop-catalogue.css';
 import MarketingPageBands from '../../../components/MarketingPageBands.astro';
 import Hero from '../../../components/Hero.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
-import Card from '../../../components/Card.astro';
-import CardGrid from '../../../components/CardGrid.astro';
+import ShopCatalogueBrowser from '../../../components/shop/ShopCatalogueBrowser.astro';
 import ShopSection from '../../../components/shop/ShopSection.astro';
 import ShopShell from '../../../components/shop/ShopShell.astro';
 import { categories } from '../../../data/shop/categories';
 import { isShopBuyPreview } from '../../../lib/shop/flags';
-import { algorithmListingCards, remainingCatalogueCards } from '../../../lib/shop/category-listings';
+import { algorithmListingCards } from '../../../lib/shop/category-listings';
 
 export function getStaticPaths() {
   return categories.map((category) => ({
@@ -24,7 +23,6 @@ const category = categories.find((item) => item.slug === slug);
 if (!category) {
   return Astro.redirect('/shop');
 }
-const catalogueCards = remainingCatalogueCards(category.slug);
 const listingCards = algorithmListingCards(category.slug);
 const currentPath = `/shop/category/${category.slug}`;
 const preview = isShopBuyPreview();
@@ -44,38 +42,18 @@ const preview = isShopBuyPreview();
     ctaHref={preview ? '/shop/basket' : '/shop/quote'}
     secondaryCtaText={preview ? 'Request a quote' : undefined}
     secondaryCtaHref={preview ? '/shop/quote' : undefined}
-    scrollTargetId={catalogueCards.length > 0 ? '#shop-category-items' : '#shop-category-products'}
+    scrollTargetId="#shop-category-products"
     scrollLabel="Browse items"
   />
   <Breadcrumbs
     items={[
       { label: 'Home', href: '/' },
       { label: 'Shop', href: '/shop' },
+      { label: 'Catalogue', href: '/shop/catalogue' },
       { label: category.name },
     ]}
   />
   <MarketingPageBands>
-    {catalogueCards.length > 0 && (
-      <ShopSection
-        id="shop-category-items"
-        eyebrow="Catalogue"
-        title={category.name}
-        byline="Quoted items in this category. Single items are quote on request."
-      >
-        <CardGrid columns={2}>
-          {catalogueCards.map((item) => (
-            <div class="shop-catalogue-card">
-              <Card
-                title={item.title}
-                description={item.description}
-                href={item.href}
-                actionLabel="View details"
-              />
-            </div>
-          ))}
-        </CardGrid>
-      </ShopSection>
-    )}
     <ShopSection
       id="shop-category-products"
       eyebrow="Catalogue"
@@ -85,19 +63,11 @@ const preview = isShopBuyPreview();
       {listingCards.length === 0 ? (
         <p class="text-content">No products in this category yet.</p>
       ) : (
-        <CardGrid columns={2}>
-          {listingCards.map((item) => (
-            <div class="shop-catalogue-card">
-              <Card
-                title={item.title}
-                description={item.description}
-                href={item.href}
-                actionLabel="View details"
-                preserveTitle={true}
-              />
-            </div>
-          ))}
-        </CardGrid>
+        <ShopCatalogueBrowser
+          categorySlug={category.slug}
+          heading={category.name}
+          byline="Single items are quote on request."
+        />
       )}
     </ShopSection>
   </MarketingPageBands>

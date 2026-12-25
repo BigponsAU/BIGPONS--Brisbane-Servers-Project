@@ -1,0 +1,31 @@
+---
+import { sitePath } from '../../lib/site-path';
+import type { CatalogueSuggestion } from '../../lib/shop/catalogue-recommend';
+
+interface Props {
+  title: string;
+  items: CatalogueSuggestion[];
+}
+
+const { title, items } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section class="shop-suggestions">
+    <h2 class="section-title">{title}</h2>
+    <div class="shop-product-grid">
+      {items.map((item) => (
+        <article class="shop-product-card">
+          <p class="shop-product-card__meta">{item.brand}</p>
+          <h3 class="shop-product-card__title">
+            <a href={sitePath(item.href)}>{item.title}</a>
+          </h3>
+          <p class="shop-product-card__availability">Quote on request</p>
+          <p class="shop-product-card__action">
+            <a class="btn btn-secondary" href={sitePath(item.href)}>View details</a>
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+)}

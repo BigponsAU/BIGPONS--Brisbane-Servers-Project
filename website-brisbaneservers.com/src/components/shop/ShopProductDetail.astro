@@ -1,0 +1,56 @@
+---
+import { sitePath } from '../../lib/site-path';
+import type { CatalogueProduct } from '../../lib/shop/catalogue-model';
+import { subcategoryLabel } from '../../lib/shop/catalogue-model';
+import ShopPurchaseActions from './ShopPurchaseActions.astro';
+
+interface Props {
+  product: CatalogueProduct;
+  quoteHref: string;
+}
+
+const { product, quoteHref } = Astro.props;
+---
+
+<div class="shop-product-detail">
+  <dl class="shop-product-detail__facts">
+    <div>
+      <dt>Brand</dt>
+      <dd>{product.brand}</dd>
+    </div>
+    <div>
+      <dt>Part number</dt>
+      <dd>{product.partNumber || 'Confirmed on the quote'}</dd>
+    </div>
+    <div>
+      <dt>Category</dt>
+      <dd><a href={sitePath(`/shop/category/${product.categorySlug}`)}>{product.categoryName}</a></dd>
+    </div>
+    <div>
+      <dt>Type</dt>
+      <dd>{subcategoryLabel(product.subcategory) || product.categoryName}</dd>
+    </div>
+    <div>
+      <dt>Availability</dt>
+      <dd>{product.availabilityLabel}. Availability is confirmed on the quote.</dd>
+    </div>
+  </dl>
+  <p class="shop-product-detail__price">Quote on request</p>
+  <p class="text-content">Single items are quote on request. No payment is taken here.</p>
+  {product.specs.length > 0 && (
+    <>
+      <h2 class="section-title">Specifications</h2>
+      <table class="shop-product-detail__specs">
+        <tbody>
+          {product.specs.map((spec) => (
+            <tr>
+              <th scope="row">{spec.label}</th>
+              <td>{spec.value}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  )}
+  <ShopPurchaseActions quoteHref={quoteHref} />
+</div>

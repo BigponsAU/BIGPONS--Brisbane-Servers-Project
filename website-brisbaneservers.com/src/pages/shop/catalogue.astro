@@ -1,0 +1,83 @@
+---
+export const prerender = true;
+
+import '../../styles/shop-catalogue.css';
+import MarketingPageBands from '../../components/MarketingPageBands.astro';
+import Hero from '../../components/Hero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ShopBundleCard from '../../components/shop/ShopBundleCard.astro';
+import ShopCatalogueBrowser from '../../components/shop/ShopCatalogueBrowser.astro';
+import ShopSection from '../../components/shop/ShopSection.astro';
+import ShopShell from '../../components/shop/ShopShell.astro';
+import { listPublicItems } from '../../data/shop/catalogue';
+import { isShopBuyPreview } from '../../lib/shop/flags';
+import { listCatalogueProducts } from '../../lib/shop/catalogue-model';
+
+const currentPath = '/shop/catalogue';
+const preview = isShopBuyPreview();
+const bundles = listPublicItems().filter((item) => item.kind === 'bundle');
+const suggested = listCatalogueProducts().filter((product) => product.curated).slice(0, 4);
+---
+
+<ShopShell
+  title="Product catalogue"
+  description="Browse quoted hardware and software by category, brand, and specification."
+  currentPath={currentPath}
+  pageId="shop-catalogue"
+>
+  <Hero
+    eyebrow="Shop"
+    title="Product catalogue"
+    subtitle="Browse quoted hardware and software. Single items are quote on request."
+    ctaText={preview ? 'Buy now' : 'Request a quote'}
+    ctaHref={preview ? '/shop/basket' : '/shop/quote'}
+    secondaryCtaText={preview ? 'Request a quote' : undefined}
+    secondaryCtaHref={preview ? '/shop/quote' : undefined}
+    scrollTargetId="#shop-catalogue-browse"
+    scrollLabel="Browse products"
+  />
+  <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Shop', href: '/shop' }, { label: 'Product catalogue' }]} />
+  <MarketingPageBands>
+    <ShopSection
+      id="shop-catalogue-browse"
+      eyebrow="Catalogue"
+      title="All products"
+      byline="Filter by category, brand, availability, and specification. Single items are quote on request."
+    >
+      <ShopCatalogueBrowser
+        heading="All products"
+        byline="Single items are quote on request."
+      />
+    </ShopSection>
+    <ShopSection
+      variant="primary-light"
+      eyebrow="Suggested"
+      title="Suggested setups"
+      byline="Fixed-price bundles for a complete office, storage, or notebook rollout."
+    >
+      <div class="shop-bundle-grid">
+        {bundles.map((bundle) => (
+          <div class="shop-card-hover">
+            <ShopBundleCard item={bundle} />
+          </div>
+        ))}
+      </div>
+    </ShopSection>
+    <ShopSection
+      eyebrow="Suggested"
+      title="Suggested catalogue items"
+      byline="Quoted items often used to complete a network, storage, or notebook setup."
+    >
+      <div class="shop-product-grid">
+        {suggested.map((product) => (
+          <article class="shop-product-card">
+            <p class="shop-product-card__meta">{product.brand}</p>
+            <h3 class="shop-product-card__title"><a href={product.href}>{product.title}</a></h3>
+            <p class="shop-product-card__availability">Quote on request</p>
+            <p class="shop-product-card__action"><a class="btn btn-secondary" href={product.href}>View details</a></p>
+          </article>
+        ))}
+      </div>
+    </ShopSection>
+  </MarketingPageBands>
+</ShopShell>
