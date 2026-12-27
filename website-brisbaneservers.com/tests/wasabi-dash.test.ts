@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 describe('Wasabi dashboard card', () => {
-  it('keeps the slim banner, left-to-right layers, and low-touch copy', () => {
+  it('keeps the header-standard add-on ad, satellite mesh, and low-touch copy', () => {
     const card = readFileSync(join(root, 'src/components/shop/ShopAddonShowcase.astro'), 'utf8');
     const landing = readFileSync(join(root, 'src/components/shop/WasabiLanding.astro'), 'utf8');
     const picker = readFileSync(join(root, 'src/components/shop/WasabiCapacityPicker.astro'), 'utf8');
@@ -18,6 +18,9 @@ describe('Wasabi dashboard card', () => {
     expect(card).toContain('Brisbane Servers Cloud Vault');
     expect(card).toContain('Powered by Wasabi · Sydney (ap-southeast-2)');
     expect(card).toContain('Zero setup fee when paired with an installed pack.');
+    expect(card).toContain('SierpinskiSatellite');
+    expect(card).toContain('wasabi-ad__visual');
+    expect(card).toContain('Add-on for');
     expect(card).toContain('Ransomware lock');
     expect(card).toContain('AUD billing');
     expect(card).toContain('Zero-setup bundle');
@@ -46,6 +49,9 @@ describe('Wasabi dashboard card', () => {
     expect(page).toContain('Brisbane Servers Cloud Vault');
     expect(page).toContain('Managed Wasabi Cloud Backup Australia | Brisbane Servers Cloud Vault');
     expect(page).toContain('WASABI_PUBLIC_SLUG');
+    expect(page).toContain('wasabi-ad-slot');
+    expect(page).not.toContain('Complete this bundle');
+    expect(page).not.toContain('Quoted add-ons that sit alongside the bundle.');
     expect(page.indexOf('id="wasabi-cloud-backup"')).toBeGreaterThan(-1);
     expect(page.indexOf('id="wasabi-cloud-backup"')).toBeLessThan(page.indexOf('id="shop-item-details"'));
     expect(nav).toContain('Cloud Backup (Wasabi)');

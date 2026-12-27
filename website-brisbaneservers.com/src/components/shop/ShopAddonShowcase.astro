@@ -1,6 +1,7 @@
 ---
 import { sitePath } from '../../lib/site-path';
 import { catalogueProductBySlug } from '../../lib/shop/catalogue-model';
+import SierpinskiSatellite from '../SierpinskiSatellite.astro';
 import WasabiCapacityPicker from './WasabiCapacityPicker.astro';
 
 interface Props {
@@ -17,6 +18,7 @@ const stacked = sitePath('/images/shop/wasabi-brand-stacked.webp');
 const detailsHref = sitePath(product?.href ?? '/shop/wasabi-cloud-backup');
 const dashId = `wasabi-dash-${slug}-${showDetails ? 'addon' : 'hero'}`;
 const Heading = headingLevel;
+const kicker = pairedWith ? `Add-on for ${pairedWith}` : 'Cloud backup add-on';
 const topics = [
   {
     id: 'ransomware',
@@ -53,54 +55,70 @@ const topics = [
 ---
 
 {product && (
-  <article class="shop-addon wasabi-dash" data-wasabi-dash>
-    <div class="wasabi-dash__brand">
-      <span class="wasabi-dash__logo-plate">
-        <img class="wasabi-dash__logo" src={stacked} alt="Wasabi" width="828" height="476" />
-      </span>
-      <p class="wasabi-dash__status">Powered by Wasabi · Sydney</p>
+  <article class="shop-addon wasabi-dash wasabi-ad" data-wasabi-dash aria-label="Brisbane Servers Cloud Vault add-on">
+    <div class="wasabi-ad__atmosphere" aria-hidden="true">
+      <div class="wasabi-ad__gradient"></div>
+      <div class="wasabi-ad__tartan"></div>
     </div>
-    <div class="wasabi-dash__main">
-      <div class="wasabi-dash__stage">
-        <div class="wasabi-dash__body">
-          <div class="wasabi-dash__head">
-            <Heading class="wasabi-dash__title">Brisbane Servers Cloud Vault</Heading>
-            <p class="wasabi-dash__badge">Powered by Wasabi · Sydney (ap-southeast-2)</p>
-            <p class="wasabi-dash__tagline">Zero setup fee when paired with an installed pack.</p>
-          </div>
-          <div class="wasabi-dash__links" role="group" aria-label="Cloud Vault details">
-            {topics.map((topic) => (
-              <button
-                type="button"
-                class="wasabi-dash__link"
-                data-wasabi-info={topic.id}
-                aria-expanded="false"
-                aria-controls={`${dashId}-${topic.id}`}
-              >
-                {topic.label}
-              </button>
-            ))}
+    <div class="wasabi-ad__inner">
+      <div class="wasabi-ad__copy">
+        <div class="wasabi-dash__brand">
+          <span class="wasabi-dash__logo-plate">
+            <img class="wasabi-dash__logo" src={stacked} alt="Wasabi" width="828" height="476" />
+          </span>
+          <div class="wasabi-dash__brand-copy">
+            <p class="wasabi-ad__kicker">{kicker}</p>
+            <p class="wasabi-dash__status">Powered by Wasabi · Sydney</p>
           </div>
         </div>
-        <div class="wasabi-dash__drawer" data-wasabi-drawer hidden>
-          {topics.map((topic) => (
-            <div class="wasabi-dash__panel" id={`${dashId}-${topic.id}`} data-wasabi-panel={topic.id} hidden>
-              <div class="wasabi-dash__panel-bar">
-                <p class="wasabi-dash__panel-title">{topic.label}</p>
-                <button type="button" class="wasabi-dash__dismiss" data-wasabi-dismiss>
-                  ← Back to sizes
-                </button>
+        <div class="wasabi-dash__main">
+          <div class="wasabi-dash__stage">
+            <div class="wasabi-dash__body">
+              <div class="wasabi-dash__head">
+                <Heading class="wasabi-dash__title">Brisbane Servers Cloud Vault</Heading>
+                <p class="wasabi-dash__badge">Powered by Wasabi · Sydney (ap-southeast-2)</p>
+                <p class="wasabi-dash__tagline">Zero setup fee when paired with an installed pack.</p>
               </div>
-              <ul>
-                {topic.facts.map((fact) => <li>{fact}</li>)}
-              </ul>
+              <div class="wasabi-dash__links" role="group" aria-label="Cloud Vault details">
+                {topics.map((topic) => (
+                  <button
+                    type="button"
+                    class="wasabi-dash__link"
+                    data-wasabi-info={topic.id}
+                    aria-expanded="false"
+                    aria-controls={`${dashId}-${topic.id}`}
+                  >
+                    {topic.label}
+                  </button>
+                ))}
+              </div>
             </div>
-          ))}
+            <div class="wasabi-dash__drawer" data-wasabi-drawer hidden>
+              {topics.map((topic) => (
+                <div class="wasabi-dash__panel" id={`${dashId}-${topic.id}`} data-wasabi-panel={topic.id} hidden>
+                  <div class="wasabi-dash__panel-bar">
+                    <p class="wasabi-dash__panel-title">{topic.label}</p>
+                    <button type="button" class="wasabi-dash__dismiss" data-wasabi-dismiss>
+                      ← Back to sizes
+                    </button>
+                  </div>
+                  <ul>
+                    {topic.facts.map((fact) => <li>{fact}</li>)}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+          <WasabiCapacityPicker compact bundle={pairedWith ?? bundle}>
+            {showDetails && <a class="wasabi-dash__details" href={detailsHref}>Details</a>}
+          </WasabiCapacityPicker>
         </div>
       </div>
-      <WasabiCapacityPicker compact bundle={pairedWith ?? bundle}>
-        {showDetails && <a class="wasabi-dash__details" href={detailsHref}>Details</a>}
-      </WasabiCapacityPicker>
+      <div class="wasabi-ad__visual" aria-hidden="true">
+        <div class="wasabi-ad__mesh">
+          <SierpinskiSatellite />
+        </div>
+      </div>
     </div>
   </article>
 )}

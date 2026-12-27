@@ -463,86 +463,195 @@
   gap: 0.3rem;
 }
 
-.shop-addon,
-.wasabi-dash {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: 10.2rem minmax(0, 1fr);
-  gap: 0.55rem;
-  align-items: stretch;
-  min-height: 168px;
-  padding: 0.45rem;
-  border-radius: 1rem;
-  border: 1px solid rgba(0, 206, 62, 0.62);
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.97) 0%, rgba(236, 255, 243, 0.94) 100%);
-  box-shadow:
-    0 8px 22px rgba(0, 120, 64, 0.12),
-    0 0 0 1px rgba(0, 206, 62, 0.2),
-    0 0 28px rgba(0, 206, 62, 0.18);
-  backdrop-filter: blur(10px);
+.wasabi-ad-slot {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--site-frame-wide, 92rem);
+  margin-inline: auto;
+  padding-inline: var(--site-frame-gutter, 1.25rem);
+  padding-block: 0.15rem 0.35rem;
+  box-sizing: border-box;
 }
 
-.shop-addon:hover,
-.wasabi-dash:hover {
-  transform: translateY(-3px);
-  border-color: #00ce3e;
+.shop-addon.wasabi-ad,
+.wasabi-dash.wasabi-ad {
+  grid-column: 1 / -1;
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: 100%;
+  min-height: 0;
+  height: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(0, 206, 62, 0.42);
+  border-radius: 1.35rem;
+  background: #07140f;
   box-shadow:
-    0 16px 34px rgba(0, 140, 70, 0.16),
-    0 0 0 1px rgba(0, 206, 62, 0.35),
-    0 0 36px rgba(0, 206, 62, 0.22);
+    0 18px 40px rgba(4, 40, 24, 0.18),
+    0 0 0 1px rgba(0, 206, 62, 0.12);
+  color: #f8fafc;
+  transform: none;
+}
+
+.shop-addon.wasabi-ad:hover,
+.wasabi-dash.wasabi-ad:hover {
+  transform: none;
+  border-color: rgba(0, 206, 62, 0.62);
+  box-shadow:
+    0 22px 46px rgba(4, 40, 24, 0.22),
+    0 0 0 1px rgba(0, 206, 62, 0.2);
+}
+
+.wasabi-ad__atmosphere,
+.wasabi-ad__gradient,
+.wasabi-ad__tartan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.wasabi-ad__atmosphere {
+  z-index: 0;
+}
+
+.wasabi-ad__gradient {
+  background:
+    radial-gradient(ellipse at 86% 48%, rgba(0, 206, 62, 0.28) 0%, transparent 46%),
+    radial-gradient(ellipse at 12% 0%, rgba(56, 189, 248, 0.12) 0%, transparent 38%),
+    linear-gradient(118deg, #06140f 0%, #0b2418 46%, #10281c 72%, #0a1c28 100%);
+}
+
+.wasabi-ad__gradient::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(6, 20, 15, 0.18) 0%, transparent 42%, rgba(8, 28, 36, 0.22) 100%);
+}
+
+.wasabi-ad__tartan {
+  opacity: 0.28;
+  background-image:
+    linear-gradient(rgba(167, 243, 208, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(167, 243, 208, 0.14) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0%, #000 46%, #000 100%);
+}
+
+.wasabi-ad__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(11rem, 0.72fr);
+  align-items: stretch;
+  width: 100%;
+  min-height: clamp(16.5rem, 34vh, 22rem);
+  box-sizing: border-box;
+}
+
+.wasabi-ad__copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.85rem;
+  min-width: 0;
+  padding: clamp(1.15rem, 2.2vw, 1.7rem) clamp(1rem, 2vw, 1.5rem);
+}
+
+.wasabi-ad__visual {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  min-height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wasabi-ad__mesh {
+  position: absolute;
+  inset: -8% -18% -12% -8%;
+  opacity: 0.78;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.55) 18%, #000 42%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.55) 18%, #000 42%, #000 100%);
+}
+
+.wasabi-ad__visual .sierpinski-satellite {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  transform: scale(1.18);
+  transform-origin: 68% 52%;
+  opacity: 0.9;
 }
 
 .wasabi-dash__brand {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  justify-content: center;
-  gap: 0.28rem;
-  min-height: 100%;
-  padding: 0.4rem 0.4rem;
-  border-radius: 0.75rem;
-  background:
-    radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.34) 0%, transparent 42%),
-    linear-gradient(165deg, #00ce3e 0%, #00a843 48%, #046b38 100%);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22), 0 8px 18px rgba(0, 140, 60, 0.28);
+  justify-content: flex-start;
+  gap: 0.75rem;
+  min-height: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .wasabi-dash__logo-plate {
   display: grid;
   place-items: center;
-  width: 100%;
-  padding: 0.38rem 0.4rem 0.28rem;
+  width: auto;
+  padding: 0.38rem 0.5rem 0.28rem;
   border-radius: 0.7rem;
   background: #fff;
-  box-shadow: 0 4px 10px rgba(4, 70, 36, 0.16);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(0, 206, 62, 0.45);
 }
 
 .wasabi-dash__logo {
   display: block;
-  width: min(100%, 5.8rem);
+  width: 4.6rem;
   height: auto;
   margin: 0;
 }
 
+.wasabi-dash__brand-copy {
+  display: grid;
+  gap: 0.22rem;
+  min-width: 0;
+}
+
+.wasabi-ad__kicker {
+  margin: 0;
+  color: #86efac;
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .wasabi-dash__status {
   margin: 0;
-  padding: 0.14rem 0.42rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.94);
-  color: #046b38;
-  font-size: 0.62rem;
-  font-weight: 750;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: rgba(226, 232, 240, 0.86);
+  font-size: 0.78rem;
+  font-weight: 700;
   letter-spacing: 0.01em;
   line-height: 1.2;
-  text-align: center;
+  text-align: left;
   max-width: 100%;
 }
 
 .wasabi-dash__main {
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  gap: 0.28rem;
+  grid-template-rows: auto auto;
+  gap: 0.85rem;
   min-width: 0;
   align-content: center;
 }
@@ -551,12 +660,12 @@
   position: relative;
   min-width: 0;
   overflow: hidden;
-  min-height: 4.4rem;
+  min-height: 7.2rem;
 }
 
 .wasabi-dash__body {
   display: grid;
-  gap: 0.22rem;
+  gap: 0.7rem;
   min-width: 0;
   align-content: center;
   min-height: 100%;
@@ -571,30 +680,31 @@
 }
 
 .wasabi-dash__title {
-  font-size: 1rem;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  color: #06351f;
+  font-size: clamp(1.45rem, 1.15rem + 1.1vw, 2.05rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #fff;
+  font-weight: 800;
 }
 
 .wasabi-dash__badge {
-  margin: 0.08rem 0 0;
-  color: #0b6b3a;
-  font-size: 0.72rem;
+  margin: 0.28rem 0 0;
+  color: #86efac;
+  font-size: 0.86rem;
   font-weight: 750;
 }
 
 .wasabi-dash__tagline,
 .wasabi-dash__pair {
-  margin-top: 0.12rem;
-  color: #1d5a38;
-  font-size: 0.86rem;
-  line-height: 1.3;
+  margin-top: 0.28rem;
+  color: rgba(226, 232, 240, 0.9);
+  font-size: 1.02rem;
+  line-height: 1.35;
 }
 
 .wasabi-dash__tagline {
   font-weight: 700;
-  color: #064e2c;
+  color: #f0fdf4;
 }
 
 .wasabi-dash__levers {
@@ -622,13 +732,13 @@
 .wasabi-dash__link,
 .wasabi-dash__dismiss {
   appearance: none;
-  border: 1px solid rgba(0, 168, 67, 0.28);
-  background: rgba(255, 255, 255, 0.82);
-  color: #0b6b3a;
+  border: 1px solid rgba(134, 239, 172, 0.38);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ecfdf5;
   border-radius: 999px;
-  padding: 0.22rem 0.58rem;
+  padding: 0.32rem 0.7rem;
   font: inherit;
-  font-size: 0.74rem;
+  font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -650,10 +760,10 @@
   inset: 0;
   display: grid;
   align-content: center;
-  padding: 0.45rem 0.55rem;
-  border-radius: 0.75rem;
-  background: linear-gradient(135deg, #f4fff8 0%, #e7fbef 100%);
-  border: 1px solid rgba(0, 168, 67, 0.22);
+  padding: 0.7rem 0.8rem;
+  border-radius: 0.85rem;
+  background: #072016;
+  border: 1px solid rgba(134, 239, 172, 0.28);
   transform: translateX(-104%);
   transition: transform 280ms ease;
   z-index: 2;
@@ -684,19 +794,19 @@
 }
 
 .wasabi-dash__panel-title {
-  font-size: 0.8rem;
+  font-size: 0.92rem;
   font-weight: 750;
-  color: #06351f;
+  color: #f0fdf4;
 }
 
 .wasabi-dash__panel ul {
   margin: 0;
   padding-left: 1rem;
   display: grid;
-  gap: 0.18rem;
-  color: #1d4d34;
-  font-size: 0.8rem;
-  line-height: 1.35;
+  gap: 0.28rem;
+  color: rgba(226, 232, 240, 0.92);
+  font-size: 0.88rem;
+  line-height: 1.4;
 }
 
 .wasabi-dash .btn-primary {
@@ -715,8 +825,8 @@
 
 .wasabi-dash__details {
   align-self: center;
-  color: #0b6b3a;
-  font-size: 0.84rem;
+  color: #bbf7d0;
+  font-size: 0.9rem;
   font-weight: 700;
   text-decoration: none;
 }
@@ -755,13 +865,13 @@
 
 .wasabi-dash .wasabi-capacity {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.28rem 0.55rem;
+  gap: 0.45rem 0.7rem;
 }
 
 .wasabi-dash .wasabi-capacity__fit {
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .wasabi-dash .wasabi-capacity__group {
@@ -770,16 +880,43 @@
 
 .wasabi-dash .wasabi-capacity__fit,
 .wasabi-dash .shop-addon__price {
-  font-size: 0.78rem;
+  font-size: 0.86rem;
+  color: rgba(226, 232, 240, 0.92);
+}
+
+.wasabi-dash .shop-addon__price {
+  color: #fff;
 }
 
 .wasabi-dash .shop-addon__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
   margin: 0;
+  flex: 1 0 100%;
 }
 
 .wasabi-dash .btn-primary {
-  padding: 0.38rem 0.75rem;
-  font-size: 0.82rem;
+  padding: 0.62rem 1.05rem;
+  font-size: 0.92rem;
+}
+
+.wasabi-dash .wasabi-capacity__pill {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(134, 239, 172, 0.38);
+  color: #ecfdf5;
+}
+
+.wasabi-dash .wasabi-capacity__pill.is-active,
+.wasabi-dash .wasabi-capacity__pill[aria-pressed='true'] {
+  background: #00a859;
+  border-color: #00964f;
+  color: #ffffff;
+}
+
+.shop-suggestions .wasabi-ad {
+  border-radius: 1.2rem;
 }
 
 .wasabi-capacity--compact .wasabi-capacity__heading {
@@ -854,12 +991,10 @@
   color: #0b3d24;
 }
 
-#wasabi-cloud-backup .section-intro {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
+#wasabi-cloud-backup {
+  position: relative;
+  z-index: 2;
+  padding-top: 0.85rem;
 }
 
 .wasabi-landing {
@@ -1284,36 +1419,39 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .shop-catalogue-search__row,
-  .shop-addon,
-  .wasabi-dash {
+  .shop-catalogue-search__row {
     grid-template-columns: minmax(0, 1fr);
     flex-direction: column;
   }
 
-  .wasabi-dash__brand {
-    flex-direction: row;
-    justify-content: flex-start;
-    gap: 0.55rem;
-    padding: 0.32rem 0.5rem;
-  }
-
-  .wasabi-dash__logo-plate {
-    width: auto;
-  }
-
-  .wasabi-dash {
+  .wasabi-ad__inner {
+    grid-template-columns: minmax(0, 1fr);
     min-height: 0;
-    padding: 0.4rem;
-    gap: 0.35rem;
   }
 
-  .wasabi-dash__brand {
-    padding: 0.32rem 0.5rem;
+  .wasabi-ad__copy {
+    padding-bottom: 0.35rem;
+  }
+
+  .wasabi-ad__visual {
+    min-height: 9.5rem;
+    height: 9.5rem;
+  }
+
+  .wasabi-ad__mesh {
+    inset: -20% -8% -28% -8%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 100%);
+  }
+
+  .shop-addon.wasabi-ad,
+  .wasabi-dash.wasabi-ad {
+    min-height: 0;
+    border-radius: 1.1rem;
   }
 
   .wasabi-dash__logo {
-    width: 3.5rem;
+    width: 3.8rem;
   }
 
   .wasabi-dash__stage {
@@ -1321,33 +1459,7 @@
   }
 
   .wasabi-dash__title {
-    font-size: 0.95rem;
-  }
-
-  .wasabi-dash__badge,
-  .wasabi-dash__tagline {
-    font-size: 0.74rem;
-  }
-
-  .wasabi-dash__links,
-  .wasabi-dash .wasabi-capacity__pills {
-    gap: 0.18rem;
-  }
-
-  .wasabi-dash__link,
-  .wasabi-dash .wasabi-capacity__pill {
-    padding: 0.12rem 0.38rem;
-    font-size: 0.66rem;
-  }
-
-  .wasabi-dash .wasabi-capacity {
-    flex-wrap: wrap;
-  }
-
-  .wasabi-dash .wasabi-capacity__fit,
-  .wasabi-dash .shop-addon__price {
-    font-size: 0.72rem;
-    white-space: normal;
+    font-size: clamp(1.45rem, 6vw, 1.9rem);
   }
 
   .wasabi-dash .shop-addon__actions {
