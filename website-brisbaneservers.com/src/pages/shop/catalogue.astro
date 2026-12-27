@@ -17,7 +17,11 @@ import { listCatalogueProducts } from '../../lib/shop/catalogue-model';
 const currentPath = '/shop/catalogue';
 const preview = isShopBuyPreview();
 const bundles = listPublicItems().filter((item) => item.kind === 'bundle');
-const suggested = listCatalogueProducts().filter((product) => product.curated).slice(0, 4);
+const curated = listCatalogueProducts().filter((product) => product.curated);
+const wasabi = curated.find((product) => product.slug === 'wasabi-cloud-vault-1tb');
+const suggested = [wasabi, ...curated.filter((product) => product.slug !== wasabi?.slug)]
+  .filter((product): product is NonNullable<typeof product> => Boolean(product))
+  .slice(0, 4);
 ---
 
 <ShopShell

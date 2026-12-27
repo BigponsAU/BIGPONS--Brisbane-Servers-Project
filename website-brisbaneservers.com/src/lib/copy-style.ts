@@ -33,6 +33,7 @@ const PROPER_NOUNS: Record<string, string> = {
   windows: 'Windows',
   queensland: 'Queensland',
   ctrl: 'Ctrl',
+  wasabi: 'Wasabi',
 };
 
 /** Multi-word names whose internal capitals must survive sentence case. */

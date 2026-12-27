@@ -12,6 +12,7 @@ describe('shop navigation', () => {
     expect(shop?.href).toBe('/shop');
     expect(shop?.children?.map((child) => child.label)).toEqual([
       'Shop home',
+      'Cloud Backup (Wasabi)',
       'All products',
       'Networking',
       'Storage',
@@ -23,6 +24,7 @@ describe('shop navigation', () => {
     ]);
     expect(shop?.children?.map((child) => child.href)).toEqual([
       '/shop',
+      '/shop/wasabi-cloud-backup',
       '/shop/catalogue',
       '/shop/category/networking',
       '/shop/category/storage',

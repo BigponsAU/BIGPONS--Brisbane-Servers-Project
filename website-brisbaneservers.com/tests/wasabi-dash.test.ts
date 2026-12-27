@@ -29,7 +29,12 @@ describe('Wasabi dashboard card', () => {
     expect(card).not.toContain('ABN 93 297 393 962');
     expect(catalogue).not.toContain('Local Australian support from BIGPONS, ABN 93 297 393 962.');
     expect(catalogue).toContain('Backed by Brisbane Servers');
-    expect(body).toContain('ShopAddonShowcase');
+    const page = readFileSync(join(root, 'src/pages/shop/[slug].astro'), 'utf8');
+    const nav = readFileSync(join(root, 'src/data/navigation.ts'), 'utf8');
+    expect(page).toContain('ShopAddonShowcase');
+    expect(page).toContain('WASABI_PUBLIC_SLUG');
+    expect(nav).toContain('Cloud Backup (Wasabi)');
+    expect(nav).toContain('/shop/wasabi-cloud-backup');
     expect(script).toContain('closeWasabiDash');
     expect(source).not.toMatch(/sovereign/i);
     expect(source).not.toMatch(/certified/i);

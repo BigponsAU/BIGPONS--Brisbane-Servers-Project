@@ -6,6 +6,7 @@ import {
   WASABI_CAPACITY_TIERS,
   WASABI_DEFAULT_TIER,
   WASABI_VAULT_TITLE,
+  shopProductPath,
   wasabiQuoteIntent,
   wasabiQuotePath,
 } from '../src/data/shop/wasabi-capacity';
@@ -25,6 +26,8 @@ describe('Wasabi capacity tiers', () => {
       '50 TB+',
       '100 TB+ / Custom',
     ]);
+    expect(shopProductPath('wasabi-cloud-vault-1tb')).toBe('/shop/wasabi-cloud-backup');
+    expect(shopProductPath('wasabi-cloud-backup')).toBe('/shop/wasabi-cloud-backup');
     expect(wasabiQuotePath('5tb')).toBe('/shop/quote?add=wasabi-cloud-vault-1tb&capacity=5tb');
     expect(wasabiQuotePath('5tb', 'office-network-essential')).toBe(
       '/shop/quote?add=wasabi-cloud-vault-1tb&capacity=5tb&bundle=office-network-essential',

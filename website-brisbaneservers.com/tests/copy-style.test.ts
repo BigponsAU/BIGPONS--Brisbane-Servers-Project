@@ -54,6 +54,7 @@ describe('formatHeadingCopy', () => {
     expect(formatHeadingCopy('How Ordering Works')).toBe('How ordering works');
     expect(formatHeadingCopy('AI Boost')).toBe('AI Boost');
     expect(formatHeadingCopy('Continue with AI Boost')).toBe('Continue with AI Boost');
+    expect(formatHeadingCopy('Cloud Backup (Wasabi)')).toBe('Cloud backup (Wasabi)');
     const samples = [
       'Access to truth in technology',
       'Hardware and software, quoted',

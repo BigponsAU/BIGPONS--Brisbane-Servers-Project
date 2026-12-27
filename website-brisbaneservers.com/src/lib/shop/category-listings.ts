@@ -2,6 +2,7 @@ import { productsInCategory, type PublicShopItem } from '../../data/shop/catalog
 import { products } from '../../data/shop/products';
 import { categories } from '../../data/shop/categories';
 import { rankedListingsForCategory, type RankedListing } from './ranking/listings';
+import { shopProductPath } from '../../data/shop/wasabi-capacity';
 
 export interface CategoryListingCard {
   title: string;
@@ -164,7 +165,7 @@ export function remainingCatalogueCards(categorySlug: string): CategoryListingCa
     .map((item) => ({
       title: item.name,
       description: item.summary,
-      href: `/shop/${item.slug}`,
+      href: shopProductPath(item.slug),
       slug: item.slug,
     }));
 }
@@ -176,7 +177,7 @@ export function algorithmListingCards(categorySlug: string): CategoryListingCard
       return {
         title: row.curated.name,
         description: row.curated.summary,
-        href: `/shop/${row.curated.slug}`,
+        href: shopProductPath(row.curated.slug),
         slug: row.curated.slug,
       };
     }

@@ -1,5 +1,15 @@
 export const WASABI_PRODUCT_ID = 'wasabi-cloud-vault-1tb';
 export const WASABI_PRODUCT_SLUG = 'wasabi-cloud-vault-1tb';
+export const WASABI_PUBLIC_SLUG = 'wasabi-cloud-backup';
+export const WASABI_PUBLIC_PATH = '/shop/wasabi-cloud-backup';
+
+export function wasabiInternalSlug(slug: string): string {
+  return slug === WASABI_PUBLIC_SLUG ? WASABI_PRODUCT_SLUG : slug;
+}
+
+export function shopProductPath(slug: string): string {
+  return slug === WASABI_PRODUCT_SLUG || slug === WASABI_PUBLIC_SLUG ? WASABI_PUBLIC_PATH : `/shop/${slug}`;
+}
 export const WASABI_VAULT_TITLE = 'Wasabi offsite cloud backup vault';
 
 export type WasabiCapacityGroup = 'standard' | 'volume';

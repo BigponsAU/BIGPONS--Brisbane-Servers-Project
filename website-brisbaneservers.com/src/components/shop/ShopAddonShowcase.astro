@@ -14,7 +14,7 @@ interface Props {
 const { slug, pairedWith, bundle, showDetails = true } = Astro.props;
 const product = catalogueProductBySlug(slug);
 const stacked = sitePath('/images/shop/wasabi-brand-stacked.webp');
-const detailsHref = sitePath(product?.href ?? `/shop/${WASABI_PRODUCT_SLUG}`);
+const detailsHref = sitePath(product?.href ?? '/shop/wasabi-cloud-backup');
 const dashId = `wasabi-dash-${slug}-${showDetails ? 'addon' : 'hero'}`;
 const topics = [
   {

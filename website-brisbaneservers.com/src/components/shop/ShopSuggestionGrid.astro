@@ -14,7 +14,7 @@ interface Props {
 
 const { title, items, pairedWith, bundle } = Astro.props;
 const products = items
-  .map((item) => catalogueProductBySlug(item.href.replace(/^\/shop\//, '')))
+  .map((item) => catalogueProductBySlug(item.href.replace(/^\/shop\//, '').replace(/\/$/, '')))
   .filter((product) => Boolean(product));
 const addon = products.find((product) => product!.slug === 'wasabi-cloud-vault-1tb');
 const railProducts = products.filter((product) => product!.slug !== 'wasabi-cloud-vault-1tb');

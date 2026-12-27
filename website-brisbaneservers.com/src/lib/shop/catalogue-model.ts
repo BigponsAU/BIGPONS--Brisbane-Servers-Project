@@ -6,6 +6,7 @@ import { bundles } from '../../data/shop/bundles';
 import { products } from '../../data/shop/products';
 import { algorithmListingCards, categoryListingItem, remainingCatalogueCards } from './category-listings';
 import { isShopBuyPreview } from './flags';
+import { shopProductPath, wasabiInternalSlug } from '../../data/shop/wasabi-capacity';
 import imageManifest from '../../data/shop/images-manifest-full.json';
 
 interface ManifestProduct {
@@ -241,7 +242,7 @@ export function bundleShowcaseItems(bundleId: string): Array<{
       title: product?.name ?? line.productId,
       brand: product?.brand ?? 'BIGPONS',
       qty: line.qty,
-      href: product ? `/shop/${product.slug}` : '/shop/catalogue',
+      href: product ? shopProductPath(product.slug) : '/shop/catalogue',
       imageSrc: image.src,
       imageAlt: image.alt || product?.name || line.productId,
       categorySlug: product?.category ?? 'bundles',
@@ -273,6 +274,7 @@ function finish(partial: Omit<CatalogueProduct, 'facets' | 'concepts' | 'searchT
     product.subcategory,
     product.specs.map((spec) => `${spec.label} ${spec.value}`).join(' '),
     product.concepts.join(' '),
+    product.slug === 'wasabi-cloud-vault-1tb' ? 'Cloud Backup (Wasabi) Wasabi cloud backup' : '',
   ].join(' ');
   return product;
 }
@@ -284,7 +286,7 @@ function curatedRecord(slug: string, featuredOrder: number): CatalogueProduct | 
   return finish({
     id: product.id,
     slug: product.slug,
-    href: `/shop/${product.slug}`,
+    href: shopProductPath(product.slug),
     title: product.name,
     summary: item.summary,
     brand: product.brand,
@@ -305,7 +307,7 @@ function listingRecord(slug: string, featuredOrder: number): CatalogueProduct | 
   return finish({
     id: listing.slug,
     slug: listing.slug,
-    href: `/shop/${listing.slug}`,
+    href: shopProductPath(listing.slug),
     title: listing.title,
     summary: listing.summary,
     brand: listing.brand,
@@ -372,7 +374,8 @@ export function listCatalogueProducts(): CatalogueProduct[] {
 }
 
 export function catalogueProductBySlug(slug: string): CatalogueProduct | undefined {
-  return listCatalogueProducts().find((product) => product.slug === slug);
+  const internal = wasabiInternalSlug(slug.replace(/\/$/, ''));
+  return listCatalogueProducts().find((product) => product.slug === internal);
 }
 
 export function catalogueFacets(products = listCatalogueProducts()) {

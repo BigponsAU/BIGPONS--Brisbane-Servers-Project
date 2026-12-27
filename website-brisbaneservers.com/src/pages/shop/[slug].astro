@@ -19,17 +19,18 @@ import { previewItem } from '../../lib/shop/preview-catalogue';
 import { categoryListingItem, listCategoryListingItems } from '../../lib/shop/category-listings';
 import { catalogueProductBySlug, verifiedImages } from '../../lib/shop/catalogue-model';
 import { bundleSuggestions, pairedProducts, similarProducts } from '../../lib/shop/catalogue-recommend';
-import { WASABI_PRODUCT_SLUG, wasabiQuotePath } from '../../data/shop/wasabi-capacity';
+import { WASABI_PRODUCT_SLUG, WASABI_PUBLIC_SLUG, shopProductPath, wasabiInternalSlug, wasabiQuotePath } from '../../data/shop/wasabi-capacity';
 
 export function getStaticPaths() {
   const catalogueSlugs = listPublicItems().map((item) => item.slug);
   const listingSlugs = listCategoryListingItems().map((item) => item.slug);
   return [...catalogueSlugs, ...listingSlugs].map((slug) => ({
-    params: { slug },
+    params: { slug: slug === WASABI_PRODUCT_SLUG ? WASABI_PUBLIC_SLUG : slug },
   }));
 }
 
-const { slug } = Astro.params;
+const { slug: routeSlug } = Astro.params;
+const slug = routeSlug ? wasabiInternalSlug(routeSlug) : undefined;
 const item = slug ? getPublicItemBySlug(slug) : undefined;
 const listing = !item && slug ? categoryListingItem(slug) : undefined;
 const product = slug ? catalogueProductBySlug(slug) : undefined;
@@ -37,7 +38,7 @@ if (!item && !listing) {
   return Astro.redirect('/shop');
 }
 
-const currentPath = item ? `/shop/${item.slug}` : `/shop/${listing!.slug}`;
+const currentPath = item ? shopProductPath(item.slug) : shopProductPath(listing!.slug);
 const preview = isShopBuyPreview();
 const showBuy = Boolean(item && preview && previewItem(item.id)?.buyable === true);
 const quoteHref = item
@@ -45,7 +46,7 @@ const quoteHref = item
     ? wasabiQuotePath()
     : `/shop/quote?add=${encodeURIComponent(item.id)}`
   : '/shop/quote';
-const pageTitle = item?.name ?? listing!.title;
+const pageTitle = item?.slug === WASABI_PRODUCT_SLUG ? 'Cloud Backup (Wasabi)' : item?.name ?? listing!.title;
 const pageSummary = item?.summary ?? listing!.summary;
 const similar = product ? similarProducts(product.slug) : [];
 const paired = product ? pairedProducts(product.slug) : [];
@@ -93,6 +94,7 @@ const crumbs = [
       {item ? (
         item.kind === 'bundle' ? <ShopBundleDetail item={item} /> : (
           <>
+            {item.slug === WASABI_PRODUCT_SLUG && <ShopAddonShowcase slug={item.slug} showDetails={false} />}
             {product && (
               <>
               <ShopProductVisual
@@ -161,7 +163,7 @@ const crumbs = [
     {item?.kind === 'bundle' && bundleExtras.addOns.length > 0 && (
       <ShopSection eyebrow="Optional" title="Complete this bundle" byline="Quoted add-ons that sit alongside the bundle.">
         {bundleExtras.addOns.map((addOn) => (
-          <ShopAddonShowcase slug={addOn.href.replace(/^\/shop\//, '')} pairedWith={item.name} bundle={item.slug} />
+          <ShopAddonShowcase slug={addOn.href.replace(/^\/shop\//, '').replace(/\/$/, '')} pairedWith={item.name} bundle={item.slug} />
         ))}
       </ShopSection>
     )}

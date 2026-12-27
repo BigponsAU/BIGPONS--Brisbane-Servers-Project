@@ -117,6 +117,7 @@ export const navigation: NavItem[] = [
     href: '/shop',
     children: [
       { label: 'Shop home', href: '/shop', match: 'exact' },
+      { label: 'Cloud Backup (Wasabi)', href: '/shop/wasabi-cloud-backup' },
       { label: 'All products', href: '/shop/catalogue' },
       ...categories.map((category) => ({
         label: category.name,
