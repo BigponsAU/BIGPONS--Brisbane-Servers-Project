@@ -469,24 +469,42 @@
   display: grid;
   grid-template-columns: minmax(13rem, 17rem) minmax(0, 1fr);
   gap: 1rem;
-  border-color: rgba(22, 163, 74, 0.28);
-  background: #fff;
+  border-color: rgba(0, 168, 89, 0.46);
+  background:
+    linear-gradient(180deg, #ffffff 0%, #f4fbf7 100%);
+  box-shadow:
+    0 12px 28px rgba(15, 23, 42, 0.06),
+    0 0 0 1px rgba(0, 184, 98, 0.12);
+}
+
+.shop-addon:hover {
+  border-color: rgba(0, 168, 89, 0.7);
+  box-shadow:
+    0 16px 34px rgba(0, 120, 64, 0.12),
+    0 0 0 1px rgba(0, 184, 98, 0.2);
 }
 
 .shop-addon__brand {
-  display: grid;
-  align-content: center;
-  justify-items: start;
-  gap: 0.7rem;
-  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.65rem;
+  min-height: 100%;
+  padding: 1.15rem 1rem;
   border-radius: 0.9rem;
-  background: #f8fafc;
-  border: 1px solid rgba(15, 23, 42, 0.06);
+  background:
+    radial-gradient(circle at 50% 28%, #ffffff 0%, rgba(255, 255, 255, 0.72) 34%, transparent 62%),
+    linear-gradient(165deg, #e9f9ef 0%, #d8f3e3 48%, #f3fbf6 100%);
+  border: 1px solid rgba(0, 168, 89, 0.22);
 }
 
 .shop-addon__logo {
+  display: block;
   width: min(100%, 11rem);
   height: auto;
+  margin: 0;
 }
 
 .shop-addon__logo--primary {
@@ -494,15 +512,18 @@
 }
 
 .shop-addon__badge--soft {
-  color: #166534;
-  background: rgba(22, 163, 74, 0.1);
+  color: #0b6b3a;
+  background: #ffffff;
+  border: 1px solid rgba(0, 168, 89, 0.34);
 }
 
 .shop-addon__badge {
   width: fit-content;
+  margin: 0;
   gap: 0.35rem;
-  color: #166534;
-  background: rgba(22, 163, 74, 0.12);
+  color: #ffffff;
+  background: #00a859;
+  border: 1px solid #00964f;
 }
 
 .shop-suggestions__title {
