@@ -94,14 +94,9 @@ const crumbs = [
   <Breadcrumbs items={crumbs} />
   {isWasabi && item && (
     <MarketingPageBands>
-      <ShopSection
-        id="wasabi-cloud-backup"
-        eyebrow="Cloud backup"
-        title="Brisbane Servers Cloud Vault"
-        byline="Powered by Wasabi · Sydney (ap-southeast-2)"
-      >
+      <div class="wasabi-ad-slot" id="wasabi-cloud-backup">
         <ShopAddonShowcase slug={item.slug} showDetails={false} headingLevel="h1" />
-      </ShopSection>
+      </div>
       <ShopSection
         id="shop-item-details"
         eyebrow="Cloud Vault"
@@ -193,11 +188,11 @@ const crumbs = [
       )}
     </ShopSection>
     {item?.kind === 'bundle' && bundleExtras.addOns.length > 0 && (
-      <ShopSection eyebrow="Optional" title="Complete this bundle" byline="Quoted add-ons that sit alongside the bundle.">
+      <div class="wasabi-ad-slot" id="bundle-cloud-vault">
         {bundleExtras.addOns.map((addOn) => (
           <ShopAddonShowcase slug={addOn.href.replace(/^\/shop\//, '').replace(/\/$/, '')} pairedWith={item.name} bundle={item.slug} />
         ))}
-      </ShopSection>
+      </div>
     )}
     {item?.kind === 'bundle' && bundleExtras.complementary.length > 0 && (
       <ShopSection eyebrow="Suggested" title="Works well with this bundle" byline="Catalogue items often quoted with this setup.">
