@@ -1,7 +1,6 @@
 ---
 import FeatureGlyph from '../marketing/FeatureGlyph.astro';
 import { sitePath } from '../../lib/site-path';
-import { consumerGuarantees } from '../../data/shop/policies';
 import type { PublicShopItem } from '../../data/shop/catalogue';
 import { bundleGlyph } from '../../lib/shop/bundle-display';
 import { isShopBuyPreview } from '../../lib/shop/flags';
@@ -11,7 +10,7 @@ import { proposedBundlePrice } from '../../lib/shop/preview-prices';
 import ShopExampleNote from './ShopExampleNote.astro';
 import ShopPolicyLinks from './ShopPolicyLinks.astro';
 import ShopPurchaseActions from './ShopPurchaseActions.astro';
-import ShopTrustStrip from './ShopTrustStrip.astro';
+import ShopProductVisual from './ShopProductVisual.astro';
 
 interface Props {
   item: PublicShopItem;
@@ -27,6 +26,7 @@ const glyph = bundleGlyph(item.id);
 
 <div class="shop-bundle-detail">
   <ShopExampleNote placeholder={item.placeholder} />
+  <ShopProductVisual title={item.name} brand="BIGPONS" categorySlug="bundles" subcategory="bundle" specs={[]} />
   <div class="shop-bundle-buybox">
     <div class="shop-bundle-buybox__mark" aria-hidden="true">
       <FeatureGlyph name={glyph} size={28} />
@@ -94,7 +94,5 @@ const glyph = bundleGlyph(item.id);
     </>
   )}
 
-  <ShopTrustStrip />
-  <p class="text-content">{consumerGuarantees.text}</p>
   <ShopPolicyLinks />
 </div>

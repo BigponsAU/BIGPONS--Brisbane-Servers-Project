@@ -1,0 +1,29 @@
+---
+import { sitePath } from '../../lib/site-path';
+import { consumerGuarantees } from '../../data/shop/policies';
+
+const links = [
+  { href: '/shop/policies/delivery', label: 'Delivery' },
+  { href: '/shop/policies/returns-and-warranty', label: 'Returns and warranty' },
+  { href: '/shop/policies/pre-orders', label: 'Pre-orders' },
+  { href: '/shop/policies/payments', label: 'Payments' },
+  { href: '/shop/terms', label: 'Goods terms' },
+];
+---
+
+<section class="shop-trust" aria-label="Supply and consumer guarantees">
+  <div class="shop-trust__cues">
+    <p>Australian B2B hardware supply</p>
+    <p>BIGPONS, ABN 93 297 393 962</p>
+    <p>Quote confirmed before any order</p>
+  </div>
+  <div class="shop-trust__guarantee">
+    <p class="shop-trust__kicker">Australian Consumer Law</p>
+    <p>{consumerGuarantees.text}</p>
+  </div>
+  <nav class="shop-trust__links" aria-label="Shop policies">
+    {links.map((link) => (
+      <a href={sitePath(link.href)}>{link.label}</a>
+    ))}
+  </nav>
+</section>

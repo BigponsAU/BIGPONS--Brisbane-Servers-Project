@@ -16,6 +16,8 @@ export interface CatalogueSearchProduct {
   facets: string[];
   concepts: string[];
   searchText: string;
+  imageSrc?: string;
+  imageAlt?: string;
 }
 
 export interface CatalogueSearchBundle {

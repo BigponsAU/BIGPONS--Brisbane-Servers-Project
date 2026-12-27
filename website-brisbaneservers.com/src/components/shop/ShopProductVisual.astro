@@ -1,0 +1,9 @@
+---
+import { productVisualMarkup, type ProductVisualInput } from '../../lib/shop/product-visual';
+
+interface Props extends ProductVisualInput {}
+
+const visual = Astro.props;
+---
+
+<Fragment set:html={productVisualMarkup(visual)} />

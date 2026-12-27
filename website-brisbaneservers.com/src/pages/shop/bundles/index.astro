@@ -41,15 +41,17 @@ const preview = isShopBuyPreview();
     ]}
   />
   <MarketingPageBands>
-    <ShopSection
-      id="shop-bundle-list"
-      eyebrow="Shop"
-      title="Available bundles"
-      byline="Proposed prices for review. They are not approved and nothing is for sale."
-    >
-      <div class="shop-bundle-grid">
-        {bundles.map((bundle) => <ShopBundleCard item={bundle} />)}
-      </div>
-    </ShopSection>
+    {bundles.length > 0 && (
+      <ShopSection
+        id="shop-bundle-list"
+        eyebrow="Shop"
+        title="Available bundles"
+        byline="Proposed prices for review. They are not approved and nothing is for sale."
+      >
+        <div class="shop-bundle-grid">
+          {bundles.map((bundle) => <ShopBundleCard item={bundle} />)}
+        </div>
+      </ShopSection>
+    )}
   </MarketingPageBands>
 </ShopShell>

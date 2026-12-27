@@ -54,21 +54,19 @@ const preview = isShopBuyPreview();
     ]}
   />
   <MarketingPageBands>
-    <ShopSection
-      id="shop-category-products"
-      eyebrow="Catalogue"
-      title="Products"
-      byline="Items in this category. Single items are quote on request."
-    >
-      {listingCards.length === 0 ? (
-        <p class="text-content">No products in this category yet.</p>
-      ) : (
+    {listingCards.length > 0 && (
+      <ShopSection
+        id="shop-category-products"
+        eyebrow="Catalogue"
+        title="Products"
+        byline="Items in this category. Single items are quote on request."
+      >
         <ShopCatalogueBrowser
           categorySlug={category.slug}
           heading={category.name}
           byline="Single items are quote on request."
         />
-      )}
-    </ShopSection>
+      </ShopSection>
+    )}
   </MarketingPageBands>
 </ShopShell>

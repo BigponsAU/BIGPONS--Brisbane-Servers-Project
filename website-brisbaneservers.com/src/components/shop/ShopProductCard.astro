@@ -1,6 +1,7 @@
 ---
 import { sitePath } from '../../lib/site-path';
 import { subcategoryLabel, type CatalogueProduct } from '../../lib/shop/catalogue-model';
+import ShopProductVisual from './ShopProductVisual.astro';
 
 interface Props {
   product: CatalogueProduct;
@@ -11,6 +12,15 @@ const specs = product.specs.filter((spec) => spec.label !== 'Detail').slice(0, 3
 ---
 
 <article class="shop-product-card">
+  <ShopProductVisual
+    title={product.title}
+    brand={product.brand}
+    categorySlug={product.categorySlug}
+    subcategory={product.subcategory}
+    specs={product.specs}
+    imageSrc={product.imageSrc}
+    imageAlt={product.imageAlt}
+  />
   <p class="shop-product-card__meta">{product.brand} · {subcategoryLabel(product.subcategory) || product.categoryName}</p>
   <h3 class="shop-product-card__title">
     <a href={sitePath(product.href)}>{product.title}</a>

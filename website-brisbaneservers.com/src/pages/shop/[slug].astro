@@ -11,6 +11,8 @@ import ShopProductDetail from '../../components/shop/ShopProductDetail.astro';
 import ShopSection from '../../components/shop/ShopSection.astro';
 import ShopShell from '../../components/shop/ShopShell.astro';
 import ShopSuggestionGrid from '../../components/shop/ShopSuggestionGrid.astro';
+import ShopProductVisual from '../../components/shop/ShopProductVisual.astro';
+import ShopAddonShowcase from '../../components/shop/ShopAddonShowcase.astro';
 import { getPublicItemBySlug, listPublicItems } from '../../data/shop/catalogue';
 import { isShopBuyPreview } from '../../lib/shop/flags';
 import { previewItem } from '../../lib/shop/preview-catalogue';
@@ -86,6 +88,16 @@ const crumbs = [
         item.kind === 'bundle' ? <ShopBundleDetail item={item} /> : (
           <>
             {product && (
+              <>
+              <ShopProductVisual
+                title={product.title}
+                brand={product.brand}
+                categorySlug={product.categorySlug}
+                subcategory={product.subcategory}
+                specs={product.specs}
+                imageSrc={product.imageSrc}
+                imageAlt={product.imageAlt}
+              />
               <dl class="shop-product-detail__facts">
                 <div>
                   <dt>Brand</dt>
@@ -104,6 +116,7 @@ const crumbs = [
                   <dd>{product.availabilityLabel}. Availability is confirmed on the quote.</dd>
                 </div>
               </dl>
+              </>
             )}
             <ShopItemBody item={item} />
             {product && product.specs.length > 0 && (
@@ -132,16 +145,22 @@ const crumbs = [
         </>
       )}
     </ShopSection>
-    {item?.kind === 'bundle' && (
-      <ShopSection eyebrow="Suggested" title="Bundle add-ons" byline="Optional items quoted with this bundle.">
-        <ShopSuggestionGrid title="Add-ons" items={bundleExtras.addOns} />
-        <ShopSuggestionGrid title="Complementary catalogue items" items={bundleExtras.complementary} />
+    {item?.kind === 'bundle' && bundleExtras.addOns.length > 0 && (
+      <ShopSection eyebrow="Optional" title="Complete this bundle" byline="Quoted add-ons that sit alongside the bundle.">
+        {bundleExtras.addOns.map((addOn) => (
+          <ShopAddonShowcase slug={addOn.href.replace(/^\/shop\//, '')} pairedWith={item.name} />
+        ))}
       </ShopSection>
     )}
-    {product && item?.kind !== 'bundle' && (
+    {item?.kind === 'bundle' && bundleExtras.complementary.length > 0 && (
+      <ShopSection eyebrow="Suggested" title="Works well with this bundle" byline="Catalogue items often quoted with this setup.">
+        <ShopSuggestionGrid title="Complementary items" items={bundleExtras.complementary} pairedWith={item.name} />
+      </ShopSection>
+    )}
+    {product && item?.kind !== 'bundle' && (similar.length > 0 || paired.length > 0) && (
       <ShopSection eyebrow="Suggested" title="Suggested items" byline="Similar alternatives and items that complete the setup.">
-        <ShopSuggestionGrid title="Similar alternatives" items={similar} />
-        <ShopSuggestionGrid title="Frequently paired with" items={paired} />
+        {similar.length > 0 && <ShopSuggestionGrid title="Similar alternatives" items={similar} />}
+        {paired.length > 0 && <ShopSuggestionGrid title="Frequently paired with" items={paired} pairedWith={product.title} />}
       </ShopSection>
     )}
   </MarketingPageBands>

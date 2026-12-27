@@ -6,6 +6,7 @@ import {
   type CatalogueSearchBundle,
   type CatalogueSearchProduct,
 } from '../lib/shop/catalogue-search';
+import { productVisualMarkup } from '../lib/shop/product-visual';
 
 interface CatalogueIndex {
   products: CatalogueSearchProduct[];
@@ -26,7 +27,17 @@ function cardHtml(product: CatalogueSearchProduct): string {
     .map((spec) => `<li>${escapeHtml(spec.label)}: ${escapeHtml(spec.value)}</li>`)
     .join('');
   const part = product.partNumber ? `<p class="shop-product-card__part">Part ${escapeHtml(product.partNumber)}</p>` : '';
+  const visual = productVisualMarkup({
+    title: product.title,
+    brand: product.brand,
+    categorySlug: product.categorySlug,
+    subcategory: product.subcategory,
+    specs: product.specs,
+    imageSrc: product.imageSrc,
+    imageAlt: product.imageAlt,
+  });
   return `<article class="shop-product-card">
+    ${visual}
     <p class="shop-product-card__meta">${escapeHtml(product.brand)} · ${escapeHtml(product.categoryName)}</p>
     <h3 class="shop-product-card__title"><a href="${escapeHtml(product.href)}">${escapeHtml(product.title)}</a></h3>
     ${part}
@@ -190,6 +201,7 @@ function bindSearch(root: HTMLElement, index: CatalogueIndex): void {
       ? `<h2 class="section-title">Matching bundles</h2><div class="shop-product-grid">${result.bundles
           .map(
             (bundle) => `<article class="shop-product-card">
+              ${productVisualMarkup({ title: bundle.name, brand: 'BIGPONS', categorySlug: 'bundles', subcategory: 'bundle', specs: [] })}
               <p class="shop-product-card__meta">Bundle</p>
               <h3 class="shop-product-card__title"><a href="${escapeHtml(bundle.href)}">${escapeHtml(bundle.name)}</a></h3>
               <p class="shop-product-card__availability">${escapeHtml(bundle.summary)}</p>

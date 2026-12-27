@@ -1,30 +1,31 @@
 ---
-import { sitePath } from '../../lib/site-path';
+import { catalogueProductBySlug } from '../../lib/shop/catalogue-model';
 import type { CatalogueSuggestion } from '../../lib/shop/catalogue-recommend';
+import ShopAddonShowcase from './ShopAddonShowcase.astro';
+import ShopProductCard from './ShopProductCard.astro';
 
 interface Props {
   title: string;
   items: CatalogueSuggestion[];
+  pairedWith?: string;
 }
 
-const { title, items } = Astro.props;
+const { title, items, pairedWith } = Astro.props;
+const products = items
+  .map((item) => catalogueProductBySlug(item.href.replace(/^\/shop\//, '')))
+  .filter((product) => Boolean(product));
 ---
 
-{items.length > 0 && (
+{products.length > 0 && (
   <section class="shop-suggestions">
-    <h2 class="section-title">{title}</h2>
+    <h3 class="shop-suggestions__title">{title}</h3>
     <div class="shop-product-grid">
-      {items.map((item) => (
-        <article class="shop-product-card">
-          <p class="shop-product-card__meta">{item.brand}</p>
-          <h3 class="shop-product-card__title">
-            <a href={sitePath(item.href)}>{item.title}</a>
-          </h3>
-          <p class="shop-product-card__availability">Quote on request</p>
-          <p class="shop-product-card__action">
-            <a class="btn btn-secondary" href={sitePath(item.href)}>View details</a>
-          </p>
-        </article>
+      {products.map((product) => (
+        product!.slug === 'wasabi-cloud-vault-1tb' ? (
+          <ShopAddonShowcase slug={product!.slug} pairedWith={pairedWith} />
+        ) : (
+          <ShopProductCard product={product!} />
+        )
       ))}
     </div>
   </section>

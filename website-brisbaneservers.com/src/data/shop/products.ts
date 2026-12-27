@@ -15,6 +15,7 @@ interface CatalogueFile {
     warrantyText: string;
     deliveryMode: DeliveryMode;
     freight: 'included_metro' | 'quoted';
+    images?: Array<{ src: string; alt: string; rightsConfirmed: boolean }>;
   }>;
 }
 
@@ -34,4 +35,5 @@ export const products: Product[] = source.products.map((row) => ({
   warrantyText: row.warrantyText,
   deliveryMode: row.deliveryMode,
   freight: row.freight,
+  images: row.images,
 }));

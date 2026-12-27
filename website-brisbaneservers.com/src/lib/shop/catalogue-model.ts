@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { getPublicItemBySlug, productsInCategory } from '../../data/shop/catalogue';
 import { categories } from '../../data/shop/categories';
 import { products } from '../../data/shop/products';
@@ -27,6 +29,8 @@ export interface CatalogueProduct {
   searchText: string;
   featuredOrder: number;
   curated: boolean;
+  imageSrc: string;
+  imageAlt: string;
 }
 
 const SUBCATEGORY_LABEL: Record<string, string> = {
@@ -157,7 +161,16 @@ function facetsFor(product: CatalogueProduct): string[] {
   return facets;
 }
 
-function finish(partial: Omit<CatalogueProduct, 'facets' | 'concepts' | 'searchText' | 'availability' | 'availabilityLabel'>): CatalogueProduct {
+function verifiedImage(slug: string): { src: string; alt: string } {
+  const image = products.find((row) => row.slug === slug)?.images?.find((item) => item.rightsConfirmed);
+  if (!image) return { src: '', alt: '' };
+  const file = join(process.cwd(), 'public', image.src.replace(/^\//, ''));
+  if (!existsSync(file)) return { src: '', alt: '' };
+  return { src: image.src, alt: image.alt };
+}
+
+function finish(partial: Omit<CatalogueProduct, 'facets' | 'concepts' | 'searchText' | 'availability' | 'availabilityLabel' | 'imageSrc' | 'imageAlt'>): CatalogueProduct {
+  const image = verifiedImage(partial.slug);
   const product: CatalogueProduct = {
     ...partial,
     availability: 'quote',
@@ -165,6 +178,8 @@ function finish(partial: Omit<CatalogueProduct, 'facets' | 'concepts' | 'searchT
     facets: [],
     concepts: [],
     searchText: '',
+    imageSrc: image.src,
+    imageAlt: image.alt,
   };
   product.concepts = conceptsFor(product);
   product.facets = facetsFor(product);
@@ -317,5 +332,7 @@ export function publicCatalogueProduct(product: CatalogueProduct) {
     facets: product.facets,
     concepts: product.concepts,
     searchText: product.searchText,
+    imageSrc: product.imageSrc,
+    imageAlt: product.imageAlt,
   };
 }

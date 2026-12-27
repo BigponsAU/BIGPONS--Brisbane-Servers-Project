@@ -1,13 +1,11 @@
 ---
 import { sitePath } from '../../lib/site-path';
-import { consumerGuarantees } from '../../data/shop/policies';
 import type { PublicShopItem } from '../../data/shop/catalogue';
 import { previewItem } from '../../lib/shop/preview-catalogue';
 import ShopExampleNote from './ShopExampleNote.astro';
 import ShopPolicyLinks from './ShopPolicyLinks.astro';
 import ShopPriceLine from './ShopPriceLine.astro';
 import ShopPurchaseActions from './ShopPurchaseActions.astro';
-import ShopTrustStrip from './ShopTrustStrip.astro';
 
 interface Props {
   item: PublicShopItem;
@@ -68,9 +66,6 @@ const offer = previewItem(item.id);
     </ul>
   </>
 )}
-
-<ShopTrustStrip />
-<p class="text-content">{consumerGuarantees.text}</p>
 
 <ShopPurchaseActions itemId={item.id} buyable={offer?.buyable === true} quoteHref={quoteHref} />
 <ShopPolicyLinks />

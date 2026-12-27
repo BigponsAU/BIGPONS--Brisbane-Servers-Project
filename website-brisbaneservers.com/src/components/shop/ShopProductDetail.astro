@@ -3,6 +3,8 @@ import { sitePath } from '../../lib/site-path';
 import type { CatalogueProduct } from '../../lib/shop/catalogue-model';
 import { subcategoryLabel } from '../../lib/shop/catalogue-model';
 import ShopPurchaseActions from './ShopPurchaseActions.astro';
+import ShopProductVisual from './ShopProductVisual.astro';
+import ShopTrustPolicies from './ShopTrustPolicies.astro';
 
 interface Props {
   product: CatalogueProduct;
@@ -13,6 +15,15 @@ const { product, quoteHref } = Astro.props;
 ---
 
 <div class="shop-product-detail">
+  <ShopProductVisual
+    title={product.title}
+    brand={product.brand}
+    categorySlug={product.categorySlug}
+    subcategory={product.subcategory}
+    specs={product.specs}
+    imageSrc={product.imageSrc}
+    imageAlt={product.imageAlt}
+  />
   <dl class="shop-product-detail__facts">
     <div>
       <dt>Brand</dt>
@@ -53,4 +64,5 @@ const { product, quoteHref } = Astro.props;
     </>
   )}
   <ShopPurchaseActions quoteHref={quoteHref} />
+  <ShopTrustPolicies />
 </div>

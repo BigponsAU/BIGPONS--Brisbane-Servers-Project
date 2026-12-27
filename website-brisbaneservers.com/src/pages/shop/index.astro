@@ -79,7 +79,7 @@ const bundles = listPublicItems().filter((item) => item.kind === 'bundle');
       </CardGrid>
     </ShopSection>
 
-    <ShopSection
+    {bundles.length > 0 && <ShopSection
       variant="primary-light"
       eyebrow="Bundles"
       title="Fixed-price bundles"
@@ -95,7 +95,7 @@ const bundles = listPublicItems().filter((item) => item.kind === 'bundle');
       <p>
         <a class="btn btn-secondary" href={sitePath('/shop/bundles')}>All bundles</a>
       </p>
-    </ShopSection>
+    </ShopSection>}
 
     <ShopSection
       eyebrow="Ordering"

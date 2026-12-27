@@ -9,6 +9,7 @@ import { formatAudShopPrice } from '../../lib/shop/money';
 import { previewItem } from '../../lib/shop/preview-catalogue';
 import { proposedBundlePrice } from '../../lib/shop/preview-prices';
 import ShopPurchaseActions from './ShopPurchaseActions.astro';
+import ShopProductVisual from './ShopProductVisual.astro';
 
 interface Props {
   item: PublicShopItem;
@@ -26,6 +27,7 @@ const glyph = bundleGlyph(item.id);
 ---
 
 <article class="shop-bundle-card">
+  <ShopProductVisual title={item.name} brand="BIGPONS" categorySlug="bundles" subcategory="bundle" specs={[]} />
   <div class="shop-bundle-card__mark" aria-hidden="true">
     <FeatureGlyph name={glyph} size={22} />
   </div>
