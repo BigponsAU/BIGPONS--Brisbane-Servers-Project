@@ -30,6 +30,7 @@ describe('formatHeadingCopy', () => {
     );
     expect(formatHeadingCopy('PayID manual grant')).toBe('PayID manual grant');
     expect(formatHeadingCopy('A BIGPONS project')).toBe('A BIGPONS project');
+    expect(formatHeadingCopy('Low-touch Sydney storage')).toBe('Low-touch Sydney storage');
     expect(formatHeadingCopy('BIGPONS · Access to truth in technology')).toBe(
       'BIGPONS · Access to truth in technology',
     );

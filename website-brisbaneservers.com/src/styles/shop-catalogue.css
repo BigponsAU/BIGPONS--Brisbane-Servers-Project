@@ -755,9 +755,13 @@
 
 .wasabi-dash .wasabi-capacity {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 0.28rem 0.55rem;
+}
+
+.wasabi-dash .wasabi-capacity__fit {
+  white-space: nowrap;
 }
 
 .wasabi-dash .wasabi-capacity__group {
@@ -1336,9 +1340,14 @@
     font-size: 0.66rem;
   }
 
+  .wasabi-dash .wasabi-capacity {
+    flex-wrap: wrap;
+  }
+
   .wasabi-dash .wasabi-capacity__fit,
   .wasabi-dash .shop-addon__price {
     font-size: 0.72rem;
+    white-space: normal;
   }
 
   .wasabi-dash .shop-addon__actions {

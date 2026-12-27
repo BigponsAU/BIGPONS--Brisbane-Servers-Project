@@ -32,6 +32,7 @@ const PROPER_NOUNS: Record<string, string> = {
   markov: 'Markov',
   windows: 'Windows',
   queensland: 'Queensland',
+  sydney: 'Sydney',
   ctrl: 'Ctrl',
   wasabi: 'Wasabi',
 };
