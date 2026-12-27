@@ -19,6 +19,7 @@ import { previewItem } from '../../lib/shop/preview-catalogue';
 import { categoryListingItem, listCategoryListingItems } from '../../lib/shop/category-listings';
 import { catalogueProductBySlug, verifiedImages } from '../../lib/shop/catalogue-model';
 import { bundleSuggestions, pairedProducts, similarProducts } from '../../lib/shop/catalogue-recommend';
+import { WASABI_PRODUCT_SLUG, wasabiQuotePath } from '../../data/shop/wasabi-capacity';
 
 export function getStaticPaths() {
   const catalogueSlugs = listPublicItems().map((item) => item.slug);
@@ -39,7 +40,11 @@ if (!item && !listing) {
 const currentPath = item ? `/shop/${item.slug}` : `/shop/${listing!.slug}`;
 const preview = isShopBuyPreview();
 const showBuy = Boolean(item && preview && previewItem(item.id)?.buyable === true);
-const quoteHref = item ? `/shop/quote?add=${encodeURIComponent(item.id)}` : '/shop/quote';
+const quoteHref = item
+  ? item.slug === WASABI_PRODUCT_SLUG
+    ? wasabiQuotePath()
+    : `/shop/quote?add=${encodeURIComponent(item.id)}`
+  : '/shop/quote';
 const pageTitle = item?.name ?? listing!.title;
 const pageSummary = item?.summary ?? listing!.summary;
 const similar = product ? similarProducts(product.slug) : [];

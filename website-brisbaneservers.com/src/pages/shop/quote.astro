@@ -37,6 +37,7 @@ const quoteEnabled = isShopQuoteEnabled();
   />
   <MarketingPageBands>
     <ShopSection id="shop-quote" eyebrow="Quote" title="Your quote" byline="No payment is taken here.">
+      <p class="text-content" data-wasabi-quote-intent hidden></p>
       {quoteEnabled ? (
         <QuoteForm />
       ) : (
@@ -44,6 +45,10 @@ const quoteEnabled = isShopQuoteEnabled();
           Opening soon. Email us at <a href={`mailto:${siteMailboxes.connect}`}>{siteMailboxes.connect}</a> and name the item. We reply within 2 business days.
         </p>
       )}
+      <script>
+        import { initWasabiCapacity } from '../../scripts/wasabi-capacity';
+        initWasabiCapacity();
+      </script>
     </ShopSection>
   </MarketingPageBands>
 </ShopShell>

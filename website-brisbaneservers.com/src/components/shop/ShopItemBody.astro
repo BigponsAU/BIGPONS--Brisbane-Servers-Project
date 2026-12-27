@@ -5,7 +5,9 @@ import { previewItem } from '../../lib/shop/preview-catalogue';
 import ShopExampleNote from './ShopExampleNote.astro';
 import ShopPolicyLinks from './ShopPolicyLinks.astro';
 import ShopPriceLine from './ShopPriceLine.astro';
+import { WASABI_PRODUCT_ID } from '../../data/shop/wasabi-capacity';
 import ShopPurchaseActions from './ShopPurchaseActions.astro';
+import WasabiCapacityPicker from './WasabiCapacityPicker.astro';
 
 interface Props {
   item: PublicShopItem;
@@ -18,7 +20,7 @@ const offer = previewItem(item.id);
 
 <ShopExampleNote placeholder={item.placeholder} />
 <p class="text-content">{item.summary}</p>
-<p class="shop-product-detail__price">Quote on request</p>
+{item.id !== WASABI_PRODUCT_ID && <p class="shop-product-detail__price">Quote on request</p>}
 <ShopPriceLine id={item.id} />
 
 <h2 class="section-title">Who it is for</h2>
@@ -67,5 +69,9 @@ const offer = previewItem(item.id);
   </>
 )}
 
-<ShopPurchaseActions itemId={item.id} buyable={offer?.buyable === true} quoteHref={quoteHref} />
+{item.id === WASABI_PRODUCT_ID ? (
+  <WasabiCapacityPicker />
+) : (
+  <ShopPurchaseActions itemId={item.id} buyable={offer?.buyable === true} quoteHref={quoteHref} />
+)}
 <ShopPolicyLinks />

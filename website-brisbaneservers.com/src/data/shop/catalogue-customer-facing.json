@@ -592,16 +592,19 @@
       "placeholder": false,
       "brand": "Wasabi",
       "mpn": "WASABI-VAULT-1TB-12M",
-      "name": "Wasabi offsite cloud backup vault (1TB managed capacity, 12 months)",
+      "name": "Wasabi offsite cloud backup vault",
       "category": "software-and-licensing",
       "subcategory": "cloud-storage",
       "specSummary": [
-        "1TB of S3-compatible offsite hot cloud storage for NAS and server backups over 12 months.",
-        "Predictable flat-rate annual capacity with no egress or API request surprises.",
-        "Configured with immutable backup buckets to guard against ransomware encryption.",
-        "Delivered by BIGPONS as an authorised Wasabi partner."
+        "Managed offsite cloud backup that scales from a 1 TB vault to multi-year Reserved Capacity and Flex plans.",
+        "Files stored in Wasabi's Sydney region (ap-southeast-2).",
+        "Predictable flat-rate capacity — egress included within Wasabi's reasonable-use policy.",
+        "Configured with immutable backup buckets to protect against ransomware encryption.",
+        "Vault setup included when paired with an installed bundle.",
+        "Local Australian support from BIGPONS, ABN 93 297 393 962.",
+        "Larger multi-year Reserved Capacity (25 TB+) and high-volume Flex (50 TB+) plans are available by tailored quote."
       ],
-      "warrantyText": "12-month managed storage term; service availability per Wasabi SLA.",
+      "warrantyText": "Standard managed vaults are a 12-month term. Reserved Capacity is quoted on a 1, 3, or 5-year term. Service availability follows the Wasabi SLA.",
       "deliveryMode": "drop_ship",
       "freight": "included_metro",
       "priceStatus": "quote_on_request_until_approved",
@@ -609,12 +612,12 @@
       "images": [
         {
           "src": "/images/shop/wasabi-brand-primary.png",
-          "alt": "Wasabi offsite cloud backup vault (1TB managed capacity, 12 months) — view 1",
+          "alt": "Wasabi offsite cloud backup vault — view 1",
           "rightsConfirmed": true
         },
         {
           "src": "/images/shop/wasabi-brand-stacked.png",
-          "alt": "Wasabi offsite cloud backup vault (1TB managed capacity, 12 months) — view 2",
+          "alt": "Wasabi offsite cloud backup vault — view 2",
           "rightsConfirmed": true
         }
       ]

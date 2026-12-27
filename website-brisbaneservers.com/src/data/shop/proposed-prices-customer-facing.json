@@ -349,7 +349,7 @@
     },
     {
       "productId": "wasabi-cloud-vault-1tb",
-      "name": "Wasabi offsite cloud backup vault (1TB managed capacity, 12 months)",
+      "name": "Wasabi offsite cloud backup vault",
       "category": "software-and-licensing",
       "availability": "available",
       "saleMode": "quote_only",

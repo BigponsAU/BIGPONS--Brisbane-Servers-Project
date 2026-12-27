@@ -1,7 +1,8 @@
 ---
 import { sitePath } from '../../lib/site-path';
 import { catalogueProductBySlug } from '../../lib/shop/catalogue-model';
-import { products } from '../../data/shop/products';
+import { WASABI_VAULT_TITLE } from '../../data/shop/wasabi-capacity';
+import WasabiCapacityPicker from './WasabiCapacityPicker.astro';
 
 interface Props {
   slug: string;
@@ -10,33 +11,33 @@ interface Props {
 
 const { slug, pairedWith } = Astro.props;
 const product = catalogueProductBySlug(slug);
-const source = products.find((row) => row.slug === slug);
-const highlights = source?.specSummary?.slice(0, 4) ?? [];
-const quoteHref = sitePath(`/shop/quote?add=${encodeURIComponent(source?.id ?? slug)}`);
 const stacked = sitePath('/images/shop/wasabi-brand-stacked.png');
+const highlights = [
+  "Files stored in Wasabi's Sydney region (ap-southeast-2).",
+  "Predictable flat-rate capacity — egress included within Wasabi's reasonable-use policy.",
+  'Immutable backup buckets to protect against ransomware encryption.',
+  'Vault setup included when paired with an installed bundle.',
+  'Local Australian support from BIGPONS, ABN 93 297 393 962.',
+];
 ---
 
 {product && (
   <article class="shop-addon">
     <div class="shop-addon__brand">
       <img class="shop-addon__logo shop-addon__logo--stacked" src={stacked} alt="Wasabi" />
-      <p class="shop-addon__badge">Authorised Wasabi Partner</p>
-      <p class="shop-addon__badge shop-addon__badge--soft">Offsite cloud backup add-on</p>
+      <p class="shop-addon__badge">Sydney Region (ap-southeast-2)</p>
+      <p class="shop-addon__badge shop-addon__badge--soft">Managed Offsite Backup</p>
     </div>
     <div class="shop-addon__copy">
-      <h3 class="shop-addon__title">{product.title}</h3>
-      <p>{product.summary}</p>
+      <h3 class="shop-addon__title">{WASABI_VAULT_TITLE}</h3>
+      <p>Managed offsite cloud backup that scales from a 1 TB vault to multi-year Reserved Capacity and Flex plans.</p>
       {pairedWith && <p class="shop-addon__pair">Pairs with {pairedWith} so a local copy is not the only copy.</p>}
-      {highlights.length > 0 && (
-        <ul class="shop-addon__highlights">
-          {highlights.map((line) => <li>{line}</li>)}
-        </ul>
-      )}
-      <p class="shop-addon__price">Quote on request</p>
-      <p class="shop-addon__actions">
-        <a class="btn btn-primary" href={quoteHref}>Include in quote</a>
+      <ul class="shop-addon__highlights">
+        {highlights.map((line) => <li>{line}</li>)}
+      </ul>
+      <WasabiCapacityPicker>
         <a class="btn btn-secondary" href={sitePath(product.href)}>View add-on details</a>
-      </p>
+      </WasabiCapacityPicker>
     </div>
   </article>
 )}
