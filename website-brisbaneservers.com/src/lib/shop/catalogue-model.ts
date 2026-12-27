@@ -6,6 +6,24 @@ import { bundles } from '../../data/shop/bundles';
 import { products } from '../../data/shop/products';
 import { algorithmListingCards, categoryListingItem, remainingCatalogueCards } from './category-listings';
 import { isShopBuyPreview } from './flags';
+import imageManifest from '../../data/shop/images-manifest-full.json';
+
+interface ManifestProduct {
+  productId: string;
+  title: string;
+  primaryImage: string;
+  images: string[];
+}
+
+interface ManifestImage {
+  productId: string;
+  filename: string;
+  rightsCleared: boolean;
+  primary: boolean;
+}
+
+const manifestProducts = imageManifest.products as ManifestProduct[];
+const manifestImages = imageManifest.images as ManifestImage[];
 
 export interface CatalogueSpec {
   label: string;
@@ -173,7 +191,24 @@ function imageFileExists(src: string): boolean {
 }
 
 export function verifiedImages(slug: string): Array<{ src: string; alt: string }> {
-  const images = products.find((row) => row.slug === slug)?.images ?? [];
+  const product = manifestProducts.find((row) => row.productId === slug);
+  const title = products.find((row) => row.slug === slug)?.name ?? product?.title ?? slug;
+  const rows = manifestImages.filter((image) => image.productId === slug);
+  const ordered = [
+    ...rows.filter((image) => image.primary || image.filename === product?.primaryImage),
+    ...rows.filter((image) => !image.primary && image.filename !== product?.primaryImage),
+  ];
+  const seen = new Set<string>();
+  const images = ordered.flatMap((image, index) => {
+    if (seen.has(image.filename)) return [];
+    seen.add(image.filename);
+    return [{
+      src: `/images/shop/${image.filename}`,
+      alt: `${title} — view ${index + 1}`,
+      rightsConfirmed: image.rightsCleared,
+      previewImage: !image.rightsCleared,
+    }];
+  });
   const allowed = images.filter((image) => imageAllowed(image) && imageFileExists(image.src));
   if (slug === 'wasabi-cloud-vault-1tb') {
     allowed.sort((a, b) => Number(b.src.includes('stacked')) - Number(a.src.includes('stacked')));
