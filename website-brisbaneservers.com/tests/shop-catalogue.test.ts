@@ -65,9 +65,9 @@ describe('product catalogue', () => {
     const switche = listCatalogueProducts().find((product) => product.subcategory === 'switches');
     const nas = listCatalogueProducts().find((product) => product.slug === 'qnap-ts-264-4tb-bundle');
     expect(similarProducts(switche!.slug).length).toBeGreaterThan(1);
-    expect(pairedProducts(nas!.slug).some((item) => /wasabi/i.test(item.title))).toBe(true);
+    expect(pairedProducts(nas!.slug).some((item) => /cloud vault/i.test(item.title))).toBe(true);
     expect(bundleSuggestions('business-nas-backup-pack').complementary.some((item) => /ironwolf/i.test(item.title))).toBe(true);
-    expect(bundleSuggestions('office-network-essential').addOns.some((item) => /wasabi/i.test(item.title))).toBe(true);
+    expect(bundleSuggestions('office-network-essential').addOns.some((item) => /cloud vault/i.test(item.title))).toBe(true);
     const raw = JSON.stringify(index);
     expect(raw).not.toMatch(/"score"|"rank"|dealerEx|costExGst|marginHeadroom|featuredOrder/i);
     expect(raw).not.toMatch(/\$\d/);

@@ -13,6 +13,7 @@ import ShopShell from '../../components/shop/ShopShell.astro';
 import ShopSuggestionGrid from '../../components/shop/ShopSuggestionGrid.astro';
 import ShopProductVisual from '../../components/shop/ShopProductVisual.astro';
 import ShopAddonShowcase from '../../components/shop/ShopAddonShowcase.astro';
+import WasabiLanding from '../../components/shop/WasabiLanding.astro';
 import { getPublicItemBySlug, listPublicItems } from '../../data/shop/catalogue';
 import { isShopBuyPreview } from '../../lib/shop/flags';
 import { previewItem } from '../../lib/shop/preview-catalogue';
@@ -46,8 +47,12 @@ const quoteHref = item
     ? wasabiQuotePath()
     : `/shop/quote?add=${encodeURIComponent(item.id)}`
   : '/shop/quote';
-const pageTitle = item?.slug === WASABI_PRODUCT_SLUG ? 'Cloud Backup (Wasabi)' : item?.name ?? listing!.title;
-const pageSummary = item?.summary ?? listing!.summary;
+const isWasabi = item?.slug === WASABI_PRODUCT_SLUG;
+const pageTitle = isWasabi ? 'Brisbane Servers Cloud Vault' : item?.name ?? listing!.title;
+const pageSummary = isWasabi
+  ? 'Managed Wasabi Cloud Backup Australia. Brisbane Servers Cloud Vault with automated Sydney provisioning, AUD GST invoicing, and set-and-forget storage.'
+  : item?.summary ?? listing!.summary;
+const documentTitle = isWasabi ? 'Managed Wasabi Cloud Backup Australia | Brisbane Servers Cloud Vault' : undefined;
 const similar = product ? similarProducts(product.slug) : [];
 const paired = product ? pairedProducts(product.slug) : [];
 const bundleExtras = item?.kind === 'bundle' ? bundleSuggestions(item.id) : { addOns: [], complementary: [] };
@@ -67,35 +72,47 @@ const crumbs = [
 
 <ShopShell
   title={pageTitle}
-  description={`${pageTitle}. ${pageSummary}`}
+  description={isWasabi ? pageSummary : `${pageTitle}. ${pageSummary}`}
+  exactTitle={documentTitle}
   currentPath={currentPath}
   pageId="shop-item"
   noindex={true}
 >
-  <Hero
-    eyebrow={item?.placeholder ? 'EXAMPLE - not for sale' : 'Shop'}
-    title={pageTitle}
-    subtitle={pageSummary}
-    ctaText={item?.kind === 'bundle' ? undefined : showBuy ? 'Buy now' : 'Request a quote'}
-    ctaHref={item?.kind === 'bundle' ? undefined : showBuy ? `/shop/basket?add=${encodeURIComponent(item!.id)}` : quoteHref}
-    secondaryCtaText={item?.kind === 'bundle' ? undefined : showBuy ? 'Request a quote' : undefined}
-    secondaryCtaHref={item?.kind === 'bundle' ? undefined : showBuy ? quoteHref : undefined}
-    scrollTargetId="#shop-item-details"
-    scrollLabel="Item details"
-  />
+  {!isWasabi && (
+    <Hero
+      eyebrow={item?.placeholder ? 'EXAMPLE - not for sale' : 'Shop'}
+      title={pageTitle}
+      subtitle={pageSummary}
+      ctaText={item?.kind === 'bundle' ? undefined : showBuy ? 'Buy now' : 'Request a quote'}
+      ctaHref={item?.kind === 'bundle' ? undefined : showBuy ? `/shop/basket?add=${encodeURIComponent(item!.id)}` : quoteHref}
+      secondaryCtaText={item?.kind === 'bundle' ? undefined : showBuy ? 'Request a quote' : undefined}
+      secondaryCtaHref={item?.kind === 'bundle' ? undefined : showBuy ? quoteHref : undefined}
+      scrollTargetId="#shop-item-details"
+      scrollLabel="Item details"
+    />
+  )}
   <Breadcrumbs items={crumbs} />
-  {item?.slug === WASABI_PRODUCT_SLUG && (
+  {isWasabi && item && (
     <MarketingPageBands>
       <ShopSection
         id="wasabi-cloud-backup"
         eyebrow="Cloud backup"
-        title="Wasabi Cloud Backup Vault"
-        byline="Sydney storage, quoted by Brisbane Servers."
+        title="Brisbane Servers Cloud Vault"
+        byline="Powered by Wasabi · Sydney (ap-southeast-2)"
       >
-        <ShopAddonShowcase slug={item.slug} showDetails={false} />
+        <ShopAddonShowcase slug={item.slug} showDetails={false} headingLevel="h1" />
+      </ShopSection>
+      <ShopSection
+        id="shop-item-details"
+        eyebrow="Cloud Vault"
+        title="Low-touch Sydney storage"
+        byline="Automated handover, AUD invoicing, and set-and-forget capacity."
+      >
+        <WasabiLanding />
       </ShopSection>
     </MarketingPageBands>
   )}
+  {!isWasabi && (
   <MarketingPageBands>
     <ShopSection
       id="shop-item-details"
@@ -194,4 +211,5 @@ const crumbs = [
       </ShopSection>
     )}
   </MarketingPageBands>
+  )}
 </ShopShell>

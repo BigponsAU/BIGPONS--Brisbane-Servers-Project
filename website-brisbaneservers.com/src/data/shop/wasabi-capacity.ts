@@ -10,7 +10,7 @@ export function wasabiInternalSlug(slug: string): string {
 export function shopProductPath(slug: string): string {
   return slug === WASABI_PRODUCT_SLUG || slug === WASABI_PUBLIC_SLUG ? WASABI_PUBLIC_PATH : `/shop/${slug}`;
 }
-export const WASABI_VAULT_TITLE = 'Wasabi offsite cloud backup vault';
+export const WASABI_VAULT_TITLE = 'Brisbane Servers Cloud Vault';
 
 export type WasabiCapacityGroup = 'standard' | 'volume';
 

@@ -68,11 +68,11 @@ export function pairedProducts(slug: string, limit = 4): CatalogueSuggestion[] {
   } else if (product.concepts.includes('nas-appliance') || product.subcategory === 'nas') {
     take((candidate) => candidate.concepts.includes('nas-drive'));
     take((candidate) => candidate.subcategory === 'power-protection');
-    take((candidate) => /wasabi/i.test(candidate.title));
+    take((candidate) => candidate.brand === 'Wasabi' || /cloud vault/i.test(candidate.title));
   } else if (product.concepts.includes('nas-drive')) {
     take((candidate) => candidate.subcategory === 'nas' || candidate.concepts.includes('nas-appliance'));
     take((candidate) => candidate.subcategory === 'power-protection');
-    take((candidate) => /wasabi/i.test(candidate.title));
+    take((candidate) => candidate.brand === 'Wasabi' || /cloud vault/i.test(candidate.title));
   } else if (product.concepts.includes('notebook')) {
     take((candidate) => candidate.concepts.includes('backup'));
     take((candidate) => candidate.categorySlug === 'software-and-licensing');
@@ -99,8 +99,8 @@ export function bundleSuggestions(bundleId: string): {
   const products = listCatalogueProducts();
   const alreadyIncluded = (product: CatalogueProduct) =>
     text.includes(product.title.toLowerCase()) || (product.partNumber.length > 2 && text.includes(product.partNumber.toLowerCase()));
-  const wasabi = products.find((product) => /wasabi/i.test(product.title));
-  if (wasabi && !/wasabi/.test(text)) {
+  const wasabi = products.find((product) => product.brand === 'Wasabi' || /cloud vault/i.test(product.title));
+  if (wasabi && !/wasabi|cloud vault/.test(text)) {
     addOns.push(asSuggestion(wasabi));
   }
   const take = (predicate: (product: CatalogueProduct) => boolean) => {

@@ -15,7 +15,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 describe('Wasabi capacity tiers', () => {
   it('offers standard vaults and volume tiers with a 1 TB default', () => {
-    expect(WASABI_VAULT_TITLE).toBe('Wasabi offsite cloud backup vault');
+    expect(WASABI_VAULT_TITLE).toBe('Brisbane Servers Cloud Vault');
     expect(WASABI_DEFAULT_TIER.id).toBe('1tb');
     expect(WASABI_CAPACITY_TIERS.map((tier) => tier.label)).toEqual([
       '1 TB',
@@ -43,7 +43,7 @@ describe('Wasabi capacity tiers', () => {
     expect(catalogue).not.toMatch(/authorised Wasabi partner/i);
     expect(catalogue).not.toMatch(/no egress or API request surprises/i);
     expect(catalogue).not.toMatch(/no egress fees/i);
-    expect(catalogue).toContain('Wasabi offsite cloud backup vault');
+    expect(catalogue).toContain('Brisbane Servers Cloud Vault');
     expect(catalogue).toContain("Wasabi's reasonable-use policy");
   });
 });

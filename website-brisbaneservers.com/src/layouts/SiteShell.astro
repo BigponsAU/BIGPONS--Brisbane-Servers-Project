@@ -6,6 +6,7 @@ import type { PageDensity, PageShellVariant, PageValueProfile, PageZoomProfile }
 interface Props {
   title: string;
   description?: string;
+  exactTitle?: string;
   ogImage?: string;
   ogType?: 'website' | 'article';
   structuredData?: Record<string, unknown>[];
@@ -25,6 +26,7 @@ interface Props {
 const {
   title,
   description,
+  exactTitle,
   ogImage,
   ogType,
   structuredData,
@@ -45,6 +47,7 @@ const {
 <BaseLayout
   title={title}
   description={description}
+  exactTitle={exactTitle}
   ogImage={ogImage}
   ogType={ogType}
   structuredData={structuredData}

@@ -8,14 +8,16 @@ interface Props {
   currentPath: string;
   pageId?: string;
   noindex?: boolean;
+  exactTitle?: string;
 }
 
-const { title, description, currentPath, pageId = 'shop', noindex = false } = Astro.props;
+const { title, description, currentPath, pageId = 'shop', noindex = false, exactTitle } = Astro.props;
 ---
 
 <SiteShell
   title={title}
   description={description}
+  exactTitle={exactTitle}
   currentPath={currentPath}
   pageId={pageId}
   valueProfile="utility"

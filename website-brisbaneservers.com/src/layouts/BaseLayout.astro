@@ -28,6 +28,8 @@ import {
 interface Props {
   title: string;
   description?: string;
+  /** When set, used as the document title without the usual sentence-case suffix. */
+  exactTitle?: string;
   /** When set, emits an immediate HTTP meta refresh (e.g. legacy /portal → /account/). */
   immediateRedirectUrl?: string;
   /** Absolute image URL for Open Graph / Twitter (defaults to `/og-default.png` on site origin). */
@@ -50,6 +52,7 @@ interface Props {
 const {
   title,
   description = valueProposition.metaDefault,
+  exactTitle,
   ogImage,
   ogType = 'website',
   structuredData = [],
@@ -67,7 +70,7 @@ const styleProfile = styleProfileProp ?? (pageId === 'account' ? 'utility' : 'fu
 
 const siteUrl = Astro.site ?? new URL('https://brisbaneservers.com');
 const siteOrigin = siteUrl.origin;
-const pageTitle = formatPageTitle(title);
+const pageTitle = exactTitle?.trim() || formatPageTitle(title);
 const canonicalHref = buildCanonicalUrl(Astro.url.pathname, siteOrigin, import.meta.env.BASE_URL);
 const descriptor = getPageDescriptor(Astro.url.pathname);
 /** Default social preview: Brisbane riverfront in `public/og-default.png`. Alternate: `og-nature.png`. */

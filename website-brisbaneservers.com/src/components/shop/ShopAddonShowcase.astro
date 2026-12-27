@@ -1,7 +1,6 @@
 ---
 import { sitePath } from '../../lib/site-path';
 import { catalogueProductBySlug } from '../../lib/shop/catalogue-model';
-import { WASABI_PRODUCT_SLUG } from '../../data/shop/wasabi-capacity';
 import WasabiCapacityPicker from './WasabiCapacityPicker.astro';
 
 interface Props {
@@ -9,44 +8,45 @@ interface Props {
   pairedWith?: string;
   bundle?: string;
   showDetails?: boolean;
+  headingLevel?: 'h1' | 'h3';
 }
 
-const { slug, pairedWith, bundle, showDetails = true } = Astro.props;
+const { slug, pairedWith, bundle, showDetails = true, headingLevel = 'h3' } = Astro.props;
 const product = catalogueProductBySlug(slug);
 const stacked = sitePath('/images/shop/wasabi-brand-stacked.webp');
 const detailsHref = sitePath(product?.href ?? '/shop/wasabi-cloud-backup');
 const dashId = `wasabi-dash-${slug}-${showDetails ? 'addon' : 'hero'}`;
+const Heading = headingLevel;
 const topics = [
   {
-    id: 'sydney',
-    label: 'Sydney & immutable',
+    id: 'ransomware',
+    label: 'Ransomware lock',
     facts: [
+      'Automated Sydney vault provisioning and Object Lock setup, ready at handover.',
       "Files stored in Wasabi's Sydney region (ap-southeast-2).",
-      'Immutable backup buckets to protect against ransomware encryption.',
     ],
   },
   {
     id: 'billing',
-    label: 'Predictable billing',
+    label: 'AUD billing',
     facts: [
-      "Predictable flat-rate capacity — egress included within Wasabi's reasonable-use policy.",
-      'Standard managed vaults are a 12-month term.',
+      'Simple AUD tax invoicing with GST. No USD card FX surprises.',
+      "Egress included within Wasabi's reasonable-use policy.",
     ],
   },
   {
-    id: 'support',
-    label: 'Setup & AU support',
+    id: 'setup',
+    label: 'Zero-setup bundle',
     facts: [
-      'Zero setup fee when paired with an installed bundle.',
-      'Backed by Brisbane Servers — local Brisbane engineering and support.',
+      'Zero setup fee when paired with an installed pack.',
+      'Self-serve, set-and-forget storage. Email-first billing and account admin.',
     ],
   },
   {
     id: 'volume',
-    label: 'Large-volume RCS / Flex',
+    label: '25 TB+ volume',
     facts: [
-      '25 TB+ Reserved Capacity Storage is quoted on a 1, 3, or 5-year term.',
-      '50 TB+ and 100 TB+ high-volume Flex plans are available by tailored quote.',
+      '25 TB+, 50 TB+, and 100 TB+ are routed to tailored Wasabi Reserved Capacity and Flex volume quotes.',
     ],
   },
 ];
@@ -58,41 +58,37 @@ const topics = [
       <span class="wasabi-dash__logo-plate">
         <img class="wasabi-dash__logo" src={stacked} alt="Wasabi" width="828" height="476" />
       </span>
-      <p class="wasabi-dash__status">Sydney · ap-southeast-2</p>
+      <p class="wasabi-dash__status">Powered by Wasabi · Sydney</p>
     </div>
-    <div class="wasabi-dash__body">
-      <div class="wasabi-dash__head">
-        <h3 class="wasabi-dash__title">Wasabi Cloud Backup Vault</h3>
-        <p class="wasabi-dash__tagline">Lock out ransomware in Sydney. Zero setup fee when paired with an installed bundle.</p>
-        <p class="wasabi-dash__levers">
-          <span>Zero setup with any installed pack</span>
-          <span>Provisioned and monitored by Brisbane Servers</span>
-        </p>
-        {pairedWith && <p class="wasabi-dash__pair">Pairs with {pairedWith}.</p>}
-      </div>
-      <div class="wasabi-dash__links" role="group" aria-label="Wasabi vault details">
-        {topics.map((topic) => (
-          <button
-            type="button"
-            class="wasabi-dash__link"
-            data-wasabi-info={topic.id}
-            aria-expanded="false"
-            aria-controls={`${dashId}-${topic.id}`}
-          >
-            {topic.label}
-            <span aria-hidden="true">↗</span>
-          </button>
-        ))}
-      </div>
-      <div class="wasabi-dash__drawer" data-wasabi-drawer hidden>
-        <div class="wasabi-dash__drawer-clip">
+    <div class="wasabi-dash__main">
+      <div class="wasabi-dash__stage">
+        <div class="wasabi-dash__body">
+          <div class="wasabi-dash__head">
+            <Heading class="wasabi-dash__title">Brisbane Servers Cloud Vault</Heading>
+            <p class="wasabi-dash__badge">Powered by Wasabi · Sydney (ap-southeast-2)</p>
+            <p class="wasabi-dash__tagline">Zero setup fee when paired with an installed pack.</p>
+          </div>
+          <div class="wasabi-dash__links" role="group" aria-label="Cloud Vault details">
+            {topics.map((topic) => (
+              <button
+                type="button"
+                class="wasabi-dash__link"
+                data-wasabi-info={topic.id}
+                aria-expanded="false"
+                aria-controls={`${dashId}-${topic.id}`}
+              >
+                {topic.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div class="wasabi-dash__drawer" data-wasabi-drawer hidden>
           {topics.map((topic) => (
             <div class="wasabi-dash__panel" id={`${dashId}-${topic.id}`} data-wasabi-panel={topic.id} hidden>
               <div class="wasabi-dash__panel-bar">
                 <p class="wasabi-dash__panel-title">{topic.label}</p>
                 <button type="button" class="wasabi-dash__dismiss" data-wasabi-dismiss>
-                  Back to options
-                  <span aria-hidden="true">×</span>
+                  ← Back to sizes
                 </button>
               </div>
               <ul>

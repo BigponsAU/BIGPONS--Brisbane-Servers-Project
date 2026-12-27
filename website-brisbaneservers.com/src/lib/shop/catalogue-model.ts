@@ -274,7 +274,7 @@ function finish(partial: Omit<CatalogueProduct, 'facets' | 'concepts' | 'searchT
     product.subcategory,
     product.specs.map((spec) => `${spec.label} ${spec.value}`).join(' '),
     product.concepts.join(' '),
-    product.slug === 'wasabi-cloud-vault-1tb' ? 'Cloud Backup (Wasabi) Wasabi cloud backup' : '',
+    product.slug === 'wasabi-cloud-vault-1tb' ? 'Cloud Backup (Wasabi) Wasabi cloud backup Brisbane Servers Cloud Vault Managed Wasabi Cloud Backup Australia' : '',
   ].join(' ');
   return product;
 }
