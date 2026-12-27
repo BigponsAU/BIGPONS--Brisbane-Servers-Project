@@ -48,36 +48,35 @@ export function productCallouts(input: ProductVisualInput): string[] {
 
 function svgFor(kind: ProductVisualKind): string {
   const stroke = '#1e3a5f';
-  const accent = '#7c3aed';
-  const fill = '#eef2ff';
+  const accent = '#5b21b6';
   if (kind === 'switch') {
-    return `<svg viewBox="0 0 160 96" aria-hidden="true"><rect x="12" y="28" width="136" height="40" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="2"/><rect x="24" y="40" width="10" height="16" rx="2" fill="${accent}"/><rect x="40" y="40" width="10" height="16" rx="2" fill="${accent}"/><rect x="56" y="40" width="10" height="16" rx="2" fill="${accent}"/><rect x="72" y="40" width="10" height="16" rx="2" fill="${accent}"/><rect x="88" y="40" width="10" height="16" rx="2" fill="${stroke}"/><rect x="104" y="40" width="10" height="16" rx="2" fill="${stroke}"/><circle cx="132" cy="48" r="4" fill="#db2777"/></svg>`;
+    return `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="16" width="36" height="16" rx="4" fill="none" stroke="${stroke}" stroke-width="2"/><rect x="11" y="21" width="4" height="6" rx="1" fill="${accent}"/><rect x="18" y="21" width="4" height="6" rx="1" fill="${accent}"/><rect x="25" y="21" width="4" height="6" rx="1" fill="${stroke}"/><circle cx="36" cy="24" r="2" fill="#db2777"/></svg>`;
   }
   if (kind === 'access-point') {
-    return `<svg viewBox="0 0 160 96" aria-hidden="true"><circle cx="80" cy="50" r="22" fill="${fill}" stroke="${stroke}" stroke-width="2"/><circle cx="80" cy="50" r="8" fill="${accent}"/><path d="M52 34c16-16 40-16 56 0" fill="none" stroke="${accent}" stroke-width="2"/><path d="M44 26c20-20 52-20 72 0" fill="none" stroke="${stroke}" stroke-width="2"/></svg>`;
+    return `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="8" fill="none" stroke="${stroke}" stroke-width="2"/><circle cx="24" cy="26" r="2.5" fill="${accent}"/><path d="M14 18c6-6 14-6 20 0" fill="none" stroke="${accent}" stroke-width="2"/><path d="M10 13c8-8 20-8 28 0" fill="none" stroke="${stroke}" stroke-width="2"/></svg>`;
   }
   if (kind === 'gateway') {
-    return `<svg viewBox="0 0 160 96" aria-hidden="true"><rect x="28" y="30" width="104" height="36" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="2"/><rect x="40" y="42" width="18" height="12" rx="2" fill="${accent}"/><rect x="64" y="42" width="18" height="12" rx="2" fill="${accent}"/><circle cx="112" cy="48" r="5" fill="#db2777"/></svg>`;
+    return `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="16" width="32" height="16" rx="4" fill="none" stroke="${stroke}" stroke-width="2"/><rect x="13" y="21" width="7" height="6" rx="1" fill="${accent}"/><rect x="23" y="21" width="7" height="6" rx="1" fill="${accent}"/><circle cx="35" cy="24" r="2" fill="#db2777"/></svg>`;
   }
   if (kind === 'ups') {
-    return `<svg viewBox="0 0 160 96" aria-hidden="true"><rect x="52" y="18" width="56" height="62" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="2"/><rect x="64" y="30" width="32" height="18" rx="3" fill="${accent}"/><path d="M78 54l-6 12h10l-4 10 14-16h-10l4-6z" fill="#db2777"/></svg>`;
+    return `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="16" y="8" width="16" height="32" rx="3" fill="none" stroke="${stroke}" stroke-width="2"/><path d="M25 16l-5 9h6l-3 8 9-12h-6l3-5z" fill="${accent}"/></svg>`;
   }
   if (kind === 'nas') {
-    return `<svg viewBox="0 0 160 96" aria-hidden="true"><rect x="46" y="16" width="68" height="66" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="2"/><rect x="56" y="28" width="48" height="10" rx="2" fill="${accent}"/><rect x="56" y="44" width="48" height="10" rx="2" fill="${accent}"/><rect x="56" y="60" width="48" height="10" rx="2" fill="${stroke}"/></svg>`;
+    return `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="8" width="20" height="32" rx="3" fill="none" stroke="${stroke}" stroke-width="2"/><rect x="18" y="14" width="12" height="4" rx="1" fill="${accent}"/><rect x="18" y="22" width="12" height="4" rx="1" fill="${accent}"/><rect x="18" y="30" width="12" height="4" rx="1" fill="${stroke}"/></svg>`;
   }
   if (kind === 'drive') {
-    return `<svg viewBox="0 0 160 96" aria-hidden="true"><rect x="40" y="24" width="80" height="50" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="2"/><circle cx="80" cy="49" r="14" fill="none" stroke="${accent}" stroke-width="3"/><circle cx="80" cy="49" r="4" fill="${stroke}"/></svg>`;
+    return `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="14" width="28" height="20" rx="3" fill="none" stroke="${stroke}" stroke-width="2"/><circle cx="24" cy="24" r="6" fill="none" stroke="${accent}" stroke-width="2"/><circle cx="24" cy="24" r="1.8" fill="${stroke}"/></svg>`;
   }
   if (kind === 'notebook') {
-    return `<svg viewBox="0 0 160 96" aria-hidden="true"><rect x="36" y="18" width="88" height="52" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="2"/><rect x="44" y="26" width="72" height="36" rx="3" fill="#fff"/><rect x="28" y="70" width="104" height="8" rx="3" fill="${accent}"/></svg>`;
+    return `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="10" width="28" height="18" rx="2" fill="none" stroke="${stroke}" stroke-width="2"/><rect x="7" y="30" width="34" height="4" rx="1.5" fill="${accent}"/></svg>`;
   }
   if (kind === 'cloud') {
-    return `<svg viewBox="0 0 160 96" aria-hidden="true"><path d="M50 62h58a18 18 0 0 0 2-36 24 24 0 0 0-46-6 16 16 0 0 0-14 42z" fill="${fill}" stroke="${stroke}" stroke-width="2"/><path d="M80 40v22M70 52l10 10 10-10" fill="none" stroke="${accent}" stroke-width="2.5"/></svg>`;
+    return `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 32h16a6 6 0 0 0 1-12 8 8 0 0 0-15-2 5.5 5.5 0 0 0-2 14z" fill="none" stroke="${stroke}" stroke-width="2"/><path d="M24 22v8M20 27l4 4 4-4" fill="none" stroke="${accent}" stroke-width="2"/></svg>`;
   }
   if (kind === 'bundle') {
-    return `<svg viewBox="0 0 160 96" aria-hidden="true"><rect x="28" y="34" width="46" height="28" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="2"/><rect x="86" y="22" width="46" height="28" rx="6" fill="${fill}" stroke="${accent}" stroke-width="2"/><rect x="58" y="50" width="46" height="28" rx="6" fill="#fff" stroke="${stroke}" stroke-width="2"/></svg>`;
+    return `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="18" width="14" height="10" rx="2" fill="none" stroke="${stroke}" stroke-width="2"/><rect x="26" y="12" width="14" height="10" rx="2" fill="none" stroke="${accent}" stroke-width="2"/><rect x="17" y="26" width="14" height="10" rx="2" fill="none" stroke="${stroke}" stroke-width="2"/></svg>`;
   }
-  return `<svg viewBox="0 0 160 96" aria-hidden="true"><rect x="48" y="18" width="64" height="60" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="2"/><rect x="60" y="32" width="40" height="6" rx="2" fill="${accent}"/><rect x="60" y="46" width="32" height="6" rx="2" fill="${stroke}"/><rect x="60" y="60" width="24" height="6" rx="2" fill="#db2777"/></svg>`;
+  return `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="8" width="20" height="32" rx="3" fill="none" stroke="${stroke}" stroke-width="2"/><path d="M19 18h10M19 24h8M19 30h6" stroke="${accent}" stroke-width="2"/></svg>`;
 }
 
 export function productVisualMarkup(input: ProductVisualInput): string {
@@ -85,10 +84,11 @@ export function productVisualMarkup(input: ProductVisualInput): string {
   const callouts = productCallouts(input)
     .map((callout) => `<span class="shop-visual__pill">${escapeHtml(callout)}</span>`)
     .join('');
-  const media = input.imageSrc
-    ? `<img src="${escapeHtml(input.imageSrc)}" alt="${escapeHtml(input.imageAlt || input.title)}" />`
+  const photo = Boolean(input.imageSrc);
+  const media = photo
+    ? `<img src="${escapeHtml(input.imageSrc || '')}" alt="${escapeHtml(input.imageAlt || input.title)}" />`
     : svgFor(kind);
-  return `<div class="shop-visual shop-visual--${kind}"><div class="shop-visual__media">${media}</div><div class="shop-visual__meta"><span class="shop-visual__brand">${escapeHtml(input.brand)}</span><span class="shop-visual__pills">${callouts}</span></div></div>`;
+  return `<div class="shop-visual ${photo ? 'shop-visual--photo' : 'shop-visual--icon'} shop-visual--${kind}"><div class="shop-visual__media">${media}</div><div class="shop-visual__meta"><span class="shop-visual__brand">${escapeHtml(input.brand)}</span><span class="shop-visual__pills">${callouts}</span></div></div>`;
 }
 
 function escapeHtml(value: string): string {

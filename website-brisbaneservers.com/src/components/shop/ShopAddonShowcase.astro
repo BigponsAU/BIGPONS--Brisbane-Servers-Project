@@ -2,7 +2,6 @@
 import { sitePath } from '../../lib/site-path';
 import { catalogueProductBySlug } from '../../lib/shop/catalogue-model';
 import { products } from '../../data/shop/products';
-import ShopProductVisual from './ShopProductVisual.astro';
 
 interface Props {
   slug: string;
@@ -14,23 +13,16 @@ const product = catalogueProductBySlug(slug);
 const source = products.find((row) => row.slug === slug);
 const highlights = source?.specSummary?.slice(0, 4) ?? [];
 const quoteHref = sitePath(`/shop/quote?add=${encodeURIComponent(source?.id ?? slug)}`);
+const stacked = sitePath('/images/shop/wasabi-brand-stacked.png');
 ---
 
 {product && (
   <article class="shop-addon">
-    <div class="shop-addon__badge">
-      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-2.8 7.4-7 9-4.2-1.6-7-4.6-7-9V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 12.2l2.2 2.2 4.8-4.8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-      Offsite backup add-on
+    <div class="shop-addon__brand">
+      <img class="shop-addon__logo shop-addon__logo--stacked" src={stacked} alt="Wasabi" />
+      <p class="shop-addon__badge">Authorised Wasabi Partner</p>
+      <p class="shop-addon__badge shop-addon__badge--soft">Offsite cloud backup add-on</p>
     </div>
-    <ShopProductVisual
-      title={product.title}
-      brand={product.brand}
-      categorySlug={product.categorySlug}
-      subcategory={product.subcategory}
-      specs={product.specs}
-      imageSrc={product.imageSrc}
-      imageAlt={product.imageAlt}
-    />
     <div class="shop-addon__copy">
       <h3 class="shop-addon__title">{product.title}</h3>
       <p>{product.summary}</p>

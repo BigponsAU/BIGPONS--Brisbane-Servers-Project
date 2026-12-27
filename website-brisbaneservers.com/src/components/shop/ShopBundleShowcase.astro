@@ -1,0 +1,54 @@
+---
+import { sitePath } from '../../lib/site-path';
+import { bundleShowcaseItems } from '../../lib/shop/catalogue-model';
+import ShopProductVisual from './ShopProductVisual.astro';
+import ShopRail from './ShopRail.astro';
+
+interface Props {
+  bundleId: string;
+  compact?: boolean;
+}
+
+const { bundleId, compact = false } = Astro.props;
+const items = bundleShowcaseItems(bundleId);
+---
+
+{items.length > 0 && (
+  <div class:list={['shop-bundle-showcase', compact && 'shop-bundle-showcase--compact']}>
+    {compact ? (
+      <div class="shop-bundle-showcase__strip">
+        {items.map((item) => (
+          <a class="shop-bundle-showcase__thumb" href={sitePath(item.href)}>
+            <ShopProductVisual
+              title={item.title}
+              brand={item.brand}
+              categorySlug={item.categorySlug}
+              subcategory={item.subcategory}
+              specs={[]}
+              imageSrc={item.imageSrc}
+              imageAlt={item.imageAlt}
+            />
+          </a>
+        ))}
+      </div>
+    ) : (
+      <ShopRail label="Included hardware">
+        {items.map((item) => (
+          <a class="shop-rail__card" href={sitePath(item.href)}>
+            <ShopProductVisual
+              title={item.title}
+              brand={item.brand}
+              categorySlug={item.categorySlug}
+              subcategory={item.subcategory}
+              specs={[]}
+              imageSrc={item.imageSrc}
+              imageAlt={item.imageAlt}
+            />
+            <strong>{item.title}</strong>
+            <span>Quantity {item.qty}</span>
+          </a>
+        ))}
+      </ShopRail>
+    )}
+  </div>
+)}

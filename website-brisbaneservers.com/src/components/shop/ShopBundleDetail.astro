@@ -10,7 +10,7 @@ import { proposedBundlePrice } from '../../lib/shop/preview-prices';
 import ShopExampleNote from './ShopExampleNote.astro';
 import ShopPolicyLinks from './ShopPolicyLinks.astro';
 import ShopPurchaseActions from './ShopPurchaseActions.astro';
-import ShopProductVisual from './ShopProductVisual.astro';
+import ShopBundleShowcase from './ShopBundleShowcase.astro';
 
 interface Props {
   item: PublicShopItem;
@@ -26,7 +26,18 @@ const glyph = bundleGlyph(item.id);
 
 <div class="shop-bundle-detail">
   <ShopExampleNote placeholder={item.placeholder} />
-  <ShopProductVisual title={item.name} brand="BIGPONS" categorySlug="bundles" subcategory="bundle" specs={[]} />
+
+  <header class="shop-bundle-hero">
+    <div class="shop-bundle-hero__copy">
+      <p class="shop-bundle-hero__badge">
+        <FeatureGlyph name={glyph} size={18} />
+        Fixed-price bundle
+      </p>
+      <p class="shop-bundle-hero__summary">{item.summary}</p>
+    </div>
+    <ShopBundleShowcase bundleId={item.id} />
+  </header>
+
   <div class="shop-bundle-buybox">
     <div class="shop-bundle-buybox__mark" aria-hidden="true">
       <FeatureGlyph name={glyph} size={28} />
@@ -43,41 +54,46 @@ const glyph = bundleGlyph(item.id);
     </div>
   </div>
 
-  <p class="text-content">{item.summary}</p>
-
   <h2 class="section-title">Who it is for</h2>
   <p class="text-content">{item.audience}</p>
 
-  <div class="shop-bundle-detail__lists">
-    <section>
+  <div class="shop-bundle-detail__split">
+    <div class="shop-bundle-detail__main">
       <h2 class="section-title">What is included</h2>
       <ul class="shop-bundle-detail__list">
         {item.included.map((line) => <li>{line}</li>)}
         {item.addOns.filter((addOn) => !addOn.optional).map((addOn) => <li>{addOn.name}</li>)}
       </ul>
-    </section>
-    {item.notIncluded.length > 0 && (
-      <section>
-        <h2 class="section-title">What is not included</h2>
-        <ul class="shop-bundle-detail__list">
-          {item.notIncluded.map((line) => <li>{line}</li>)}
-        </ul>
-      </section>
-    )}
+
+      <h2 class="section-title">Brand and part number</h2>
+      <ul class="shop-bundle-detail__list">
+        {item.brandLines.map((line) => (
+          <li>{line.name}: {line.brand}, part {line.mpn}</li>
+        ))}
+      </ul>
+
+      <h2 class="section-title">Typical delivery</h2>
+      <p class="text-content">{item.deliveryText}</p>
+
+      <h2 class="section-title">Warranty and support</h2>
+      <p class="text-content">{item.warrantyText}</p>
+    </div>
+
+    <aside class="shop-bundle-detail__side">
+      <div class="shop-bundle-detail__preview">
+        <h2 class="section-title">Included hardware</h2>
+        <ShopBundleShowcase bundleId={item.id} compact />
+      </div>
+      {item.notIncluded.length > 0 && (
+        <section>
+          <h2 class="section-title">What is not included</h2>
+          <ul class="shop-bundle-detail__list">
+            {item.notIncluded.map((line) => <li>{line}</li>)}
+          </ul>
+        </section>
+      )}
+    </aside>
   </div>
-
-  <h2 class="section-title">Brand and part number</h2>
-  <ul class="shop-bundle-detail__list">
-    {item.brandLines.map((line) => (
-      <li>{line.name}: {line.brand}, part {line.mpn}</li>
-    ))}
-  </ul>
-
-  <h2 class="section-title">Typical delivery</h2>
-  <p class="text-content">{item.deliveryText}</p>
-
-  <h2 class="section-title">Warranty and support</h2>
-  <p class="text-content">{item.warrantyText}</p>
 
   {item.addOns.some((addOn) => addOn.optional) && (
     <>

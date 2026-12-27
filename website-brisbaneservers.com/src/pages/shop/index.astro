@@ -9,6 +9,8 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Card from '../../components/Card.astro';
 import CardGrid from '../../components/CardGrid.astro';
 import ShopBundleCard from '../../components/shop/ShopBundleCard.astro';
+import ShopProductCard from '../../components/shop/ShopProductCard.astro';
+import ShopRail from '../../components/shop/ShopRail.astro';
 import ShopOrderingWall from '../../components/shop/ShopOrderingWall.astro';
 import ShopSection from '../../components/shop/ShopSection.astro';
 import ShopShell from '../../components/shop/ShopShell.astro';
@@ -16,10 +18,12 @@ import { sitePath } from '../../lib/site-path';
 import { categories } from '../../data/shop/categories';
 import { listPublicItems } from '../../data/shop/catalogue';
 import { isShopBuyPreview } from '../../lib/shop/flags';
+import { listCatalogueProducts } from '../../lib/shop/catalogue-model';
 
 const currentPath = '/shop';
 const preview = isShopBuyPreview();
 const bundles = listPublicItems().filter((item) => item.kind === 'bundle');
+const flagship = listCatalogueProducts().filter((product) => product.imageSrc).slice(0, 8);
 ---
 
 <ShopShell
@@ -85,17 +89,33 @@ const bundles = listPublicItems().filter((item) => item.kind === 'bundle');
       title="Fixed-price bundles"
       byline="Proposed prices for review. They are not approved and nothing is for sale."
     >
-      <div class="shop-bundle-grid">
-        {bundles.map((bundle) => (
-          <div class="shop-card-hover">
-            <ShopBundleCard item={bundle} />
-          </div>
-        ))}
+      <div class="shop-rail-featured">
+        <ShopRail label="Featured bundles">
+          {bundles.map((bundle) => (
+            <div class="shop-rail__card shop-card-hover">
+              <ShopBundleCard item={bundle} />
+            </div>
+          ))}
+        </ShopRail>
       </div>
       <p>
         <a class="btn btn-secondary" href={sitePath('/shop/bundles')}>All bundles</a>
       </p>
     </ShopSection>}
+
+    {flagship.length > 0 && (
+      <ShopSection
+        eyebrow="Catalogue"
+        title="Flagship hardware"
+        byline="Quoted items with studio photos. Single items are quote on request."
+      >
+        <ShopRail label="Flagship hardware">
+          {flagship.map((product) => (
+            <ShopProductCard product={product} />
+          ))}
+        </ShopRail>
+      </ShopSection>
+    )}
 
     <ShopSection
       eyebrow="Ordering"

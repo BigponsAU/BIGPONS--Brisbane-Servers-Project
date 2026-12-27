@@ -1,7 +1,7 @@
 ---
 import { sitePath } from '../../lib/site-path';
 import type { CatalogueProduct } from '../../lib/shop/catalogue-model';
-import { subcategoryLabel } from '../../lib/shop/catalogue-model';
+import { subcategoryLabel, verifiedImages } from '../../lib/shop/catalogue-model';
 import ShopPurchaseActions from './ShopPurchaseActions.astro';
 import ShopProductVisual from './ShopProductVisual.astro';
 import ShopTrustPolicies from './ShopTrustPolicies.astro';
@@ -12,6 +12,7 @@ interface Props {
 }
 
 const { product, quoteHref } = Astro.props;
+const gallery = verifiedImages(product.slug).slice(1, 4);
 ---
 
 <div class="shop-product-detail">
@@ -24,6 +25,13 @@ const { product, quoteHref } = Astro.props;
     imageSrc={product.imageSrc}
     imageAlt={product.imageAlt}
   />
+  {gallery.length > 0 && (
+    <div class="shop-product-gallery">
+      {gallery.map((image) => (
+        <img src={sitePath(image.src)} alt={image.alt} />
+      ))}
+    </div>
+  )}
   <dl class="shop-product-detail__facts">
     <div>
       <dt>Brand</dt>

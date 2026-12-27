@@ -6,6 +6,9 @@ export interface ProductImage {
   src: string;
   alt: string;
   rightsConfirmed: boolean;
+  /** Owner-approved for the unpublished preview while vendor clearance is pending. */
+  previewImage?: boolean;
+  vendorClearancePending?: boolean;
 }
 
 /** Supplier fields are catalogue metadata. Do not render them on pages. */

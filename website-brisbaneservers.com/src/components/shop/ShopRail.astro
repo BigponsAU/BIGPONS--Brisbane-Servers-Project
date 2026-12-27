@@ -1,0 +1,46 @@
+---
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<div class="shop-rail" data-shop-rail>
+  <button class="shop-rail__nav shop-rail__nav--prev" type="button" data-shop-rail-prev aria-label={`Previous ${label}`}>‹</button>
+  <div class="shop-rail__track" data-shop-rail-track tabindex="0" aria-label={label}>
+    <slot />
+  </div>
+  <button class="shop-rail__nav shop-rail__nav--next" type="button" data-shop-rail-next aria-label={`Next ${label}`}>›</button>
+</div>
+
+<script>
+  function bindRail(rail: HTMLElement) {
+    const track = rail.querySelector<HTMLElement>('[data-shop-rail-track]');
+    if (!track || rail.dataset.bound === '1') return;
+    rail.dataset.bound = '1';
+    const step = () => Math.max(240, Math.round(track.clientWidth * 0.8));
+    rail.querySelector('[data-shop-rail-prev]')?.addEventListener('click', () => {
+      track.scrollBy({ left: -step(), behavior: 'smooth' });
+    });
+    rail.querySelector('[data-shop-rail-next]')?.addEventListener('click', () => {
+      track.scrollBy({ left: step(), behavior: 'smooth' });
+    });
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const coarse = window.matchMedia('(pointer: coarse)').matches;
+    if (reduce || coarse || track.scrollWidth <= track.clientWidth + 8) return;
+    let paused = false;
+    rail.addEventListener('mouseenter', () => { paused = true; });
+    rail.addEventListener('mouseleave', () => { paused = false; });
+    rail.addEventListener('focusin', () => { paused = true; });
+    rail.addEventListener('focusout', () => { paused = false; });
+    window.setInterval(() => {
+      if (paused || document.hidden) return;
+      const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+      track.scrollTo({ left: atEnd ? 0 : track.scrollLeft + 1.2, behavior: 'auto' });
+    }, 32);
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-shop-rail]').forEach(bindRail);
+</script>

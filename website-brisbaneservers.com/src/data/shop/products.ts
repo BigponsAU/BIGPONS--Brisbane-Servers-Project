@@ -35,5 +35,9 @@ export const products: Product[] = source.products.map((row) => ({
   warrantyText: row.warrantyText,
   deliveryMode: row.deliveryMode,
   freight: row.freight,
-  images: row.images,
+  images: row.images?.map((image) => ({
+    ...image,
+    previewImage: !image.rightsConfirmed,
+    vendorClearancePending: !image.rightsConfirmed,
+  })),
 }));

@@ -3,6 +3,7 @@ import { catalogueProductBySlug } from '../../lib/shop/catalogue-model';
 import type { CatalogueSuggestion } from '../../lib/shop/catalogue-recommend';
 import ShopAddonShowcase from './ShopAddonShowcase.astro';
 import ShopProductCard from './ShopProductCard.astro';
+import ShopRail from './ShopRail.astro';
 
 interface Props {
   title: string;
@@ -19,7 +20,7 @@ const products = items
 {products.length > 0 && (
   <section class="shop-suggestions">
     <h3 class="shop-suggestions__title">{title}</h3>
-    <div class="shop-product-grid">
+    <ShopRail label={title}>
       {products.map((product) => (
         product!.slug === 'wasabi-cloud-vault-1tb' ? (
           <ShopAddonShowcase slug={product!.slug} pairedWith={pairedWith} />
@@ -27,6 +28,6 @@ const products = items
           <ShopProductCard product={product!} />
         )
       ))}
-    </div>
+    </ShopRail>
   </section>
 )}

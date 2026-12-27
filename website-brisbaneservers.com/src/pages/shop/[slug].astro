@@ -17,7 +17,7 @@ import { getPublicItemBySlug, listPublicItems } from '../../data/shop/catalogue'
 import { isShopBuyPreview } from '../../lib/shop/flags';
 import { previewItem } from '../../lib/shop/preview-catalogue';
 import { categoryListingItem, listCategoryListingItems } from '../../lib/shop/category-listings';
-import { catalogueProductBySlug } from '../../lib/shop/catalogue-model';
+import { catalogueProductBySlug, verifiedImages } from '../../lib/shop/catalogue-model';
 import { bundleSuggestions, pairedProducts, similarProducts } from '../../lib/shop/catalogue-recommend';
 
 export function getStaticPaths() {
@@ -45,6 +45,7 @@ const pageSummary = item?.summary ?? listing!.summary;
 const similar = product ? similarProducts(product.slug) : [];
 const paired = product ? pairedProducts(product.slug) : [];
 const bundleExtras = item?.kind === 'bundle' ? bundleSuggestions(item.id) : { addOns: [], complementary: [] };
+const gallery = product ? verifiedImages(product.slug).slice(1, 4) : [];
 const crumbs = [
   { label: 'Home', href: '/' },
   { label: 'Shop', href: '/shop' },
@@ -98,6 +99,13 @@ const crumbs = [
                 imageSrc={product.imageSrc}
                 imageAlt={product.imageAlt}
               />
+              {gallery.length > 0 && (
+                <div class="shop-product-gallery">
+                  {gallery.map((image) => (
+                    <img src={image.src} alt={image.alt} />
+                  ))}
+                </div>
+              )}
               <dl class="shop-product-detail__facts">
                 <div>
                   <dt>Brand</dt>

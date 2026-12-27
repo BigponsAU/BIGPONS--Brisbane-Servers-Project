@@ -2,8 +2,10 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { getPublicItemBySlug, productsInCategory } from '../../data/shop/catalogue';
 import { categories } from '../../data/shop/categories';
+import { bundles } from '../../data/shop/bundles';
 import { products } from '../../data/shop/products';
 import { algorithmListingCards, categoryListingItem, remainingCatalogueCards } from './category-listings';
+import { isShopBuyPreview } from './flags';
 
 export interface CatalogueSpec {
   label: string;
@@ -161,12 +163,56 @@ function facetsFor(product: CatalogueProduct): string[] {
   return facets;
 }
 
+function imageAllowed(image: { rightsConfirmed: boolean; previewImage?: boolean }): boolean {
+  if (image.rightsConfirmed) return true;
+  return Boolean(image.previewImage) && isShopBuyPreview();
+}
+
+function imageFileExists(src: string): boolean {
+  return existsSync(join(process.cwd(), 'public', src.replace(/^\//, '')));
+}
+
+export function verifiedImages(slug: string): Array<{ src: string; alt: string }> {
+  const images = products.find((row) => row.slug === slug)?.images ?? [];
+  const allowed = images.filter((image) => imageAllowed(image) && imageFileExists(image.src));
+  if (slug === 'wasabi-cloud-vault-1tb') {
+    allowed.sort((a, b) => Number(b.src.includes('stacked')) - Number(a.src.includes('stacked')));
+  }
+  return allowed.map((image) => ({ src: image.src, alt: image.alt }));
+}
+
 function verifiedImage(slug: string): { src: string; alt: string } {
-  const image = products.find((row) => row.slug === slug)?.images?.find((item) => item.rightsConfirmed);
-  if (!image) return { src: '', alt: '' };
-  const file = join(process.cwd(), 'public', image.src.replace(/^\//, ''));
-  if (!existsSync(file)) return { src: '', alt: '' };
-  return { src: image.src, alt: image.alt };
+  return verifiedImages(slug)[0] ?? { src: '', alt: '' };
+}
+
+export function bundleShowcaseItems(bundleId: string): Array<{
+  id: string;
+  title: string;
+  brand: string;
+  qty: number;
+  href: string;
+  imageSrc: string;
+  imageAlt: string;
+  categorySlug: string;
+  subcategory: string;
+}> {
+  const bundle = bundles.find((row) => row.id === bundleId || row.slug === bundleId);
+  if (!bundle) return [];
+  return bundle.includes.map((line) => {
+    const product = products.find((row) => row.id === line.productId);
+    const image = product ? verifiedImage(product.slug) : { src: '', alt: '' };
+    return {
+      id: line.productId,
+      title: product?.name ?? line.productId,
+      brand: product?.brand ?? 'BIGPONS',
+      qty: line.qty,
+      href: product ? `/shop/${product.slug}` : '/shop/catalogue',
+      imageSrc: image.src,
+      imageAlt: image.alt || product?.name || line.productId,
+      categorySlug: product?.category ?? 'bundles',
+      subcategory: product?.subcategory ?? '',
+    };
+  });
 }
 
 function finish(partial: Omit<CatalogueProduct, 'facets' | 'concepts' | 'searchText' | 'availability' | 'availabilityLabel' | 'imageSrc' | 'imageAlt'>): CatalogueProduct {
