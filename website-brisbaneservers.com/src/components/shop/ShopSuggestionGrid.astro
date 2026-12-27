@@ -9,9 +9,10 @@ interface Props {
   title: string;
   items: CatalogueSuggestion[];
   pairedWith?: string;
+  bundle?: string;
 }
 
-const { title, items, pairedWith } = Astro.props;
+const { title, items, pairedWith, bundle } = Astro.props;
 const products = items
   .map((item) => catalogueProductBySlug(item.href.replace(/^\/shop\//, '')))
   .filter((product) => Boolean(product));
@@ -29,6 +30,6 @@ const railProducts = products.filter((product) => product!.slug !== 'wasabi-clou
         ))}
       </ShopRail>
     )}
-    {addon && <ShopAddonShowcase slug={addon.slug} pairedWith={pairedWith} />}
+    {addon && <ShopAddonShowcase slug={addon.slug} pairedWith={pairedWith} bundle={bundle} />}
   </section>
 )}

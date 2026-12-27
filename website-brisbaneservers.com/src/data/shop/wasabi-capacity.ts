@@ -70,12 +70,18 @@ export function wasabiTierById(id: string | null | undefined): WasabiCapacityTie
   return WASABI_CAPACITY_TIERS.find((tier) => tier.id === id) ?? WASABI_DEFAULT_TIER;
 }
 
-export function wasabiQuotePath(capacityId: string = WASABI_DEFAULT_TIER.id): string {
+export function wasabiQuotePath(capacityId: string = WASABI_DEFAULT_TIER.id, bundle?: string): string {
   const tier = wasabiTierById(capacityId);
-  return `/shop/quote?add=${encodeURIComponent(WASABI_PRODUCT_ID)}&capacity=${encodeURIComponent(tier.id)}`;
+  const params = new URLSearchParams({
+    add: WASABI_PRODUCT_ID,
+    capacity: tier.id,
+  });
+  if (bundle) params.set('bundle', bundle);
+  return `/shop/quote?${params.toString()}`;
 }
 
-export function wasabiQuoteIntent(capacityId: string | null | undefined): string {
+export function wasabiQuoteIntent(capacityId: string | null | undefined, bundle?: string | null): string {
   const tier = wasabiTierById(capacityId);
-  return `${WASABI_VAULT_TITLE}, ${tier.label}. ${tier.fit}. Quote on request.`;
+  const pairing = bundle ? ` Paired with ${bundle}.` : '';
+  return `${WASABI_VAULT_TITLE}, ${tier.label}. ${tier.fit}.${pairing} Quote on request.`;
 }

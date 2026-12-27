@@ -7,7 +7,7 @@ import ShopPolicyLinks from './ShopPolicyLinks.astro';
 import ShopPriceLine from './ShopPriceLine.astro';
 import { WASABI_PRODUCT_ID } from '../../data/shop/wasabi-capacity';
 import ShopPurchaseActions from './ShopPurchaseActions.astro';
-import WasabiCapacityPicker from './WasabiCapacityPicker.astro';
+import ShopAddonShowcase from './ShopAddonShowcase.astro';
 
 interface Props {
   item: PublicShopItem;
@@ -70,7 +70,7 @@ const offer = previewItem(item.id);
 )}
 
 {item.id === WASABI_PRODUCT_ID ? (
-  <WasabiCapacityPicker />
+  <ShopAddonShowcase slug={item.slug} showDetails={false} />
 ) : (
   <ShopPurchaseActions itemId={item.id} buyable={offer?.buyable === true} quoteHref={quoteHref} />
 )}

@@ -1,43 +1,115 @@
 ---
 import { sitePath } from '../../lib/site-path';
 import { catalogueProductBySlug } from '../../lib/shop/catalogue-model';
-import { WASABI_VAULT_TITLE } from '../../data/shop/wasabi-capacity';
+import { WASABI_PRODUCT_SLUG } from '../../data/shop/wasabi-capacity';
 import WasabiCapacityPicker from './WasabiCapacityPicker.astro';
 
 interface Props {
   slug: string;
   pairedWith?: string;
+  bundle?: string;
+  showDetails?: boolean;
 }
 
-const { slug, pairedWith } = Astro.props;
+const { slug, pairedWith, bundle, showDetails = true } = Astro.props;
 const product = catalogueProductBySlug(slug);
 const stacked = sitePath('/images/shop/wasabi-brand-stacked.webp');
-const highlights = [
-  "Files stored in Wasabi's Sydney region (ap-southeast-2).",
-  "Predictable flat-rate capacity — egress included within Wasabi's reasonable-use policy.",
-  'Immutable backup buckets to protect against ransomware encryption.',
-  'Vault setup included when paired with an installed bundle.',
-  'Local Australian support from BIGPONS, ABN 93 297 393 962.',
+const detailsHref = sitePath(product?.href ?? `/shop/${WASABI_PRODUCT_SLUG}`);
+const dashId = `wasabi-dash-${slug}-${showDetails ? 'addon' : 'hero'}`;
+const topics = [
+  {
+    id: 'sydney',
+    label: 'Sydney & immutable',
+    facts: [
+      "Files stored in Wasabi's Sydney region (ap-southeast-2).",
+      'Immutable backup buckets to protect against ransomware encryption.',
+    ],
+  },
+  {
+    id: 'billing',
+    label: 'Predictable billing',
+    facts: [
+      "Predictable flat-rate capacity — egress included within Wasabi's reasonable-use policy.",
+      'Standard managed vaults are a 12-month term.',
+    ],
+  },
+  {
+    id: 'support',
+    label: 'Setup & AU support',
+    facts: [
+      'Zero setup fee when paired with an installed bundle.',
+      'Backed by Brisbane Servers — local Brisbane engineering and support.',
+    ],
+  },
+  {
+    id: 'volume',
+    label: 'Large-volume RCS / Flex',
+    facts: [
+      '25 TB+ Reserved Capacity Storage is quoted on a 1, 3, or 5-year term.',
+      '50 TB+ and 100 TB+ high-volume Flex plans are available by tailored quote.',
+    ],
+  },
 ];
 ---
 
 {product && (
-  <article class="shop-addon">
-    <div class="shop-addon__brand">
-      <img class="shop-addon__logo shop-addon__logo--stacked" src={stacked} alt="Wasabi" />
-      <p class="shop-addon__badge">Sydney Region (ap-southeast-2)</p>
-      <p class="shop-addon__badge shop-addon__badge--soft">Managed Offsite Backup</p>
+  <article class="shop-addon wasabi-dash" data-wasabi-dash>
+    <div class="wasabi-dash__brand">
+      <span class="wasabi-dash__logo-plate">
+        <img class="wasabi-dash__logo" src={stacked} alt="Wasabi" width="828" height="476" />
+      </span>
+      <p class="wasabi-dash__status">Sydney · ap-southeast-2</p>
     </div>
-    <div class="shop-addon__copy">
-      <h3 class="shop-addon__title">{WASABI_VAULT_TITLE}</h3>
-      <p>Managed offsite cloud backup that scales from a 1 TB vault to multi-year Reserved Capacity and Flex plans.</p>
-      {pairedWith && <p class="shop-addon__pair">Pairs with {pairedWith} so a local copy is not the only copy.</p>}
-      <ul class="shop-addon__highlights">
-        {highlights.map((line) => <li>{line}</li>)}
-      </ul>
-      <WasabiCapacityPicker>
-        <a class="btn btn-secondary" href={sitePath(product.href)}>View add-on details</a>
+    <div class="wasabi-dash__body">
+      <div class="wasabi-dash__head">
+        <h3 class="wasabi-dash__title">Wasabi Cloud Backup Vault</h3>
+        <p class="wasabi-dash__tagline">Lock out ransomware in Sydney. Zero setup fee when paired with an installed bundle.</p>
+        <p class="wasabi-dash__levers">
+          <span>Zero setup with any installed pack</span>
+          <span>Provisioned and monitored by Brisbane Servers</span>
+        </p>
+        {pairedWith && <p class="wasabi-dash__pair">Pairs with {pairedWith}.</p>}
+      </div>
+      <div class="wasabi-dash__links" role="group" aria-label="Wasabi vault details">
+        {topics.map((topic) => (
+          <button
+            type="button"
+            class="wasabi-dash__link"
+            data-wasabi-info={topic.id}
+            aria-expanded="false"
+            aria-controls={`${dashId}-${topic.id}`}
+          >
+            {topic.label}
+            <span aria-hidden="true">↗</span>
+          </button>
+        ))}
+      </div>
+      <div class="wasabi-dash__drawer" data-wasabi-drawer hidden>
+        <div class="wasabi-dash__drawer-clip">
+          {topics.map((topic) => (
+            <div class="wasabi-dash__panel" id={`${dashId}-${topic.id}`} data-wasabi-panel={topic.id} hidden>
+              <div class="wasabi-dash__panel-bar">
+                <p class="wasabi-dash__panel-title">{topic.label}</p>
+                <button type="button" class="wasabi-dash__dismiss" data-wasabi-dismiss>
+                  Back to options
+                  <span aria-hidden="true">×</span>
+                </button>
+              </div>
+              <ul>
+                {topic.facts.map((fact) => <li>{fact}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+      <WasabiCapacityPicker compact bundle={pairedWith ?? bundle}>
+        {showDetails && <a class="wasabi-dash__details" href={detailsHref}>Details</a>}
       </WasabiCapacityPicker>
     </div>
   </article>
 )}
+
+<script>
+  import { initWasabiDash } from '../../scripts/wasabi-dash';
+  initWasabiDash();
+</script>

@@ -161,13 +161,13 @@ const crumbs = [
     {item?.kind === 'bundle' && bundleExtras.addOns.length > 0 && (
       <ShopSection eyebrow="Optional" title="Complete this bundle" byline="Quoted add-ons that sit alongside the bundle.">
         {bundleExtras.addOns.map((addOn) => (
-          <ShopAddonShowcase slug={addOn.href.replace(/^\/shop\//, '')} pairedWith={item.name} />
+          <ShopAddonShowcase slug={addOn.href.replace(/^\/shop\//, '')} pairedWith={item.name} bundle={item.slug} />
         ))}
       </ShopSection>
     )}
     {item?.kind === 'bundle' && bundleExtras.complementary.length > 0 && (
       <ShopSection eyebrow="Suggested" title="Works well with this bundle" byline="Catalogue items often quoted with this setup.">
-        <ShopSuggestionGrid title="Complementary items" items={bundleExtras.complementary} pairedWith={item.name} />
+        <ShopSuggestionGrid title="Complementary items" items={bundleExtras.complementary} pairedWith={item.name} bundle={item.slug} />
       </ShopSection>
     )}
     {product && item?.kind !== 'bundle' && (similar.length > 0 || paired.length > 0) && (

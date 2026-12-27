@@ -26,6 +26,10 @@ describe('Wasabi capacity tiers', () => {
       '100 TB+ / Custom',
     ]);
     expect(wasabiQuotePath('5tb')).toBe('/shop/quote?add=wasabi-cloud-vault-1tb&capacity=5tb');
+    expect(wasabiQuotePath('5tb', 'office-network-essential')).toBe(
+      '/shop/quote?add=wasabi-cloud-vault-1tb&capacity=5tb&bundle=office-network-essential',
+    );
+    expect(wasabiQuoteIntent('5tb', 'office-network-essential')).toContain('office-network-essential');
     expect(wasabiQuoteIntent('25tb')).toContain('25 TB+');
     expect(WASABI_CAPACITY_TIERS.find((tier) => tier.id === '5tb')?.cta).toBe('Include 5 TB in quote');
     expect(WASABI_CAPACITY_TIERS.find((tier) => tier.id === '25tb')?.cta).toBe('Request 25 TB+ volume quote');

@@ -1,4 +1,5 @@
 import { wasabiQuoteIntent, wasabiTierById } from '../data/shop/wasabi-capacity';
+import { closeWasabiDash } from './wasabi-dash';
 
 function applyTier(root: HTMLElement, button: HTMLButtonElement): void {
   const tierId = button.dataset.wasabiTier ?? '';
@@ -15,6 +16,7 @@ function applyTier(root: HTMLElement, button: HTMLButtonElement): void {
     if (button.dataset.href) cta.href = button.dataset.href;
   }
   root.dataset.selectedTier = tierId;
+  closeWasabiDash(root);
 }
 
 function bootPicker(root: HTMLElement): void {
@@ -34,7 +36,7 @@ function showQuoteIntent(): void {
   }
   const tier = wasabiTierById(params.get('capacity'));
   host.hidden = false;
-  host.textContent = wasabiQuoteIntent(tier.id);
+  host.textContent = wasabiQuoteIntent(tier.id, params.get('bundle'));
 }
 
 export function initWasabiCapacity(): void {

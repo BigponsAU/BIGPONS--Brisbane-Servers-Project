@@ -6,15 +6,21 @@ import {
   wasabiQuotePath,
 } from '../../data/shop/wasabi-capacity';
 
+interface Props {
+  compact?: boolean;
+  bundle?: string;
+}
+
+const { compact = false, bundle } = Astro.props;
 const standard = WASABI_CAPACITY_TIERS.filter((tier) => tier.group === 'standard');
 const volume = WASABI_CAPACITY_TIERS.filter((tier) => tier.group === 'volume');
-const defaultHref = sitePath(wasabiQuotePath(WASABI_DEFAULT_TIER.id));
+const defaultHref = sitePath(wasabiQuotePath(WASABI_DEFAULT_TIER.id, bundle));
 ---
 
-<div class="wasabi-capacity" data-wasabi-capacity>
+<div class:list={['wasabi-capacity', { 'wasabi-capacity--compact': compact }]} data-wasabi-capacity>
   <div class="wasabi-capacity__group">
-    <p class="wasabi-capacity__heading">Standard managed vaults</p>
-    <p class="wasabi-capacity__meta">12-month term, Sydney ap-southeast-2</p>
+    <p class="wasabi-capacity__heading">Standard managed vaults · 1 · 2 · 5 · 10 TB</p>
+    <p class="wasabi-capacity__meta">One-click add to the quote. Provisioned and managed end-to-end.</p>
     <div class="wasabi-capacity__pills" role="group" aria-label="Standard managed vault capacity">
       {standard.map((tier) => (
         <button
@@ -23,7 +29,7 @@ const defaultHref = sitePath(wasabiQuotePath(WASABI_DEFAULT_TIER.id));
           data-wasabi-tier={tier.id}
           data-fit={tier.fit}
           data-cta={tier.cta}
-          data-href={sitePath(wasabiQuotePath(tier.id))}
+          data-href={sitePath(wasabiQuotePath(tier.id, bundle))}
           aria-pressed={tier.id === WASABI_DEFAULT_TIER.id ? 'true' : 'false'}
         >
           {tier.label}
@@ -32,8 +38,8 @@ const defaultHref = sitePath(wasabiQuotePath(WASABI_DEFAULT_TIER.id));
     </div>
   </div>
   <div class="wasabi-capacity__group">
-    <p class="wasabi-capacity__heading">Large-capacity & Reserved Capacity</p>
-    <p class="wasabi-capacity__meta">1, 3, or 5-year RCS / Flex</p>
+    <p class="wasabi-capacity__heading">High-volume & multi-year · 25 TB+ · 50 TB+ · 100 TB+ / Custom</p>
+    <p class="wasabi-capacity__meta">Reserved Capacity and Flex volume rates by tailored quote.</p>
     <div class="wasabi-capacity__pills" role="group" aria-label="Large-capacity and Reserved Capacity">
       {volume.map((tier) => (
         <button
@@ -42,7 +48,7 @@ const defaultHref = sitePath(wasabiQuotePath(WASABI_DEFAULT_TIER.id));
           data-wasabi-tier={tier.id}
           data-fit={tier.fit}
           data-cta={tier.cta}
-          data-href={sitePath(wasabiQuotePath(tier.id))}
+          data-href={sitePath(wasabiQuotePath(tier.id, bundle))}
           aria-pressed="false"
         >
           {tier.label}
@@ -51,9 +57,11 @@ const defaultHref = sitePath(wasabiQuotePath(WASABI_DEFAULT_TIER.id));
     </div>
   </div>
   <p class="wasabi-capacity__fit" data-wasabi-fit aria-live="polite">{WASABI_DEFAULT_TIER.fit}</p>
-  <p class="wasabi-capacity__note">
-    Larger multi-year Reserved Capacity (25 TB+) and high-volume Flex (50 TB+) plans are available by tailored quote.
-  </p>
+  {!compact && (
+    <p class="wasabi-capacity__note">
+      Larger multi-year Reserved Capacity (25 TB+) and high-volume Flex (50 TB+) plans are available by tailored quote.
+    </p>
+  )}
   <p class="shop-addon__price">Quote on request</p>
   <p class="shop-addon__actions">
     <a class="btn btn-primary" data-wasabi-cta href={defaultHref}>{WASABI_DEFAULT_TIER.cta}</a>
