@@ -33,6 +33,8 @@ describe('Wasabi dashboard card', () => {
     const nav = readFileSync(join(root, 'src/data/navigation.ts'), 'utf8');
     expect(page).toContain('ShopAddonShowcase');
     expect(page).toContain('WASABI_PUBLIC_SLUG');
+    expect(page.indexOf('id="wasabi-cloud-backup"')).toBeGreaterThan(-1);
+    expect(page.indexOf('id="wasabi-cloud-backup"')).toBeLessThan(page.indexOf('id="shop-item-details"'));
     expect(nav).toContain('Cloud Backup (Wasabi)');
     expect(nav).toContain('/shop/wasabi-cloud-backup');
     expect(script).toContain('closeWasabiDash');

@@ -84,6 +84,18 @@ const crumbs = [
     scrollLabel="Item details"
   />
   <Breadcrumbs items={crumbs} />
+  {item?.slug === WASABI_PRODUCT_SLUG && (
+    <MarketingPageBands>
+      <ShopSection
+        id="wasabi-cloud-backup"
+        eyebrow="Cloud backup"
+        title="Wasabi Cloud Backup Vault"
+        byline="Sydney storage, quoted by Brisbane Servers."
+      >
+        <ShopAddonShowcase slug={item.slug} showDetails={false} />
+      </ShopSection>
+    </MarketingPageBands>
+  )}
   <MarketingPageBands>
     <ShopSection
       id="shop-item-details"
@@ -94,9 +106,10 @@ const crumbs = [
       {item ? (
         item.kind === 'bundle' ? <ShopBundleDetail item={item} /> : (
           <>
-            {item.slug === WASABI_PRODUCT_SLUG && <ShopAddonShowcase slug={item.slug} showDetails={false} />}
             {product && (
               <>
+              {item.slug !== WASABI_PRODUCT_SLUG && (
+                <>
               <ShopProductVisual
                 title={product.title}
                 brand={product.brand}
@@ -112,6 +125,8 @@ const crumbs = [
                     <img src={image.src} alt={image.alt} />
                   ))}
                 </div>
+              )}
+                </>
               )}
               <dl class="shop-product-detail__facts">
                 <div>
