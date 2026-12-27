@@ -28,7 +28,11 @@ export function productCallouts(input: ProductVisualInput): string[] {
   const callouts = input.specs
     .filter((spec) => spec.label !== 'Detail')
     .slice(0, 3)
-    .map((spec) => `${spec.label} ${spec.value}`);
+    .map((spec) => {
+      if (/^ports$/i.test(spec.label)) return `${spec.value} ports`;
+      if (/^(power|management|form|capacity|memory|storage|bays)$/i.test(spec.label)) return spec.value;
+      return `${spec.label}: ${spec.value}`;
+    });
   if (callouts.length > 0) return callouts;
   const ports = input.title.match(/(\d+)\s*-?\s*port/i);
   if (ports) callouts.push(`${ports[1]} ports`);
