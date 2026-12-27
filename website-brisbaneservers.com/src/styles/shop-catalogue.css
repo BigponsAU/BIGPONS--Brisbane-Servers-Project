@@ -871,11 +871,6 @@
   scroll-snap-align: start;
 }
 
-.shop-rail__track > .shop-addon {
-  flex: 1 0 100%;
-  width: 100%;
-}
-
 .shop-rail-featured .shop-rail__track > * {
   flex-basis: min(28rem, 86vw);
 }

@@ -15,19 +15,20 @@ const { title, items, pairedWith } = Astro.props;
 const products = items
   .map((item) => catalogueProductBySlug(item.href.replace(/^\/shop\//, '')))
   .filter((product) => Boolean(product));
+const addon = products.find((product) => product!.slug === 'wasabi-cloud-vault-1tb');
+const railProducts = products.filter((product) => product!.slug !== 'wasabi-cloud-vault-1tb');
 ---
 
 {products.length > 0 && (
   <section class="shop-suggestions">
     <h3 class="shop-suggestions__title">{title}</h3>
-    <ShopRail label={title}>
-      {products.map((product) => (
-        product!.slug === 'wasabi-cloud-vault-1tb' ? (
-          <ShopAddonShowcase slug={product!.slug} pairedWith={pairedWith} />
-        ) : (
+    {railProducts.length > 0 && (
+      <ShopRail label={title}>
+        {railProducts.map((product) => (
           <ShopProductCard product={product!} />
-        )
-      ))}
-    </ShopRail>
+        ))}
+      </ShopRail>
+    )}
+    {addon && <ShopAddonShowcase slug={addon.slug} pairedWith={pairedWith} />}
   </section>
 )}
