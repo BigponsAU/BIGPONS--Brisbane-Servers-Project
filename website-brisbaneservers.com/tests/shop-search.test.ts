@@ -51,6 +51,8 @@ describe('Shop semantic search', () => {
     expect(landing).toContain('Low-touch Sydney storage');
     expect(landing).toContain('Automated Sydney vault & Object Lock');
     expect(landing).not.toContain('How it works');
+    expect(landing).not.toContain('wasabi-landing__kicker');
+    expect(css).toContain('.shop-semantic-search__results[hidden]');
     expect(banner).toContain('wasabi-dash__lens');
     expect(banner).toContain('Sydney Vault');
   });
