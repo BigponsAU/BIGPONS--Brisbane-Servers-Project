@@ -61,7 +61,8 @@ const CONCEPT_ALIASES: Record<string, string[]> = {
   'access-point': ['access', 'wifi', 'wi-fi', 'wireless', 'ap', 'coverage'],
   wifi6: ['wifi6', 'wi-fi6', 'ax'],
   warehouse: ['warehouse', 'factory', 'outdoor', 'yard', 'shed'],
-  nas: ['nas', 'storage server'],
+  nas: ['nas', 'storage server', '4-bay', '4 bay', 'four-bay'],
+  ransomware: ['ransomware', 'immutable', 'object lock'],
   'nas-appliance': ['nas'],
   backup: ['backup', 'backups'],
   offsite: ['offsite', 'off-site', 'cloud', 'disaster'],
@@ -131,6 +132,7 @@ function conceptScore(concepts: string[], product: CatalogueSearchProduct): numb
     if (product.concepts.includes(concept)) score += 10;
   }
   if (concepts.includes('nas') && product.concepts.includes('nas-appliance')) score += 14;
+  if (concepts.includes('ransomware') && (product.concepts.includes('backup') || /vault|wasabi|object lock/i.test(product.searchText))) score += 16;
   if (concepts.includes('nas') && product.concepts.includes('nas-drive') && !product.concepts.includes('nas-appliance')) score -= 4;
   if (concepts.includes('quiet') && product.concepts.includes('switch') && product.concepts.includes('small-office')) score += 8;
   if (concepts.includes('warehouse') && product.concepts.includes('access-point')) score += 8;
@@ -205,6 +207,10 @@ function matchesPrimaryIntent(query: string, concepts: string[], product: Catalo
   }
   if (concepts.includes('access-point') && concepts.includes('wifi6')) {
     return product.concepts.includes('access-point') && product.concepts.includes('wifi6');
+  }
+  if (concepts.includes('ransomware')) {
+    if (product.concepts.includes('ups') || product.concepts.includes('power-protection')) return false;
+    return /vault|wasabi|object lock|ransomware|immutable/i.test(product.searchText) || product.concepts.includes('backup');
   }
   if (concepts.includes('nas') && (concepts.includes('offsite') || concepts.includes('backup'))) {
     return product.concepts.includes('nas-appliance') || product.concepts.includes('nas-drive') || product.concepts.includes('backup');

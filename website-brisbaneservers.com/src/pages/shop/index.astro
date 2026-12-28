@@ -6,13 +6,12 @@ import '../../styles/shop-catalogue.css';
 import MarketingPageBands from '../../components/MarketingPageBands.astro';
 import Hero from '../../components/Hero.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import Card from '../../components/Card.astro';
-import CardGrid from '../../components/CardGrid.astro';
 import ShopBundleCard from '../../components/shop/ShopBundleCard.astro';
 import ShopProductCard from '../../components/shop/ShopProductCard.astro';
 import ShopRail from '../../components/shop/ShopRail.astro';
 import ShopOrderingWall from '../../components/shop/ShopOrderingWall.astro';
 import ShopSection from '../../components/shop/ShopSection.astro';
+import ShopSemanticSearch from '../../components/shop/ShopSemanticSearch.astro';
 import ShopShell from '../../components/shop/ShopShell.astro';
 import { sitePath } from '../../lib/site-path';
 import { categories } from '../../data/shop/categories';
@@ -23,7 +22,7 @@ import { listCatalogueProducts } from '../../lib/shop/catalogue-model';
 const currentPath = '/shop';
 const preview = isShopBuyPreview();
 const bundles = listPublicItems().filter((item) => item.kind === 'bundle');
-const flagship = listCatalogueProducts().filter((product) => product.imageSrc).slice(0, 8);
+const flagship = listCatalogueProducts().filter((product) => product.curated && product.slug !== 'wasabi-cloud-vault-1tb').slice(0, 8);
 ---
 
 <ShopShell
@@ -40,52 +39,39 @@ const flagship = listCatalogueProducts().filter((product) => product.imageSrc).s
     ctaHref={preview ? '/shop/basket' : '/shop/quote'}
     secondaryCtaText={preview ? 'Request a quote' : undefined}
     secondaryCtaHref={preview ? '/shop/quote' : undefined}
-    scrollTargetId="#shop-categories"
-    scrollLabel="Browse categories"
+    scrollTargetId="#shop-search"
+    scrollLabel="Search the shop"
   />
   <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Shop' }]} />
   <MarketingPageBands class="shop-home">
     <ShopSection
-      id="shop-catalogue-entry"
-      eyebrow="Catalogue"
-      title="Product catalogue"
-      byline="Search by use case, brand, or part number. Single items are quote on request."
+      id="shop-search"
+      class="shop-search-band"
+      title="Find the quoted item"
+      byline="Hardware, bundles, brands, SKUs, and Cloud Vault."
     >
-      <form class="shop-catalogue-search" action="/shop/search" method="get" role="search">
-        <label class="shop-catalogue-search__label" for="shop-home-query">Search the catalogue</label>
-        <div class="shop-catalogue-search__row">
-          <input id="shop-home-query" name="q" type="search" placeholder="Quiet switch for a 10-person office" />
-          <button class="btn btn-primary" type="submit">Search</button>
-        </div>
-      </form>
-      <p>
+      <div class="shop-search-band__panel">
+        <ShopSemanticSearch />
+      </div>
+      <nav class="shop-category-rail" aria-label="Shop categories">
+        {categories.map((category) => (
+          <a class="shop-category-rail__link" href={sitePath(`/shop/category/${category.slug}`)}>
+            <span>{category.name}</span>
+            <small>{category.sentence}</small>
+          </a>
+        ))}
+        <a class="shop-category-rail__link" href={sitePath('/shop/wasabi-cloud-backup')}>
+          <span>Cloud Vault</span>
+          <small>Off-site Sydney backup quoted with the build.</small>
+        </a>
+      </nav>
+      <p class="shop-home__browse">
         <a class="btn btn-secondary" href={sitePath('/shop/catalogue')}>Browse all products</a>
       </p>
     </ShopSection>
 
-    <ShopSection
-      id="shop-categories"
-      eyebrow="Catalogue"
-      title="Categories"
-      byline="Quoted items in each category. Single items are quote on request."
-    >
-      <CardGrid columns={2}>
-        {categories.map((category) => (
-          <div class="shop-card-hover">
-            <Card
-              title={category.name}
-              description={category.sentence}
-              href={`/shop/category/${category.slug}`}
-              actionLabel="View details"
-            />
-          </div>
-        ))}
-      </CardGrid>
-    </ShopSection>
-
     {bundles.length > 0 && <ShopSection
       variant="primary-light"
-      eyebrow="Bundles"
       title="Fixed-price bundles"
       byline="Proposed prices for review. They are not approved and nothing is for sale."
     >
@@ -105,9 +91,8 @@ const flagship = listCatalogueProducts().filter((product) => product.imageSrc).s
 
     {flagship.length > 0 && (
       <ShopSection
-        eyebrow="Catalogue"
         title="Flagship hardware"
-        byline="Quoted items with studio photos. Single items are quote on request."
+        byline="Curated quoted items. Single items are quote on request."
       >
         <ShopRail label="Flagship hardware">
           {flagship.map((product) => (
@@ -118,7 +103,7 @@ const flagship = listCatalogueProducts().filter((product) => product.imageSrc).s
     )}
 
     <ShopSection
-      eyebrow="Ordering"
+      variant="primary-light"
       title="How ordering works"
       byline="No payment is taken here."
     >

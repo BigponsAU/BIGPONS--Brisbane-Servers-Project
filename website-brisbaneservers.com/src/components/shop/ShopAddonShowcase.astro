@@ -46,32 +46,48 @@ const topics = [
   <article class="wasabi-dash" id={bandId} data-wasabi-dash>
     <div class="wasabi-dash__mesh" aria-hidden="true"></div>
     <div class="wasabi-dash__glow" aria-hidden="true"></div>
-    <svg class="wasabi-dash__motif" viewBox="0 0 420 220" aria-hidden="true" focusable="false">
-      <g fill="none" stroke="rgba(139, 92, 246, 0.28)" stroke-width="1">
-        <path d="M28 148 L62 92 L108 118 L86 168 Z" />
-        <path d="M62 92 L128 64 L154 112 L108 118" />
-        <path d="M128 64 L176 88 L154 112" />
-        <path d="M86 168 L132 154 L154 112" />
-        <path d="M176 88 L214 108" />
+    <svg class="wasabi-dash__motif" viewBox="0 0 640 240" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="vault-sweep-fade" x1="640" y1="40" x2="40" y2="190" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#8B5CF6" stop-opacity="0.18" />
+          <stop offset="0.45" stop-color="#8B5CF6" stop-opacity="0.72" />
+          <stop offset="1" stop-color="#14B8A6" stop-opacity="0.9" />
+        </linearGradient>
+        <radialGradient id="vault-sweep-glow" cx="470" cy="108" r="150" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#8B5CF6" stop-opacity="0.22" />
+          <stop offset="1" stop-color="#8B5CF6" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <ellipse cx="468" cy="112" rx="168" ry="92" fill="url(#vault-sweep-glow)" />
+      <g fill="none" stroke="url(#vault-sweep-fade)" stroke-width="1.35" stroke-linecap="round">
+        <path class="wasabi-dash__edge" d="M612 36 L548 78 L486 52" />
+        <path class="wasabi-dash__edge" d="M598 198 L524 156 L452 188" />
+        <path class="wasabi-dash__edge" d="M548 78 L524 156" />
+        <path class="wasabi-dash__edge" d="M486 52 L412 96 L452 188" />
+        <path class="wasabi-dash__edge" d="M412 96 L338 128 L268 104" />
+        <path class="wasabi-dash__edge wasabi-dash__edge--signal" d="M268 104 L188 142" stroke-dasharray="3 5" />
+        <path class="wasabi-dash__edge" d="M612 36 L598 198" opacity="0.38" />
+        <path class="wasabi-dash__edge" d="M560 118 L486 52" opacity="0.34" />
+        <path class="wasabi-dash__edge" d="M338 128 L292 176" opacity="0.42" />
       </g>
-      <g fill="rgba(139, 92, 246, 0.55)">
-        <circle cx="28" cy="148" r="3.2" />
-        <circle cx="62" cy="92" r="3.6" />
-        <circle cx="108" cy="118" r="3.2" />
-        <circle cx="86" cy="168" r="3" />
-        <circle cx="128" cy="64" r="3.4" />
-        <circle cx="154" cy="112" r="3.2" />
-        <circle cx="176" cy="88" r="3" />
-        <circle cx="132" cy="154" r="3" />
+      <g fill="#C4B5FD">
+        <circle class="wasabi-dash__node" cx="612" cy="36" r="3.4" opacity="0.55" />
+        <circle class="wasabi-dash__node wasabi-dash__node--pulse" cx="548" cy="78" r="5.1" opacity="0.86" />
+        <circle class="wasabi-dash__node" cx="486" cy="52" r="3.2" opacity="0.58" />
+        <circle class="wasabi-dash__node" cx="598" cy="198" r="3.1" opacity="0.5" />
+        <circle class="wasabi-dash__node wasabi-dash__node--pulse" cx="524" cy="156" r="4.6" opacity="0.78" />
+        <circle class="wasabi-dash__node" cx="452" cy="188" r="3" opacity="0.52" />
+        <circle class="wasabi-dash__node wasabi-dash__node--hub" cx="412" cy="96" r="6" opacity="0.94" />
+        <circle class="wasabi-dash__node" cx="560" cy="118" r="2.5" opacity="0.42" />
+        <circle class="wasabi-dash__node" cx="338" cy="128" r="4.2" opacity="0.7" />
+        <circle class="wasabi-dash__node" cx="292" cy="176" r="2.8" opacity="0.46" />
       </g>
-      <path d="M214 108 H292" fill="none" stroke="rgba(20, 184, 166, 0.55)" stroke-width="1.2" />
-      <circle cx="214" cy="108" r="3.4" fill="rgba(139, 92, 246, 0.7)" />
-      <g fill="none" stroke="rgba(20, 184, 166, 0.7)" stroke-width="1.2">
-        <circle cx="328" cy="108" r="16" />
-        <circle cx="328" cy="108" r="7" />
-      </g>
-      <circle cx="328" cy="108" r="3.2" fill="#14B8A6" />
-      <text x="328" y="142" text-anchor="middle" fill="rgba(20, 184, 166, 0.9)" font-size="11" font-family="Inter, sans-serif">Sydney Vault</text>
+      <circle class="wasabi-dash__lens" cx="412" cy="96" r="16" fill="none" stroke="#C4B5FD" stroke-width="1.1" opacity="0.34" />
+      <circle class="wasabi-dash__lens wasabi-dash__lens--delay" cx="412" cy="96" r="26" fill="none" stroke="#C4B5FD" stroke-width="1" opacity="0.18" />
+      <circle class="wasabi-dash__node wasabi-dash__node--hub" cx="188" cy="142" r="5.4" fill="#14B8A6" opacity="0.95" />
+      <circle class="wasabi-dash__lens" cx="188" cy="142" r="15" fill="none" stroke="#14B8A6" stroke-width="1.15" opacity="0.42" />
+      <circle class="wasabi-dash__lens wasabi-dash__lens--delay" cx="188" cy="142" r="24" fill="none" stroke="#14B8A6" stroke-width="1" opacity="0.22" />
+      <text x="188" y="178" text-anchor="middle" fill="rgba(20, 184, 166, 0.88)" font-size="11" font-family="Inter, sans-serif">Sydney Vault</text>
     </svg>
     <div class="wasabi-dash__inner">
       <div class="wasabi-dash__stage">

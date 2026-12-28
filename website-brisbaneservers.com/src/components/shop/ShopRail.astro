@@ -7,9 +7,14 @@ const { label } = Astro.props;
 ---
 
 <div class="shop-rail" data-shop-rail>
-  <button class="shop-rail__nav shop-rail__nav--prev" type="button" data-shop-rail-prev aria-label={`Previous ${label}`}>‹</button>
-  <div class="shop-rail__track" data-shop-rail-track tabindex="0" aria-label={label}>
-    <slot />
+  <button class="shop-rail__nav shop-rail__nav--prev" type="button" data-shop-rail-prev aria-label={`Previous ${label}`} disabled>‹</button>
+  <div class="shop-rail__viewport">
+    <div class="shop-rail__track" data-shop-rail-track tabindex="0" aria-label={label}>
+      <slot />
+    </div>
+    <div class="shop-rail__progress" aria-hidden="true">
+      <span class="shop-rail__progress-bar" data-shop-rail-progress></span>
+    </div>
   </div>
   <button class="shop-rail__nav shop-rail__nav--next" type="button" data-shop-rail-next aria-label={`Next ${label}`}>›</button>
 </div>
@@ -17,29 +22,84 @@ const { label } = Astro.props;
 <script>
   function bindRail(rail: HTMLElement) {
     const track = rail.querySelector<HTMLElement>('[data-shop-rail-track]');
+    const prev = rail.querySelector<HTMLButtonElement>('[data-shop-rail-prev]');
+    const next = rail.querySelector<HTMLButtonElement>('[data-shop-rail-next]');
+    const progress = rail.querySelector<HTMLElement>('[data-shop-rail-progress]');
     if (!track || rail.dataset.bound === '1') return;
     rail.dataset.bound = '1';
+
     const step = () => Math.max(240, Math.round(track.clientWidth * 0.8));
-    rail.querySelector('[data-shop-rail-prev]')?.addEventListener('click', () => {
+    const sync = () => {
+      const max = Math.max(0, track.scrollWidth - track.clientWidth);
+      const atStart = track.scrollLeft <= 2;
+      const atEnd = track.scrollLeft >= max - 2;
+      rail.classList.toggle('is-scrollable', max > 8);
+      rail.classList.toggle('is-start', atStart);
+      rail.classList.toggle('is-end', atEnd || max <= 8);
+      if (prev) prev.disabled = atStart || max <= 8;
+      if (next) next.disabled = atEnd || max <= 8;
+      if (progress) {
+        const ratio = max <= 0 ? 1 : track.clientWidth / track.scrollWidth;
+        const offset = max <= 0 ? 0 : track.scrollLeft / track.scrollWidth;
+        progress.style.width = `${Math.max(12, ratio * 100)}%`;
+        progress.style.transform = `translateX(${(offset / Math.max(ratio, 0.01)) * 100}%)`;
+      }
+    };
+
+    prev?.addEventListener('click', () => {
       track.scrollBy({ left: -step(), behavior: 'smooth' });
     });
-    rail.querySelector('[data-shop-rail-next]')?.addEventListener('click', () => {
+    next?.addEventListener('click', () => {
       track.scrollBy({ left: step(), behavior: 'smooth' });
     });
+    track.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
 
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const coarse = window.matchMedia('(pointer: coarse)').matches;
-    if (reduce || coarse || track.scrollWidth <= track.clientWidth + 8) return;
-    let paused = false;
-    rail.addEventListener('mouseenter', () => { paused = true; });
-    rail.addEventListener('mouseleave', () => { paused = false; });
-    rail.addEventListener('focusin', () => { paused = true; });
-    rail.addEventListener('focusout', () => { paused = false; });
-    window.setInterval(() => {
-      if (paused || document.hidden) return;
-      const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
-      track.scrollTo({ left: atEnd ? 0 : track.scrollLeft + 1.2, behavior: 'auto' });
-    }, 32);
+    track.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        track.scrollBy({ left: step(), behavior: 'smooth' });
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        track.scrollBy({ left: -step(), behavior: 'smooth' });
+      }
+    });
+
+    let dragging = false;
+    let startX = 0;
+    let startScroll = 0;
+    let moved = false;
+    track.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'touch') return;
+      dragging = true;
+      moved = false;
+      startX = event.clientX;
+      startScroll = track.scrollLeft;
+      track.classList.add('is-dragging');
+      track.setPointerCapture(event.pointerId);
+    });
+    track.addEventListener('pointermove', (event) => {
+      if (!dragging) return;
+      const delta = event.clientX - startX;
+      if (Math.abs(delta) > 4) moved = true;
+      track.scrollLeft = startScroll - delta;
+    });
+    const endDrag = (event: PointerEvent) => {
+      if (!dragging) return;
+      dragging = false;
+      track.classList.remove('is-dragging');
+      if (track.hasPointerCapture(event.pointerId)) track.releasePointerCapture(event.pointerId);
+    };
+    track.addEventListener('pointerup', endDrag);
+    track.addEventListener('pointercancel', endDrag);
+    track.addEventListener('click', (event) => {
+      if (!moved) return;
+      event.preventDefault();
+      event.stopPropagation();
+      moved = false;
+    }, true);
+
+    sync();
   }
 
   document.querySelectorAll<HTMLElement>('[data-shop-rail]').forEach(bindRail);

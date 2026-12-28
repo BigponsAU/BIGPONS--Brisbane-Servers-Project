@@ -45,7 +45,6 @@ const suggested = [wasabi, ...curated.filter((product) => product.slug !== wasab
   <MarketingPageBands>
     <ShopSection
       id="shop-catalogue-browse"
-      eyebrow="Catalogue"
       title="All products"
       byline="Filter by category, brand, availability, and specification. Single items are quote on request."
     >
@@ -57,7 +56,6 @@ const suggested = [wasabi, ...curated.filter((product) => product.slug !== wasab
     {bundles.length > 0 && (
       <ShopSection
         variant="primary-light"
-        eyebrow="Suggested"
         title="Suggested setups"
         byline="Fixed-price bundles for a complete office, storage, or notebook rollout."
       >
@@ -72,7 +70,6 @@ const suggested = [wasabi, ...curated.filter((product) => product.slug !== wasab
     )}
     {suggested.length > 0 && (
       <ShopSection
-        eyebrow="Suggested"
         title="Suggested catalogue items"
         byline="Quoted items often used to complete a network, storage, or notebook setup."
       >

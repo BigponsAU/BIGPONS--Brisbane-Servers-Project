@@ -109,16 +109,27 @@ export function bundleSuggestions(bundleId: string): {
   };
   if (/\bnas\b|offsite|wasabi/.test(text)) {
     take((product) => product.concepts.includes('nas-drive') && !/wasabi/i.test(product.title));
+    take((product) => product.concepts.includes('nas-appliance'));
     take((product) => product.subcategory === 'power-protection');
+    take((product) => product.subcategory === 'gateways');
+    take((product) => product.concepts.includes('portable-storage'));
+    take((product) => product.subcategory === 'switches');
   } else if (/laptop|thinkpad/.test(text)) {
     take((product) => product.concepts.includes('backup') && !/wasabi/i.test(product.title));
     take((product) => product.concepts.includes('portable-storage'));
+    take((product) => product.subcategory === 'power-protection');
+    take((product) => product.concepts.includes('notebook'));
+    take((product) => product.categorySlug === 'software-and-licensing');
+    take((product) => product.subcategory === 'access-points');
   } else {
     take((product) => product.subcategory === 'gateways');
     take((product) => product.subcategory === 'access-points');
     take((product) => product.subcategory === 'power-protection');
+    take((product) => product.subcategory === 'switches');
+    take((product) => product.concepts.includes('nas-appliance'));
+    take((product) => product.concepts.includes('portable-storage'));
   }
-  return { addOns, complementary: complementary.slice(0, 3) };
+  return { addOns, complementary: complementary.slice(0, 6) };
 }
 
 export function suggestionsForQuery(query: string): CatalogueSuggestion[] {

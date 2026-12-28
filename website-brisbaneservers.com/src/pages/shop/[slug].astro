@@ -95,16 +95,7 @@ const crumbs = [
   {isWasabi && item && (
     <>
       <ShopAddonShowcase slug={item.slug} showDetails={true} headingLevel="h1" bandId="wasabi-cloud-backup" />
-      <MarketingPageBands>
-        <ShopSection
-          id="shop-item-details"
-          eyebrow="Cloud Vault"
-          title="Low-touch Sydney storage"
-          byline="Automated handover, AUD invoicing, and set-and-forget capacity."
-        >
-          <WasabiLanding />
-        </ShopSection>
-      </MarketingPageBands>
+      <WasabiLanding />
     </>
   )}
   {!isWasabi && (
@@ -112,9 +103,8 @@ const crumbs = [
   <MarketingPageBands>
     <ShopSection
       id="shop-item-details"
-      eyebrow={item?.kind === 'bundle' ? 'Bundle' : 'Item'}
-      title={item?.kind === 'bundle' ? 'Bundle details' : 'Product details'}
-      byline="Supplied by BIGPONS."
+      title={item?.kind === 'bundle' ? 'Included in this pack' : 'Specifications'}
+      byline={item?.kind === 'bundle' ? 'Named items and the work included in this pack.' : 'Quote on request. Availability is confirmed on the quote.'}
     >
       {item ? (
         item.kind === 'bundle' ? <ShopBundleDetail item={item} /> : (
@@ -189,7 +179,7 @@ const crumbs = [
       )}
     </ShopSection>
     {product && item?.kind !== 'bundle' && (similar.length > 0 || paired.length > 0) && (
-      <ShopSection eyebrow="Suggested" title="Suggested items" byline="Similar alternatives and items that complete the setup.">
+      <ShopSection variant="primary-light" title="Suggested items" byline="Similar alternatives and items that complete the setup.">
         {similar.length > 0 && <ShopSuggestionGrid title="Similar alternatives" items={similar} />}
         {paired.length > 0 && <ShopSuggestionGrid title="Frequently paired with" items={paired} pairedWith={product.title} />}
       </ShopSection>
@@ -202,7 +192,7 @@ const crumbs = [
   )}
   {item?.kind === 'bundle' && bundleExtras.complementary.length > 0 && (
     <MarketingPageBands>
-      <ShopSection eyebrow="Suggested" title="Works well with this bundle" byline="Catalogue items often quoted with this setup.">
+      <ShopSection variant="primary-light" title="Quoted with this bundle" byline="Catalogue items often paired with this setup.">
         <ShopSuggestionGrid title="Complementary items" items={bundleExtras.complementary} pairedWith={item.name} bundle={item.slug} />
       </ShopSection>
     </MarketingPageBands>

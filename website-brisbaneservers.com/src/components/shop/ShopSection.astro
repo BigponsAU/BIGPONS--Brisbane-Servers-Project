@@ -7,13 +7,14 @@ interface Props {
   byline?: string;
   variant?: 'surface' | 'primary-light';
   id?: string;
+  class?: string;
 }
 
-const { eyebrow, title, byline, variant = 'surface', id } = Astro.props;
+const { eyebrow, title, byline, variant = 'surface', id, class: className } = Astro.props;
 const band = variant === 'primary-light' ? 'section-home-band--primary-light' : 'section-home-band--surface';
 ---
 
-<section id={id} class:list={['section', 'section-tartan-accent', band, 'phi-line-symmetrical']}>
+<section id={id} class:list={['section', 'section-tartan-accent', band, 'phi-line-symmetrical', className]}>
   <div class="bg-pattern-phi-radial bg-pattern-subtle" aria-hidden="true"></div>
   <div class="container">
     <SectionIntro eyebrow={eyebrow} title={title} byline={byline} />
