@@ -9,65 +9,83 @@ interface Props {
   bundle?: string;
   showDetails?: boolean;
   headingLevel?: 'h1' | 'h3';
+  bandId?: string;
 }
 
-const { slug, pairedWith, bundle, showDetails = true, headingLevel = 'h3' } = Astro.props;
+const { slug, pairedWith, bundle, showDetails = true, headingLevel = 'h3', bandId } = Astro.props;
 const product = catalogueProductBySlug(slug);
-const stacked = sitePath('/images/shop/wasabi-brand-stacked.webp');
+const mark = sitePath('/images/shop/wasabi-brand-primary.webp');
 const detailsHref = sitePath(product?.href ?? '/shop/wasabi-cloud-backup');
 const dashId = `wasabi-dash-${slug}-${showDetails ? 'addon' : 'hero'}`;
 const Heading = headingLevel;
 const topics = [
   {
-    id: 'ransomware',
-    label: 'Ransomware lock',
-    facts: [
-      'Automated Sydney vault provisioning and Object Lock setup, ready at handover.',
-      "Files stored in Wasabi's Sydney region (ap-southeast-2).",
-    ],
+    id: 'lock',
+    label: 'Immutable lock',
+    fact: 'Object Lock prevents ransomware from encrypting or deleting backups during your retention window. Locked copies stay intact.',
+  },
+  {
+    id: 'restore',
+    label: 'Restore cost',
+    fact: "Some cloud storage is cheap until you recover it. Wasabi charges no egress fees within its reasonable-use policy, so your restore price stays predictable.",
   },
   {
     id: 'billing',
     label: 'AUD billing',
-    facts: [
-      'Simple AUD tax invoicing with GST. No USD card FX surprises.',
-      "Egress included within Wasabi's reasonable-use policy.",
-    ],
-  },
-  {
-    id: 'setup',
-    label: 'Zero-setup bundle',
-    facts: [
-      'Zero setup fee when paired with an installed pack.',
-      'Self-serve, set-and-forget storage. Email-first billing and account admin.',
-    ],
+    fact: 'Automated Sydney (ap-southeast-2) provisioning at handover on one Australian GST invoice. Simple AUD billing with zero support bloat.',
   },
   {
     id: 'volume',
     label: '25 TB+ volume',
-    facts: [
-      '25 TB+, 50 TB+, and 100 TB+ are routed to tailored Wasabi Reserved Capacity and Flex volume quotes.',
-    ],
+    fact: 'Commitments from 25 TB unlock Reserved Capacity Storage, with Flex pricing from 50 TB—both quoted directly in AUD.',
   },
 ];
 ---
 
 {product && (
-  <article class="shop-addon wasabi-dash" data-wasabi-dash>
-    <div class="wasabi-dash__brand">
-      <span class="wasabi-dash__logo-plate">
-        <img class="wasabi-dash__logo" src={stacked} alt="Wasabi" width="828" height="476" />
-      </span>
-      <p class="wasabi-dash__status">Powered by Wasabi · Sydney</p>
-    </div>
-    <div class="wasabi-dash__main">
+  <article class="wasabi-dash" id={bandId} data-wasabi-dash>
+    <div class="wasabi-dash__mesh" aria-hidden="true"></div>
+    <div class="wasabi-dash__glow" aria-hidden="true"></div>
+    <svg class="wasabi-dash__motif" viewBox="0 0 420 220" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="rgba(139, 92, 246, 0.28)" stroke-width="1">
+        <path d="M28 148 L62 92 L108 118 L86 168 Z" />
+        <path d="M62 92 L128 64 L154 112 L108 118" />
+        <path d="M128 64 L176 88 L154 112" />
+        <path d="M86 168 L132 154 L154 112" />
+        <path d="M176 88 L214 108" />
+      </g>
+      <g fill="rgba(139, 92, 246, 0.55)">
+        <circle cx="28" cy="148" r="3.2" />
+        <circle cx="62" cy="92" r="3.6" />
+        <circle cx="108" cy="118" r="3.2" />
+        <circle cx="86" cy="168" r="3" />
+        <circle cx="128" cy="64" r="3.4" />
+        <circle cx="154" cy="112" r="3.2" />
+        <circle cx="176" cy="88" r="3" />
+        <circle cx="132" cy="154" r="3" />
+      </g>
+      <path d="M214 108 H292" fill="none" stroke="rgba(20, 184, 166, 0.55)" stroke-width="1.2" />
+      <circle cx="214" cy="108" r="3.4" fill="rgba(139, 92, 246, 0.7)" />
+      <g fill="none" stroke="rgba(20, 184, 166, 0.7)" stroke-width="1.2">
+        <circle cx="328" cy="108" r="16" />
+        <circle cx="328" cy="108" r="7" />
+      </g>
+      <circle cx="328" cy="108" r="3.2" fill="#14B8A6" />
+      <text x="328" y="142" text-anchor="middle" fill="rgba(20, 184, 166, 0.9)" font-size="11" font-family="Inter, sans-serif">Sydney Vault</text>
+    </svg>
+    <div class="wasabi-dash__inner">
       <div class="wasabi-dash__stage">
         <div class="wasabi-dash__body">
-          <div class="wasabi-dash__head">
-            <Heading class="wasabi-dash__title">Brisbane Servers Cloud Vault</Heading>
-            <p class="wasabi-dash__badge">Powered by Wasabi · Sydney (ap-southeast-2)</p>
-            <p class="wasabi-dash__tagline">Zero setup fee when paired with an installed pack.</p>
-          </div>
+          <p class="wasabi-dash__eyebrow">
+            <img class="wasabi-dash__logo" src={mark} alt="" width="120" height="28" />
+            <span class="wasabi-dash__eyebrow-text">
+              <span>BRISBANE SERVERS CLOUD VAULT</span>
+              <span aria-hidden="true"> · </span>
+              <span>POWERED BY WASABI · SYDNEY</span>
+            </span>
+          </p>
+          <Heading class="wasabi-dash__title">The hardware runs the work. Off-site backup protects it.</Heading>
+          <p class="wasabi-dash__tagline">Immutable Sydney storage with no restore fees under Wasabi's reasonable-use policy—quoted in AUD alongside your build.</p>
           <div class="wasabi-dash__links" role="group" aria-label="Cloud Vault details">
             {topics.map((topic) => (
               <button
@@ -87,19 +105,17 @@ const topics = [
             <div class="wasabi-dash__panel" id={`${dashId}-${topic.id}`} data-wasabi-panel={topic.id} hidden>
               <div class="wasabi-dash__panel-bar">
                 <p class="wasabi-dash__panel-title">{topic.label}</p>
-                <button type="button" class="wasabi-dash__dismiss" data-wasabi-dismiss>
-                  ← Back to sizes
+                <button type="button" class="wasabi-dash__dismiss" data-wasabi-dismiss aria-label="Back">
+                  × Back
                 </button>
               </div>
-              <ul>
-                {topic.facts.map((fact) => <li>{fact}</li>)}
-              </ul>
+              <p class="wasabi-dash__panel-copy">{topic.fact}</p>
             </div>
           ))}
         </div>
       </div>
       <WasabiCapacityPicker compact bundle={pairedWith ?? bundle}>
-        {showDetails && <a class="wasabi-dash__details" href={detailsHref}>Details</a>}
+        {showDetails && <a class="wasabi-dash__details" href={detailsHref}>Cloud Vault specs →</a>}
       </WasabiCapacityPicker>
     </div>
   </article>

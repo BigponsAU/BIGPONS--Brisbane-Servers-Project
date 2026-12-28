@@ -24,7 +24,7 @@ describe('Wasabi capacity tiers', () => {
       '10 TB',
       '25 TB+',
       '50 TB+',
-      '100 TB+ / Custom',
+      '100 TB+',
     ]);
     expect(shopProductPath('wasabi-cloud-vault-1tb')).toBe('/shop/wasabi-cloud-backup');
     expect(shopProductPath('wasabi-cloud-backup')).toBe('/shop/wasabi-cloud-backup');
@@ -34,8 +34,8 @@ describe('Wasabi capacity tiers', () => {
     );
     expect(wasabiQuoteIntent('5tb', 'office-network-essential')).toContain('office-network-essential');
     expect(wasabiQuoteIntent('25tb')).toContain('25 TB+');
-    expect(WASABI_CAPACITY_TIERS.find((tier) => tier.id === '5tb')?.cta).toBe('Include 5 TB in quote');
-    expect(WASABI_CAPACITY_TIERS.find((tier) => tier.id === '25tb')?.cta).toBe('Request 25 TB+ volume quote');
+    expect(WASABI_CAPACITY_TIERS.find((tier) => tier.id === '5tb')?.cta).toBe('Add 5 TB to this quote');
+    expect(WASABI_CAPACITY_TIERS.find((tier) => tier.id === '25tb')?.cta).toBe('Quote 25 TB+ volume');
   });
 
   it('keeps restricted Wasabi claims out of customer-facing catalogue copy', () => {

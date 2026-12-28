@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 describe('Wasabi dashboard card', () => {
-  it('keeps the slim banner, left-to-right layers, and low-touch copy', () => {
+  it('keeps the full-width dark band, left-to-right layers, and sharp copy', () => {
     const card = readFileSync(join(root, 'src/components/shop/ShopAddonShowcase.astro'), 'utf8');
     const landing = readFileSync(join(root, 'src/components/shop/WasabiLanding.astro'), 'utf8');
     const picker = readFileSync(join(root, 'src/components/shop/WasabiCapacityPicker.astro'), 'utf8');
@@ -15,16 +15,18 @@ describe('Wasabi dashboard card', () => {
     const source = `${card}\n${landing}\n${picker}`;
 
     const catalogue = readFileSync(join(root, 'src/data/shop/catalogue-customer-facing.json'), 'utf8');
-    expect(card).toContain('Brisbane Servers Cloud Vault');
-    expect(card).toContain('Powered by Wasabi · Sydney (ap-southeast-2)');
-    expect(card).toContain('Zero setup fee when paired with an installed pack.');
-    expect(card).toContain('Ransomware lock');
+    expect(card).toContain('BRISBANE SERVERS CLOUD VAULT');
+    expect(card).toContain('POWERED BY WASABI · SYDNEY');
+    expect(card).toContain('The hardware runs the work. Off-site backup protects it.');
+    expect(card).toContain("Immutable Sydney storage with no restore fees under Wasabi's reasonable-use policy");
+    expect(card).toContain('Immutable lock');
+    expect(card).toContain('Restore cost');
     expect(card).toContain('AUD billing');
-    expect(card).toContain('Zero-setup bundle');
     expect(card).toContain('25 TB+ volume');
-    expect(card).toContain('Back to sizes');
-    expect(card).toContain('/images/shop/wasabi-brand-stacked.webp');
-    expect(card).toContain("within Wasabi's reasonable-use policy");
+    expect(card).toContain('× Back');
+    expect(card).toContain('Cloud Vault specs →');
+    expect(card).toContain('/images/shop/wasabi-brand-primary.webp');
+    expect(card).toContain("within its reasonable-use policy");
     expect(card).not.toMatch(/\$\d/);
     expect(card).not.toContain('ABN 93 297 393 962');
     expect(source).not.toMatch(/monitored/i);
@@ -36,6 +38,9 @@ describe('Wasabi dashboard card', () => {
     expect(landing).toContain('Cloud Vault (1–10 TB)');
     expect(landing).toContain('High-Volume Reserved Capacity & Flex (25–100 TB+)');
     expect(css).toContain('translateX');
+    expect(css).toContain('#08040F');
+    expect(css).toContain('#14B8A6');
+    expect(css).not.toContain('#00ce3e');
     expect(catalogue).not.toContain('Local Australian support from BIGPONS, ABN 93 297 393 962.');
     expect(catalogue).toContain('Brisbane Servers Cloud Vault');
     expect(catalogue).not.toContain('engineering and support');
@@ -43,11 +48,12 @@ describe('Wasabi dashboard card', () => {
     const nav = readFileSync(join(root, 'src/data/navigation.ts'), 'utf8');
     expect(page).toContain('ShopAddonShowcase');
     expect(page).toContain('WasabiLanding');
-    expect(page).toContain('Brisbane Servers Cloud Vault');
     expect(page).toContain('Managed Wasabi Cloud Backup Australia | Brisbane Servers Cloud Vault');
     expect(page).toContain('WASABI_PUBLIC_SLUG');
-    expect(page.indexOf('id="wasabi-cloud-backup"')).toBeGreaterThan(-1);
-    expect(page.indexOf('id="wasabi-cloud-backup"')).toBeLessThan(page.indexOf('id="shop-item-details"'));
+    expect(page).not.toContain('Complete this bundle');
+    expect(page.indexOf('id="shop-item-details"')).toBeGreaterThan(-1);
+    expect(page.indexOf('bandId="wasabi-cloud-backup"')).toBeGreaterThan(-1);
+    expect(page.indexOf('bandId="wasabi-cloud-backup"')).toBeLessThan(page.indexOf('id="shop-item-details"'));
     expect(nav).toContain('Cloud Backup (Wasabi)');
     expect(nav).toContain('/shop/wasabi-cloud-backup');
     expect(script).toContain('closeWasabiDash');
@@ -55,6 +61,7 @@ describe('Wasabi dashboard card', () => {
     expect(source).not.toMatch(/certified/i);
     expect(source).not.toMatch(/authorised Wasabi partner/i);
     expect(source).not.toMatch(/authorized/i);
-    expect(source).not.toMatch(/no egress fees/i);
+    expect(card).toMatch(/no egress fees within its reasonable-use policy/);
+    expect(card).not.toMatch(/no egress fees(?! within)/i);
   });
 });

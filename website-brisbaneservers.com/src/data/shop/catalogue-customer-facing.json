@@ -618,11 +618,11 @@
       "category": "software-and-licensing",
       "subcategory": "cloud-storage",
       "specSummary": [
-        "Brisbane Servers Cloud Vault, powered by Wasabi in Sydney (ap-southeast-2). Zero setup fee when paired with an installed pack.",
-        "Automated Sydney vault provisioning and Object Lock setup, ready at handover.",
-        "Simple AUD tax invoicing with GST. Egress included within Wasabi's reasonable-use policy.",
-        "Self-serve, set-and-forget storage with email-first billing and account admin.",
-        "25 TB+, 50 TB+, and 100 TB+ are routed to tailored Wasabi Reserved Capacity and Flex volume quotes."
+        "Brisbane Servers Cloud Vault, powered by Wasabi in Sydney (ap-southeast-2).",
+        "Object Lock keeps locked backup copies intact for the retention window.",
+        "Quoted in AUD with GST. Restore pricing stays predictable within Wasabi's reasonable-use policy.",
+        "Self-serve storage with email-first billing and account admin.",
+        "25 TB+ and 50 TB+ are quoted as Reserved Capacity Storage or Flex volume in AUD."
       ],
       "warrantyText": "Standard managed vaults are a 12-month term. Reserved Capacity is quoted on a 1, 3, or 5-year term. Service availability follows the Wasabi SLA.",
       "deliveryMode": "drop_ship",
