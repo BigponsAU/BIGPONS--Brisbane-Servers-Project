@@ -80,7 +80,7 @@ const topics = [
             <img class="wasabi-dash__logo" src={mark} alt="" width="120" height="28" />
             <span class="wasabi-dash__eyebrow-text">
               <span>BRISBANE SERVERS CLOUD VAULT</span>
-              <span aria-hidden="true"> · </span>
+              <span class="wasabi-dash__eyebrow-sep" aria-hidden="true">·</span>
               <span>POWERED BY WASABI · SYDNEY</span>
             </span>
           </p>
@@ -99,19 +99,19 @@ const topics = [
               </button>
             ))}
           </div>
-        </div>
-        <div class="wasabi-dash__drawer" data-wasabi-drawer hidden>
-          {topics.map((topic) => (
-            <div class="wasabi-dash__panel" id={`${dashId}-${topic.id}`} data-wasabi-panel={topic.id} hidden>
-              <div class="wasabi-dash__panel-bar">
-                <p class="wasabi-dash__panel-title">{topic.label}</p>
-                <button type="button" class="wasabi-dash__dismiss" data-wasabi-dismiss aria-label="Back">
-                  × Back
-                </button>
+          <div class="wasabi-dash__drawer" data-wasabi-drawer hidden>
+            {topics.map((topic) => (
+              <div class="wasabi-dash__panel" id={`${dashId}-${topic.id}`} data-wasabi-panel={topic.id} hidden>
+                <div class="wasabi-dash__panel-bar">
+                  <p class="wasabi-dash__panel-title">{topic.label}</p>
+                  <button type="button" class="wasabi-dash__dismiss" data-wasabi-dismiss aria-label="Back">
+                    × Back
+                  </button>
+                </div>
+                <p class="wasabi-dash__panel-copy">{topic.fact}</p>
               </div>
-              <p class="wasabi-dash__panel-copy">{topic.fact}</p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
       <WasabiCapacityPicker compact bundle={pairedWith ?? bundle}>

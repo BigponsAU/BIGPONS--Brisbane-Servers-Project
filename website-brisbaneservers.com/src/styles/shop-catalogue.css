@@ -536,15 +536,16 @@
 .wasabi-dash__stage {
   position: relative;
   min-width: 0;
-  overflow: hidden;
   min-height: 5.6rem;
 }
 
 .wasabi-dash__body {
+  position: relative;
   display: grid;
   gap: 0.28rem;
   min-width: 0;
-  max-width: 54rem;
+  max-width: min(42rem, calc(100% - min(28rem, 34vw) + 1.5rem));
+  overflow: hidden;
 }
 
 .wasabi-dash__eyebrow,
@@ -555,10 +556,19 @@
   margin: 0;
 }
 
+.wasabi-dash p.wasabi-dash__eyebrow,
+.wasabi-dash p.wasabi-dash__tagline,
+.wasabi-dash p.wasabi-dash__panel-title,
+.wasabi-dash p.wasabi-dash__panel-copy {
+  max-width: none;
+}
+
 .wasabi-dash__eyebrow {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.7rem;
+  width: max-content;
+  max-width: none;
   color: rgba(255, 255, 255, 0.72);
   font-size: 0.72rem;
   font-weight: 600;
@@ -569,12 +579,26 @@
 .wasabi-dash__eyebrow-text {
   display: inline-flex;
   align-items: center;
+  gap: 0.45rem;
+  max-width: none;
+  min-width: max-content;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.wasabi-dash__eyebrow-text > span {
+  max-width: none;
+  min-width: max-content;
+  flex: 0 0 auto;
   white-space: nowrap;
 }
 
 .wasabi-dash__logo {
   display: block;
   width: 5.4rem;
+  max-width: none;
+  min-width: 5.4rem;
+  flex: 0 0 auto;
   height: auto;
   filter: grayscale(1) brightness(0) invert(1);
   mix-blend-mode: screen;
@@ -589,7 +613,7 @@
   line-height: 1.15;
 }
 
-.wasabi-dash__tagline {
+.wasabi-dash p.wasabi-dash__tagline {
   color: rgba(255, 255, 255, 0.84);
   font-size: 0.88rem;
   font-weight: 400;
@@ -1284,6 +1308,15 @@
     display: none;
   }
 
+  .wasabi-dash__body {
+    max-width: none;
+  }
+
+  .wasabi-dash p.wasabi-dash__eyebrow {
+    width: auto;
+    max-width: 100%;
+  }
+
   .wasabi-dash__eyebrow {
     white-space: normal;
     flex-wrap: wrap;
@@ -1294,12 +1327,20 @@
   .wasabi-dash__eyebrow-text {
     display: flex;
     flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
     white-space: normal;
-    row-gap: 0.15rem;
+    row-gap: 0.2rem;
+    column-gap: 0.4rem;
   }
 
   .wasabi-dash__eyebrow-text > span {
+    min-width: 0;
     white-space: nowrap;
+  }
+
+  .wasabi-dash__eyebrow-sep {
+    display: none;
   }
 
   .wasabi-dash__logo {
