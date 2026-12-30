@@ -140,12 +140,8 @@ export async function loadCustomerHomeOrders(): Promise<void> {
   const rt = getPortalRuntime();
   try {
     const response = await workspaceFetch(`${rt.voiceApiUrl}/shop/my-orders`);
-    if (response.status === 401) {
+    if (response.status === 401 || !response.ok) {
       renderOrders([], true);
-      return;
-    }
-    if (!response.ok) {
-      renderOrders([], false);
       return;
     }
     const data = (await response.json().catch(() => ({}))) as {
