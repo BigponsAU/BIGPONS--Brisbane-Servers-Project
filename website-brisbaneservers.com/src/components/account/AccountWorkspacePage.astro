@@ -1,6 +1,7 @@
 ---
 import AccountSiteShell from '../../layouts/AccountSiteShell.astro';
 import AccountSignIn from './AccountSignIn.astro';
+import AccountCustomerHome from './AccountCustomerHome.astro';
 import AccountBasicHome from './AccountBasicHome.astro';
 import AccountWorkspaceShell from './AccountWorkspaceShell.astro';
 import AccountOverviewPanel from './AccountOverviewPanel.astro';
@@ -73,6 +74,7 @@ const pageTitleSignedIn = `${accountWorkspace.productNameShort} · ${accountWork
     <div id="account-auth-boot" class="account-auth-boot" aria-live="polite" aria-busy="true">
       <p class="account-auth-boot__text">Checking your session…</p>
     </div>
+    <AccountCustomerHome />
     <AccountBasicHome />
     <AccountWorkspaceShell>
       <AccountOverviewPanel />

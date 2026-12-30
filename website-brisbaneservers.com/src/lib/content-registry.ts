@@ -32,6 +32,7 @@ const STATIC_MARKETING_PATHS = [
   '/contribute',
   '/privacy-policy',
   '/terms-of-service',
+  '/insurance',
   '/case-studies',
 ] as const;
 

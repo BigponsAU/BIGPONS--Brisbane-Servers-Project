@@ -112,6 +112,11 @@ function timelineFor(order: ShopOrder, events: OrderEvent[]) {
   });
 }
 
+export function customerPaymentStatus(order: ShopOrder): string {
+  const confirmingPayment = order.state === 'awaiting_payment' && order.paymentRail !== 'payid' && Boolean(order.stripeSessionId);
+  return paymentStatus(order, confirmingPayment);
+}
+
 function paymentStatus(order: ShopOrder, confirmingPayment: boolean): string {
   if (confirmingPayment) return 'We are confirming your payment';
   switch (order.state) {

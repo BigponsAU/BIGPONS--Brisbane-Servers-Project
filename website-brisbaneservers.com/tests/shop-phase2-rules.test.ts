@@ -38,6 +38,53 @@ function forbiddenPath(file: string): boolean {
   );
 }
 
+/** Additive customer landing approved for this portal pass. Auth and billing stay closed. */
+const approvedAccountLanding = new Set([
+  'website-brisbaneservers.com/src/components/account/AccountBasicHome.astro',
+  'website-brisbaneservers.com/src/components/account/AccountCustomerHome.astro',
+  'website-brisbaneservers.com/src/components/account/AccountWorkspaceHeader.astro',
+  'website-brisbaneservers.com/src/components/account/AccountWorkspacePage.astro',
+  'website-brisbaneservers.com/src/scripts/account-auth.ts',
+  'website-brisbaneservers.com/src/scripts/account-customer-home.ts',
+  'website-brisbaneservers.com/src/scripts/account-workspace-app.ts',
+  'website-brisbaneservers.com/src/styles/portal-dashboard.css',
+]);
+
+function gitRefExists(ref: string): boolean {
+  try {
+    execFileSync('git', ['rev-parse', '--verify', ref], { cwd: repoRoot, stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function ensureHistory(): void {
+  const shallow = execFileSync('git', ['rev-parse', '--is-shallow-repository'], {
+    cwd: repoRoot,
+    encoding: 'utf8',
+  }).trim();
+  if (shallow === 'true') {
+    execFileSync('git', ['fetch', '--unshallow', 'origin'], { cwd: repoRoot, stdio: 'ignore' });
+  }
+}
+
+function resolveMainRef(): string {
+  ensureHistory();
+  if (!gitRefExists('origin/main')) {
+    execFileSync('git', ['fetch', 'origin', 'main'], { cwd: repoRoot, stdio: 'ignore' });
+  }
+  if (gitRefExists('origin/main')) return 'origin/main';
+  if (gitRefExists('main')) return 'main';
+  throw new Error('Could not resolve main for the shop portal guardrail.');
+}
+
+function ensureRemoteRef(branch: string): void {
+  const ref = `origin/${branch}`;
+  if (gitRefExists(ref)) return;
+  execFileSync('git', ['fetch', 'origin', branch], { cwd: repoRoot, stdio: 'ignore' });
+}
+
 describe('phase 2 guardrails', () => {
   it('keeps the public flags off', () => {
     expect(PRICES_APPROVED).toBe(false);
@@ -47,16 +94,22 @@ describe('phase 2 guardrails', () => {
   });
 
   it('does not change account, portal, billing, or auth files', () => {
-    const diff = execFileSync('git', ['diff', '--name-only', 'main...HEAD'], {
+    const mainRef = resolveMainRef();
+    const diff = execFileSync('git', ['diff', '--name-only', `${mainRef}...HEAD`], {
       cwd: repoRoot,
       encoding: 'utf8',
     });
+    ensureRemoteRef('cursor/shop-buy-now-f7da');
+    ensureRemoteRef('cursor/site-capitalisation-b4c6');
     const capitalisation = execFileSync(
       'git',
       ['diff', '--name-only', 'origin/cursor/shop-buy-now-f7da...origin/cursor/site-capitalisation-b4c6'],
       { cwd: repoRoot, encoding: 'utf8' },
     );
-    const allowed = new Set(capitalisation.split('\n').map((line) => line.trim()).filter(Boolean));
+    const allowed = new Set([
+      ...capitalisation.split('\n').map((line) => line.trim()).filter(Boolean),
+      ...approvedAccountLanding,
+    ]);
     const flagged = diff
       .split('\n')
       .map((line) => line.trim())

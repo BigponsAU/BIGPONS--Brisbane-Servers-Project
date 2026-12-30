@@ -299,6 +299,7 @@ export interface ShopOrderStore {
   getChecks(orderId: string): Promise<SupplierChecks>;
   saveChecks(checks: SupplierChecks): Promise<void>;
   listOrders(): Promise<ShopOrder[]>;
+  listOrdersByEmail(email: string): Promise<ShopOrder[]>;
   insertReturn(row: ShopReturn): Promise<void>;
   listReturns(orderId: string): Promise<ShopReturn[]>;
   saveReturn(row: ShopReturn): Promise<void>;
@@ -462,6 +463,13 @@ export function createPgOrderStore(pool: Pool = getSharedPool()): ShopOrderStore
     },
     async listOrders() {
       const result = await pool.query(`SELECT ${ORDER_COLUMNS} FROM shop_orders ORDER BY created_at DESC, ref DESC`);
+      return result.rows.map((row) => rowToOrder(row as Record<string, unknown>));
+    },
+    async listOrdersByEmail(email) {
+      const result = await pool.query(
+        `SELECT ${ORDER_COLUMNS} FROM shop_orders WHERE lower(customer_email) = lower($1) ORDER BY created_at DESC, ref DESC`,
+        [email.trim()],
+      );
       return result.rows.map((row) => rowToOrder(row as Record<string, unknown>));
     },
     async insertReturn(row) {

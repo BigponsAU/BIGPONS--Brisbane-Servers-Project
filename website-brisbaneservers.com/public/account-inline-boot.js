@@ -85,37 +85,27 @@
     var login = document.getElementById('login-screen');
     var dash = document.getElementById('admin-dashboard');
     var basicHome = document.getElementById('account-basic-home');
+    var customerHome = document.getElementById('account-customer-home');
     var authBoot = document.getElementById('account-auth-boot');
     if (login) login.style.display = 'none';
     if (authBoot) authBoot.hidden = true;
-
-    var rank = roleRank(user && user.role);
-    var workspace = rank >= 3 || Boolean(user && user.workspaceEnabled);
-
-    if (workspace) {
-      if (dash) dash.style.display = 'block';
-      if (basicHome) {
-        basicHome.style.display = 'none';
-        basicHome.classList.remove('is-visible');
-      }
-      var greeting = document.getElementById('workspace-greeting');
-      if (greeting && user && user.email) {
-        greeting.textContent = 'Welcome back, ' + user.email;
-      }
-    } else {
-      if (dash) dash.style.display = 'none';
-      if (basicHome) {
-        basicHome.style.display = 'flex';
-        basicHome.classList.add('is-visible');
-      }
-      var basicGreeting = document.getElementById('account-basic-greeting');
-      if (basicGreeting && user && user.email) {
-        basicGreeting.textContent = 'Welcome, ' + user.email;
-      }
-      var emailInput = document.getElementById('account-basic-email-input');
-      if (emailInput && user && user.email) {
-        emailInput.value = user.email;
-      }
+    if (dash) dash.style.display = 'none';
+    if (basicHome) {
+      basicHome.style.display = 'none';
+      basicHome.classList.remove('is-visible');
+    }
+    if (customerHome) {
+      customerHome.hidden = false;
+      customerHome.style.display = 'flex';
+      customerHome.classList.add('is-visible');
+    }
+    var emailEl = document.getElementById('account-customer-email');
+    if (emailEl && user && user.email) {
+      emailEl.textContent = user.email;
+    }
+    var verifiedEl = document.getElementById('account-customer-verified');
+    if (verifiedEl) {
+      verifiedEl.textContent = user && user.emailVerified === false ? 'Not verified yet' : 'Verified';
     }
 
     document.querySelectorAll('[data-account-link="true"]').forEach(function (link) {

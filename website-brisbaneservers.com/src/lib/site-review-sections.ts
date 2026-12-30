@@ -56,6 +56,13 @@ export function getSiteReviewSections(): SiteReviewSection[] {
       category: 'legal'
     },
     {
+      id: 'insurance',
+      title: 'Insurance information',
+      path: '/insurance',
+      description: 'Publication page for business insurance details. Cover is not yet in force.',
+      category: 'legal'
+    },
+    {
       id: 'home',
       title: 'Home page',
       path: '/',
