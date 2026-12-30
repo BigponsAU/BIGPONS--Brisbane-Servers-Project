@@ -1602,6 +1602,172 @@ body[data-page-id='account'] .site-shell--marketing > footer {
   color: var(--text-secondary);
 }
 
+/* Signed-in customer landing — orders and delivery, shown before the workspace */
+.account-workspace-shell .account-customer-home.login-screen {
+  display: none;
+  flex-direction: column;
+}
+
+.account-workspace-shell .account-customer-home.login-screen.is-visible {
+  display: flex;
+}
+
+.account-workspace-shell .account-customer-home__container {
+  width: 100%;
+  max-width: min(72rem, 100%);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(var(--space-lg), 2.4vw, var(--space-2xl));
+}
+
+.account-workspace-shell .account-customer-home__hero {
+  padding: clamp(var(--space-lg), 3vw, var(--space-2xl));
+  border-radius: 1.25rem;
+  background:
+    linear-gradient(145deg, rgba(var(--portal-primary-rgb, 10, 116, 218), 0.16), rgba(15, 35, 68, 0.92)),
+    var(--portal-surface, #0f2344);
+  color: #f4f7fb;
+  box-shadow: 0 18px 40px rgba(8, 20, 40, 0.18);
+}
+
+.account-workspace-shell .account-customer-home__eyebrow {
+  margin: 0 0 var(--space-sm);
+  font-size: var(--text-sm);
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: rgba(244, 247, 251, 0.82);
+}
+
+.account-workspace-shell .account-customer-home__title {
+  margin: 0 0 var(--space-sm);
+  font-size: clamp(1.85rem, 4vw, 2.75rem);
+  line-height: 1.15;
+  color: #fff;
+}
+
+.account-workspace-shell .account-customer-home__lead {
+  margin: 0;
+  max-width: 40rem;
+  font-size: var(--text-lg, 1.125rem);
+  color: rgba(244, 247, 251, 0.9);
+}
+
+.account-workspace-shell .account-customer-home__details,
+.account-workspace-shell .account-customer-home__orders {
+  padding: clamp(var(--space-md), 2vw, var(--space-xl));
+  border-radius: 1rem;
+  background: var(--portal-surface, #fff);
+  border: 1px solid rgba(15, 35, 68, 0.08);
+}
+
+.account-workspace-shell .account-customer-home__section-title {
+  margin: 0 0 var(--space-md);
+  font-size: var(--text-xl-practical, 1.35rem);
+}
+
+.account-workspace-shell .account-customer-home__dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-md);
+  margin: 0;
+}
+
+.account-workspace-shell .account-customer-home__dl dt {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.account-workspace-shell .account-customer-home__dl dd {
+  margin: 0.2rem 0 0;
+  font-size: var(--text-lg, 1.125rem);
+  color: var(--text-primary);
+}
+
+.account-workspace-shell .account-customer-home__order-list {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.account-workspace-shell .account-customer-home__empty {
+  margin: 0;
+  padding: var(--space-lg);
+  border-radius: 0.85rem;
+  background: var(--surface-subtle, #f4f7fb);
+  color: var(--text-secondary);
+}
+
+.account-workspace-shell .account-customer-home__order {
+  padding: var(--space-lg);
+  border-radius: 0.95rem;
+  border: 1px solid rgba(15, 35, 68, 0.1);
+  background: linear-gradient(180deg, #fff, var(--surface-subtle, #f7f9fc));
+}
+
+.account-workspace-shell .account-customer-home__order-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  align-items: baseline;
+}
+
+.account-workspace-shell .account-customer-home__order-ref {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.account-workspace-shell .account-customer-home__order-status {
+  margin: 0;
+  font-weight: 650;
+  color: var(--portal-primary, #0a74da);
+}
+
+.account-workspace-shell .account-customer-home__order-delivery {
+  margin: var(--space-sm) 0 0;
+  font-size: 1.05rem;
+}
+
+.account-workspace-shell .account-customer-home__order-meta,
+.account-workspace-shell .account-customer-home__order-items {
+  margin: var(--space-sm) 0 0;
+  color: var(--text-secondary);
+}
+
+.account-workspace-shell .account-customer-home__order-items {
+  padding-left: 1.15rem;
+}
+
+.account-workspace-shell .account-customer-home__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.account-workspace-shell .account-customer-home__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  padding-top: var(--space-sm);
+  font-size: var(--text-sm);
+}
+
+.account-workspace-shell .account-customer-home__legal a {
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+@media (max-width: 40rem) {
+  .account-workspace-shell .account-customer-home__hero {
+    padding: var(--space-lg);
+  }
+
+  .account-workspace-shell .account-customer-home__actions .btn {
+    width: 100%;
+  }
+}
+
 /* Signed-in clients without workspace access — same login-screen / form rhythm as sign-in */
 .account-workspace-shell .account-basic-home.login-screen {
   display: none;

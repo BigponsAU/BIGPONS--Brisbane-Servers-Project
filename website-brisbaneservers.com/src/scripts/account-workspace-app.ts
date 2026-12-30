@@ -232,6 +232,12 @@ export function bootAccountWorkspaceDashboard(): void {
       basicHome.style.display = 'none';
       basicHome.classList.remove('is-visible');
     }
+    const customerHome = document.getElementById('account-customer-home');
+    if (customerHome) {
+      customerHome.style.display = 'none';
+      customerHome.classList.remove('is-visible');
+      customerHome.hidden = true;
+    }
     const authBoot = document.getElementById('account-auth-boot');
     if (authBoot) authBoot.hidden = true;
 

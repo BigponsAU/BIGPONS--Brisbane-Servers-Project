@@ -1,0 +1,60 @@
+---
+import { resolvePublicSitePath } from '../../lib/api-config';
+
+const termsPath = resolvePublicSitePath('/terms-of-service/');
+const insurancePath = resolvePublicSitePath('/insurance/');
+---
+
+<div
+  id="account-customer-home"
+  class="account-customer-home login-screen"
+  style="display: none;"
+  hidden
+  aria-label="Your account"
+>
+  <div class="container account-customer-home__container">
+    <header class="account-customer-home__hero">
+      <p class="account-customer-home__eyebrow">Customer account</p>
+      <h1 id="account-customer-heading" class="account-customer-home__title">Your orders and delivery</h1>
+      <p id="account-customer-lead" class="account-customer-home__lead">
+        Orders placed with this email, including status and delivery dates.
+      </p>
+    </header>
+
+    <section class="account-customer-home__details" aria-labelledby="account-customer-details-heading">
+      <h2 id="account-customer-details-heading" class="account-customer-home__section-title">Account details</h2>
+      <dl class="account-customer-home__dl">
+        <div>
+          <dt>Signed in as</dt>
+          <dd id="account-customer-email">—</dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd id="account-customer-verified">—</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="account-customer-home__orders" aria-labelledby="account-customer-orders-heading">
+      <h2 id="account-customer-orders-heading" class="account-customer-home__section-title">Orders</h2>
+      <div id="account-customer-orders" class="account-customer-home__order-list" aria-live="polite">
+        <p class="account-customer-home__empty">Loading orders…</p>
+      </div>
+    </section>
+
+    <div class="account-customer-home__actions" aria-label="Account actions">
+      <button type="button" id="account-customer-open-workspace" class="btn btn-secondary" hidden>
+        Open workspace
+      </button>
+      <button type="button" id="account-customer-open-contributor" class="btn btn-secondary" hidden>
+        Contributor account
+      </button>
+      <button type="button" id="account-customer-logout-btn" class="btn btn-secondary">Sign out</button>
+    </div>
+
+    <nav class="account-customer-home__legal" aria-label="Account legal links">
+      <a href={termsPath}>Terms of service</a>
+      <a href={insurancePath}>Insurance information</a>
+    </nav>
+  </div>
+</div>

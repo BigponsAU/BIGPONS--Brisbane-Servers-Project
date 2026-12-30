@@ -32,6 +32,11 @@ import {
 } from './account-workspace-runtime';
 import { initApiConnectivityBanner, syncApiConnectivityBanner } from './account-api-connectivity';
 import { bindPasskeyLogin } from './account-passkey-login';
+import {
+  fillCustomerHomeDetails,
+  loadCustomerHomeOrders,
+  type CustomerHomeUser,
+} from './account-customer-home';
 
 export type { AccountWorkspaceBootConfig };
 
@@ -39,6 +44,22 @@ const ACCOUNT_LAST_EMAIL_KEY = 'accountLastEmail';
 
 let authBooted = false;
 let dashboardLoadPromise: Promise<void> | null = null;
+let signedInUser: CustomerHomeUser | null = null;
+
+function hideCustomerHome(): void {
+  const customerHome = document.getElementById('account-customer-home');
+  if (!customerHome) return;
+  customerHome.style.display = 'none';
+  customerHome.classList.remove('is-visible');
+  customerHome.hidden = true;
+}
+
+function hideBasicHome(): void {
+  const basicHome = document.getElementById('account-basic-home');
+  if (!basicHome) return;
+  basicHome.style.display = 'none';
+  basicHome.classList.remove('is-visible');
+}
 
 function forcePortalCleanup(): void {
   if (typeof document === 'undefined') return;
@@ -234,11 +255,9 @@ function showLogin(resetNav = true): void {
   document.body.classList.remove('account-workspace-dashboard-active');
   document.getElementById('login-screen')!.style.display = 'flex';
   document.getElementById('admin-dashboard')!.style.display = 'none';
-  const basicHome = document.getElementById('account-basic-home');
-  if (basicHome) {
-    basicHome.style.display = 'none';
-    basicHome.classList.remove('is-visible');
-  }
+  hideCustomerHome();
+  hideBasicHome();
+  signedInUser = null;
   prefillLoginEmail();
   updateRememberedSessionHint();
   resetLoginSubmitButton(document.getElementById('login-submit-btn') as HTMLButtonElement | null);
@@ -249,12 +268,34 @@ function showLogin(resetNav = true): void {
   }
 }
 
+function showCustomerAccountHome(user: CustomerHomeUser): void {
+  hideAuthBoot();
+  const rt = getPortalRuntime();
+  signedInUser = user;
+  document.body.classList.remove('account-workspace-dashboard-active');
+  document.getElementById('login-screen')!.style.display = 'none';
+  document.getElementById('admin-dashboard')!.style.display = 'none';
+  hideBasicHome();
+  const customerHome = document.getElementById('account-customer-home');
+  if (customerHome) {
+    customerHome.hidden = false;
+    customerHome.style.display = 'flex';
+    customerHome.classList.add('is-visible');
+  }
+  fillCustomerHomeDetails(user);
+  rt.sessionActive = true;
+  setAccountNavSignedIn(true);
+  syncAccountPageTitle(true);
+  void loadCustomerHomeOrders();
+}
+
 function showBasicAccountHome(user: { email?: string }): void {
   hideAuthBoot();
   const rt = getPortalRuntime();
   document.body.classList.remove('account-workspace-dashboard-active');
   document.getElementById('login-screen')!.style.display = 'none';
   document.getElementById('admin-dashboard')!.style.display = 'none';
+  hideCustomerHome();
   const basicHome = document.getElementById('account-basic-home');
   if (basicHome) {
     basicHome.style.display = 'flex';
@@ -329,20 +370,22 @@ async function ensureDashboardLoaded(): Promise<void> {
   await dashboardLoadPromise;
 }
 
-async function showDashboard(user: unknown): Promise<void> {
-  const typed = user as { role?: string; workspaceEnabled?: boolean; email?: string };
-  if (!hasWorkspaceAccess(typed)) {
-    showBasicAccountHome(typed);
-    return;
-  }
+async function openWorkspaceDashboard(): Promise<void> {
+  if (!signedInUser || !hasWorkspaceAccess(signedInUser)) return;
+  hideCustomerHome();
+  hideBasicHome();
   await ensureDashboardLoaded();
   const rt = getPortalRuntime();
   if (rt.showDashboardImpl) {
-    rt.showDashboardImpl(user);
+    rt.showDashboardImpl(signedInUser);
     return;
   }
   const bridge = (window as Window & { __portalBridge?: { showDashboard?: (u: unknown) => void } }).__portalBridge;
-  bridge?.showDashboard?.(user);
+  bridge?.showDashboard?.(signedInUser);
+}
+
+async function showDashboard(user: unknown): Promise<void> {
+  showCustomerAccountHome(user as CustomerHomeUser);
 }
 
 function consumeOAuthSessionFromHash(): void {
@@ -799,6 +842,19 @@ function bindAuthForms(): void {
   document.getElementById('logout-btn')?.addEventListener('click', handleLogout);
   document.getElementById('sidebar-logout-btn')?.addEventListener('click', handleLogout);
   document.getElementById('account-basic-logout-btn')?.addEventListener('click', handleLogout);
+  document.getElementById('account-customer-logout-btn')?.addEventListener('click', handleLogout);
+  document.getElementById('account-customer-open-workspace')?.addEventListener('click', () => {
+    void openWorkspaceDashboard();
+  });
+  document.getElementById('account-customer-open-contributor')?.addEventListener('click', () => {
+    if (signedInUser) showBasicAccountHome(signedInUser);
+  });
+  document.getElementById('account-customer-home-return')?.addEventListener('click', () => {
+    if (signedInUser) showCustomerAccountHome(signedInUser);
+  });
+  document.getElementById('account-basic-back-to-account')?.addEventListener('click', () => {
+    if (signedInUser) showCustomerAccountHome(signedInUser);
+  });
 
   (window as Window & { __accountAuthFormsBound?: boolean }).__accountAuthFormsBound = true;
 }

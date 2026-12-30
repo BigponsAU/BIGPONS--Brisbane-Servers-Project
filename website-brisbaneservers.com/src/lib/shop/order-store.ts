@@ -90,6 +90,13 @@ function memoryStore(): ShopOrderStore {
     async listOrders() {
       return [...memory.orders.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt) || b.ref.localeCompare(a.ref));
     },
+    async listOrdersByEmail(email) {
+      const presented = email.trim().toLowerCase();
+      return [...memory.orders.values()]
+        .filter((order) => order.customerEmail.trim().toLowerCase() === presented)
+        .sort((a, b) => b.createdAt.localeCompare(a.createdAt) || b.ref.localeCompare(a.ref))
+        .map((order) => ({ ...order, deliveryAddress: { ...order.deliveryAddress } }));
+    },
     async insertReturn(row) {
       memory.returns.push({ ...row });
     },

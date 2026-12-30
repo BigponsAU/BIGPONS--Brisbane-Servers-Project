@@ -1,0 +1,64 @@
+---
+export const prerender = true;
+
+import '../styles/legal-pages.css';
+import SiteShell from '../layouts/SiteShell.astro';
+import LegalDocumentLayout from '../components/legal/LegalDocumentLayout.astro';
+import LegalSection from '../components/legal/LegalSection.astro';
+import { getPageDescriptor } from '../lib/page-descriptors';
+
+const currentPath = '/insurance';
+const pageDescriptor = getPageDescriptor(currentPath);
+
+const toc = [
+  { id: 'status', number: 1, title: 'Current status' },
+  { id: 'what-will-appear', number: 2, title: 'What will be published here' },
+  { id: 'contact', number: 3, title: 'Contact' },
+];
+---
+
+<SiteShell
+  title="Insurance information"
+  description="Insurance information for BIGPONS, trading as Brisbane Servers. Cover details will be published on this page."
+  currentPath={currentPath}
+  pageId={pageDescriptor.pageId}
+  shellVariant={pageDescriptor.shellVariant}
+  valueProfile={pageDescriptor.valueProfile}
+  zoomProfile={pageDescriptor.zoomProfile}
+  density={pageDescriptor.density}
+  mainClass="main-phi-chassis"
+>
+  <LegalDocumentLayout
+    eyebrow="Legal · BIGPONS"
+    title="Insurance information"
+    lead="Cover details will be published here. BIGPONS business insurance is not yet in force."
+    lastUpdated="December 2026"
+    framework="Publication pending"
+    operatorNote="BIGPONS · ABN 93 297 393 962"
+    toc={toc}
+    relatedHref="/terms-of-service"
+    relatedTitle="Terms of service"
+    relatedDescription="Terms governing use of brisbaneservers.com and the account workspace."
+  >
+    <LegalSection id="status" number={1} title="Current status">
+      <p class="text-content">
+        BIGPONS, trading as Brisbane Servers, does not yet have business insurance in force. The current target is late January 2027.
+      </p>
+      <p class="text-content">
+        This page does not name an insurer, a policy, or a cover amount.
+      </p>
+    </LegalSection>
+
+    <LegalSection id="what-will-appear" number={2} title="What will be published here">
+      <p class="text-content">
+        When cover is in force, the published details will appear on this page.
+      </p>
+    </LegalSection>
+
+    <LegalSection id="contact" number={3} title="Contact">
+      <p class="text-content">
+        Questions about this page can be sent to connect@brisbaneservers.com.
+      </p>
+    </LegalSection>
+  </LegalDocumentLayout>
+</SiteShell>

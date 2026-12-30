@@ -97,6 +97,13 @@ const exactDescriptors: Record<string, PageDescriptor> = {
     zoomProfile: 'focused',
     density: 'compact',
   },
+  '/insurance': {
+    pageId: 'insurance',
+    shellVariant: 'public',
+    valueProfile: 'evidence',
+    zoomProfile: 'focused',
+    density: 'compact',
+  },
 };
 
 const prefixDescriptors: Array<{ prefix: string; descriptor: PageDescriptor }> = [
