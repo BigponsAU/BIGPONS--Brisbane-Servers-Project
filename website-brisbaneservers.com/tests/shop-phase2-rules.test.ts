@@ -59,11 +59,23 @@ function gitRefExists(ref: string): boolean {
   }
 }
 
+function ensureHistory(): void {
+  const shallow = execFileSync('git', ['rev-parse', '--is-shallow-repository'], {
+    cwd: repoRoot,
+    encoding: 'utf8',
+  }).trim();
+  if (shallow === 'true') {
+    execFileSync('git', ['fetch', '--unshallow', 'origin'], { cwd: repoRoot, stdio: 'ignore' });
+  }
+}
+
 function resolveMainRef(): string {
+  ensureHistory();
+  if (!gitRefExists('origin/main')) {
+    execFileSync('git', ['fetch', 'origin', 'main'], { cwd: repoRoot, stdio: 'ignore' });
+  }
   if (gitRefExists('origin/main')) return 'origin/main';
   if (gitRefExists('main')) return 'main';
-  execFileSync('git', ['fetch', 'origin', 'main'], { cwd: repoRoot, stdio: 'ignore' });
-  if (gitRefExists('origin/main')) return 'origin/main';
   throw new Error('Could not resolve main for the shop portal guardrail.');
 }
 
